@@ -1,0 +1,2911 @@
+%\documentclass[10pt,a4paper]{article}%
+\documentclass[10pt,a4paper]{amsart}%
+%version v1 - made on March 6, 2014 to put on homepage and send to colleagues.
+%version v2 - made on May 11, 2014 by Dima to put on the arXiv.
+%\usepackage{tocloft}
+%\ProvidesPackage{MyComm}
+
+%\usepackage{showkeys}
+\usepackage{amsfonts,amsmath,amssymb}
+\usepackage{amssymb,amsthm,amsxtra}
+\usepackage[usenames]{color}
+\usepackage{amscd}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{enumerate}%
+\usepackage[all]{xy}
+%\usepackage[normalem]{ulem}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{mathrsfs}
+\usepackage[margin=1.45in]{geometry}
+%\usepackage[capitalize]{cleveref}
+\usepackage{cleveref}
+
+
+
+ \newtheorem*{corollary*}{Corollary}
+ \newtheorem*{construction*}{Construction}
+ \newtheorem*{definition*}{Definition}
+ \newtheorem*{notation*}{Notation}
+ \newtheorem*{lemma*}{Lemma}
+ \newtheorem*{theorem*}{Theorem}
+ \newtheorem*{remark*}{Remark}
+ \newtheorem*{example*}{Example}
+ \newtheorem*{conjecture*}{Conjecture}
+ \newtheorem*{condition*}{Condition}
+ \newtheorem*{result*}{Result}
+ \newtheorem*{property*}{Property}
+
+
+ \newtheorem*{cor*}{Corollary}
+ \newtheorem*{const*}{Construction}
+ \newtheorem*{defn*}{Definition}
+ \newtheorem*{notn*}{Notation}
+ \newtheorem*{lem*}{Lemma}
+ \newtheorem*{thm*}{Theorem}
+ \newtheorem*{rem*}{Remark}
+ \newtheorem*{exm*}{Example}
+ \newtheorem*{conj*}{Conjecture}
+
+
+
+
+ \newtheorem{lemma}{Lemma}[subsection]
+ \newtheorem{proposition}[lemma]{Proposition}
+ \newtheorem{remark}[lemma]{Remark}
+ \newtheorem{example}[lemma]{Example}
+ \newtheorem{theorem}[lemma]{Theorem}
+ \newtheorem{definition}[lemma]{Definition}
+ \newtheorem{notation}[lemma]{Notation}
+ \newtheorem{result}{Result}[section]
+ \newtheorem{property}[lemma]{Property}
+ \newtheorem{corollary}[lemma]{Corollary}
+ \newtheorem{construction}[lemma]{Construction}
+ \newtheorem{condition}[lemma]{Condition}
+ \newtheorem{conjecture}[lemma]{Conjecture}
+ \newtheorem{task}[lemma]{Task}
+ \newtheorem{prob}[lemma]{Problem}
+ \newtheorem{problem}[lemma]{Problem}
+%
+% %\newtheorem{thm}[lemma]{Theorem}
+% \mynewthm{thm}{lemma}{Theorem}
+%
+ \newtheorem{thm}[lemma]{Theorem}
+ \newtheorem{prop}[lemma]{Proposition}
+ \newtheorem{lem}[lemma]{Lemma}
+ \newtheorem{defn}[lemma]{Definition}
+ \newtheorem{notn}[lemma]{Notation}
+ \newtheorem{cor}[lemma]{Corollary}
+ \newtheorem{exm}[lemma]{Example}
+ \newtheorem{exc}[lemma]{Exercise}
+ \newtheorem{conj}[lemma]{Conjecture}
+ \newtheorem{rem}[lemma]{Remark}
+ \newtheorem{conc}[lemma]{Conclusion}
+
+ \newtheorem{introtheorem}{Theorem}
+ \renewcommand{\theintrotheorem}{\Alph{introtheorem}}
+ \crefname{introtheorem}{theorem}{theorems}
+ \Crefname{introtheorem}{Theorem}{Theorems}
+  \newtheorem{introthm}[introtheorem]{Theorem}
+   \crefname{introthm}{theorem}{theorems}
+ \Crefname{introthm}{Theorem}{Theorems}
+%\renewcommand{\theintrotheorem}{\Roman{introtheorem}}
+ \newtheorem{introcorollary}[introtheorem]{Corollary}
+  \crefname{introcorollary}{corollary}{corollaries}
+ \Crefname{introcorollary}{Corollary}{Corollaries}
+
+ \newtheorem{introcor}[introtheorem]{Corollary}
+   \crefname{introcor}{corollary}{corollaries}
+ \Crefname{introcor}{Corollary}{Corollaries}
+ \newtheorem{introconjecture}[introtheorem]{Conjecture}
+   \crefname{introconjecture}{conjectures}{conjectures}
+ \Crefname{introconjecture}{Conjecture}{Conjectures}
+ \newtheorem{introconj}[introtheorem]{Conjecture}
+    \crefname{introconj}{conjectures}{conjectures}
+ \Crefname{introconj}{Conjecture}{Conjectures}
+
+ \newtheorem{introlem}[introtheorem]{Lemma}
+     \crefname{introlem}{lemma}{lemmas}
+ \Crefname{introlem}{Lemma}{Lemmas}
+ \newtheorem{introremark}[introtheorem]{Remark}
+ \crefname{introremark}{remark}{remarks}
+ \Crefname{introremark}{Remark}{Remarks}
+ \newtheorem{introrem}[introtheorem]{Remark}
+  \crefname{introrem}{remark}{remarks}
+ \Crefname{introrem}{Remark}{Remarks}
+
+ \newtheorem{introprop}[introtheorem]{Proposition}
+   \crefname{introprop}{Proposition}{Propositions}
+ \Crefname{introprop}{Proposition}{Propositions}
+
+ \newtheorem{introdefn}[introtheorem]{Definition}
+   \crefname{introdefn}{definition}{definitions}
+ \Crefname{introdefn}{Definition}{Definitions}
+ \newtheorem{intronotn}[introtheorem]{Notation}
+   \crefname{intronotn}{notation}{notations}
+ \Crefname{intronotn}{Notation}{Notations}
+ \newtheorem{introtask}[introtheorem]{Task}
+   \crefname{introtask}{task}{tasks}
+ \Crefname{introtask}{Task}{Tasks}
+ \newtheorem{introprob}[introtheorem]{Problem}
+  \crefname{introprob}{problem}{problems}
+ \Crefname{introprob}{Problem}{Problems}
+ \newtheorem{introquestion}[introtheorem]{Question}
+   \crefname{introquestion}{question}{questions}
+ \Crefname{introquestion}{Question}{Questions}
+
+
+ \crefname{theorem}{theorem}{theorems}
+ \Crefname{theorem}{Theorem}{Theorems}
+  \crefname{thm}{theorem}{theorems}
+ \Crefname{thm}{Theorem}{Theorems}
+%\renewcommand{\theintrotheorem}{\Roman{introtheorem}}
+
+  \crefname{corollary}{Corollary}{Corollaries}
+ \Crefname{corollary}{Corollary}{Corollaries}
+
+
+   \crefname{cor}{Corollary}{Corollaries}
+ \Crefname{cor}{Corollary}{Corollaries}
+
+   \crefname{conjecture}{conjectures}{conjectures}
+ \Crefname{conjecture}{Conjecture}{Conjectures}
+
+    \crefname{conj}{conjectures}{conjectures}
+ \Crefname{conj}{Conjecture}{Conjectures}
+
+
+     \crefname{lem}{lemma}{lemmas}
+ \Crefname{lem}{Lemma}{Lemmas}
+
+
+      \crefname{lemma}{Lemma}{Lemmas}
+ \Crefname{lemma}{Lemma}{Lemmas}
+
+ \crefname{remark}{remark}{remarks}
+ \Crefname{remark}{Remark}{Remarks}
+
+  \crefname{rem}{remark}{remarks}
+ \Crefname{rem}{Remark}{Remarks}
+
+
+   \crefname{rem}{remark}{remarks}
+ \Crefname{rem}{Remark}{Remarks}
+
+   \crefname{proposition}{Proposition}{Proposition}
+ \Crefname{proposition}{Proposition}{Proposition}
+
+    \crefname{prop}{Proposition}{Propositions}
+ \Crefname{prop}{Proposition}{Propositions}
+
+   \crefname{defn}{definition}{definitions}
+ \Crefname{defn}{Definition}{Definitions}
+
+   \crefname{notn}{notation}{notations}
+ \Crefname{notn}{Notation}{Notations}
+
+   \crefname{task}{task}{tasks}
+ \Crefname{task}{Task}{Tasks}
+
+  \crefname{prob}{problem}{problems}
+ \Crefname{prob}{Problem}{Problems}
+
+   \crefname{question}{question}{questions}
+ \Crefname{question}{Question}{Questions}
+
+\newcommand{\al}{\alpha}
+\newcommand{\alp}{\alpha}
+\newcommand{\bt}{\beta}
+\newcommand{\gam}{\gamma}
+\newcommand{\del}{\delta}
+\newcommand{\zet}{\zeta}
+\newcommand{\tet}{\theta}
+\newcommand{\iot}{\iota}
+\newcommand{\kap}{\kappa}
+\newcommand{\sig}{\sigma}
+\newcommand{\ups}{\upsilon}
+\newcommand{\ome}{\omega}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+
+
+\newcommand{\Gam}{\Gamma}
+\newcommand{\Del}{\Delta}
+\newcommand{\Tet}{\Theta}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\Ups}{\Upsilon}
+\newcommand{\Ome}{\Omega}
+\newcommand{\Ph}{\Phi}
+
+\newcommand{\stab}{\operatorname{Stab}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\id}{\operatorname{Id}}
+\newcommand{\re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Ker}{\operatorname{Ker}}
+
+
+\newcommand{\Log}{{\operatorname{Log}}}
+\newcommand{\Graph}{{\operatorname{Graph}}}
+\newcommand{\jet}{{\operatorname{jet}}}
+\newcommand{\Tor}{{\operatorname{Tor}}}
+\newcommand{\const}{{\operatorname{const}}}
+\newcommand{\Arc}{{\operatorname{Arc}}}
+\newcommand{\Span}{{\operatorname{Span}}}
+\newcommand{\Aut}{{\operatorname{Aut}}}
+\newcommand{\rk}{{\operatorname{rk}}}
+\newcommand{\End}{\operatorname{End}}
+
+%\newcommand{\Hom}{\operatorname{Hom}}
+%\newop{\Hom}{Hom}
+%\snewop{Hom}
+%\snewop{Mor}
+
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\gl}{{\mathfrak{gl}}}
+\newcommand{\sll}{{\mathfrak{sl}}}
+\newcommand{\spp}{{\mathfrak{sp}}}
+\newcommand{\oH}{\operatorname{H}}
+\newcommand{\HC}{\operatorname{HC}}
+\newcommand{\Mp}{\operatorname{Mp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\WF}{\operatorname{WF}}
+
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\Stab}{\operatorname{Stab}}
+
+%\renewcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+%\newcommand{\det}{\operatorname{Det}}
+\newcommand{\Det}{\operatorname{Det}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Iso}{\operatorname{Iso}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\irr}{\operatorname{irr}}
+
+
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\bZ}{\mathbb{Z}}
+
+
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\NN}{\mathcal{N}}
+\newcommand{\distr}{\mathcal{D}}
+\newcommand{\gotG}{\mathfrak{g}}
+\newcommand{\raw}{\rightarrow}
+\newcommand{\xx}{\mathfrak{X}}
+%\newcommand{\Sym}{\text{Sym}}
+
+
+%\snewop{Stab}
+%\snewop{supp}
+%\snewop{Supp}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%other
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\ctp}{\widehat{\otimes}}
+\newcommand{\Sc}{\cS}
+\newcommand{\Omtop}{\Omega^{top}}
+
+\newcommand{\rep}{representation}
+\newcommand{\irrep}{irreducible \rep}
+\newcommand{\Rep}{Representation}
+\newcommand{\Irrep}{Irreducible \rep}
+\newcommand{\Arch}{Archimedean}
+\newcommand{\Alg}{Algebraic}
+\newcommand{\alg}{algebraic}
+\newcommand{\Ana}{Analytic}
+\newcommand{\ana}{analytic}
+\newcommand{\var}{variety}
+\newcommand{\Var}{Variety}
+\newcommand{\algvar}{\alg\ \var}
+\newcommand{\Algvar}{\Alg\ \var}
+\newcommand{\anvar}{\ana\ \var}
+\newcommand{\Anvar}{\Ana\ \var}
+\newcommand{\man}{manifold}
+\newcommand{\Man}{Manifold}
+\newcommand{\algman}{\alg\ \man}
+\newcommand{\Algman}{\Alg\ \man}
+\newcommand{\anman}{\ana\ \man}
+\newcommand{\Anman}{\Ana\ \man}
+
+\newcommand{\Sch}{Schwartz}
+\newcommand{\SchFun}{Schwartz function}
+\newcommand{\Four}{Fourier}
+\newcommand{\FourTran}{Fourier transform}
+\newcommand{\Fre}{Fr\'echet}
+\newcommand{\FreSp}{Fr\'echet space}
+\newcommand{\tvs}{topological vector space}
+\newcommand{\Tvs}{Topological vector space}
+\newcommand{\NFS}{Nucler \FreSp}
+\newcommand{\Ns}{nuclear space}
+\newcommand{\ns}{Nuclear space}
+\newcommand{\lcs}{locally convex space}
+\newcommand{\Lcs}{Locally convex space}
+\newcommand{\et}{\'etale}
+\newcommand{\Et}{\'Etale}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\into}{\hookrightarrow}
+
+\providecommand{\fb}{\mathfrak{b}}
+\providecommand{\fh}{\mathfrak{h}}
+\providecommand{\fg}{\mathfrak{g}}
+\providecommand{\fm}{\mathfrak{m}}
+
+\providecommand{\ft}{\mathfrak{t}}
+\providecommand{\fz}{\mathfrak{z}}
+\providecommand{\fS}{\mathfrak{S}}
+
+\providecommand{\cA}{\mathcal{A}}
+\providecommand{\cB}{\mathcal{B}}
+\providecommand{\cC}{\mathcal{C}}
+\providecommand{\cD}{\mathcal{D}}
+\providecommand{\cE}{\mathcal{E}}
+\providecommand{\cF}{\mathcal{F}}
+\providecommand{\cG}{\mathcal{G}}
+\providecommand{\cH}{\mathcal{H}}
+\providecommand{\cI}{\mathcal{I}}
+\providecommand{\cJ}{\mathcal{J}}
+\providecommand{\cK}{\mathcal{K}}
+\providecommand{\cL}{\mathcal{L}}
+\providecommand{\cM}{\mathcal{M}}
+\providecommand{\cN}{\mathcal{N}}
+\providecommand{\cO}{\mathcal{O}}
+\providecommand{\cR}{\mathcal{R}}
+\providecommand{\cS}{\mathcal{S}}
+\providecommand{\cT}{\mathcal{T}}
+\providecommand{\cU}{\mathcal{U}}
+\providecommand{\cV}{\mathcal{V}}
+
+
+\providecommand{\g}{\mathfrak{g}}
+
+\newcommand{\simpAr}[2][r]{%
+%\ar@{}[#1]|-*[@]_{\csname rot#1\endcsname{#2}}%
+\ar@{}[#1]|-*[@]_{#2}%
+}
+
+\newcommand{\Dima}[1]{{{#1}}}
+\newcommand{\DimaA}[1]{{{#1}}}
+%\newcommand{\DimaB}[1]{{\color{blue}{#1}}}
+\newcommand{\Rami}[1]{{{#1}}}
+\newcommand{\RamiA}[1]{{{#1}}}
+\newcommand{\RamiB}[1]{{{#1}}}
+\newcommand{\RamiC}[1]{{{#1}}}
+\newcommand{\RamiD}[1]{{{#1}}}
+%\newcommand{\RamiE}[1]{{\color{red}{#1}}}
+%\newcommand{\nextversion}[1]{{\color{magenta}{Next version: #1}}} %?? Do not forget!
+\newcommand{\nextversion}[1]{} %?? Do not forget!
+%\newcommand{\nir}[1]{{#1}}
+%\newcommand{\RamiQ}[1]{{\color{magenta}{Rami: #1}}}
+
+
+
+\newcommand{\proofend}{\hfill$\Box$\smallskip}
+\newcommand{\lbl}[1]{\label{#1}}
+\newcommand{\ot}{\leftarrow}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\newop{\im}{Im}
+%\newop{\ker}{Im}
+%\newop{\re}{re}
+%\snewop{Stab}
+
+%\newcommand{\Opr}[2]{%
+%\cmd{#2}{\opr{#1}}%
+%}
+
+
+\begin{document}
+
+\title{$\fz$-finite distributions on $p$-adic groups}
+\author{Avraham Aizenbud}
+%\address{Avraham Aizenbud, Faculty of Mathematics
+%and Computer Science, The Weizmann Institute of Science POB 26,
+%Rehovot 76100, ISRAEL.}
+\address{Avraham Aizenbud,
+Faculty of Mathematics and Computer Science, Weizmann
+Institute of Science, POB 26, Rehovot 76100, Israel }
+\email{aizenr@gmail.com}
+\urladdr{http://www.wisdom.weizmann.ac.il/~aizenr}
+\author{Dmitry Gourevitch}
+\address{Dmitry Gourevitch, Faculty of Mathematics and Computer Science, Weizmann
+Institute of Science, POB 26, Rehovot 76100, Israel }
+\email{dimagur@weizmann.ac.il}
+\urladdr{http://www.wisdom.weizmann.ac.il/~dimagur}
+\author{Eitan Sayag}
+\address{Eitan Sayag,
+ Department of Mathematics,
+Ben Gurion University of the Negev,
+P.O.B. 653,
+Be'er Sheva 84105,
+ISRAEL}
+ \email{eitan.sayag@gmail.com}
+\address{Alexander Kemarsky,
+Mathematics Department, Technion - Israel
+Institute of Technology, Haifa, 32000 Israel}
+\email{alexkem@tx.technion.ac.il}
+
+
+
+
+\keywords{Bernstein center, fuzzy balls, wave-front set, spherical character, Harish-Chandra-Howe germ expansion}
+\subjclass[2010]{20G05, 20G25, 22E35, 46F99}
+%
+%\classification{20G05,20G25,46F99}
+%
+%20-xx  Group theory and generalizations 20Cxx Representation
+%theory of groups 20C99 None of the above, but in this section
+%
+%20Gxx Linear algebraic groups (classical groups) 20G05
+%Representation theory 20G25 Linear algebraic groups over local
+%fields and their integers
+%
+%
+%22-xx  Topological groups, Lie groups 22Exx Lie groups 22E45
+%Representations of Lie and linear algebraic groups over real
+%fields: analytic methods {For the purely algebraic theory, see
+%20G05}
+%
+%
+%46-xx  Functional analysis 46Fxx Distributions, generalized
+%functions, distribution spaces 46F10 Operations with distributions
+%
+%14-xx  Algebraic geometry 14Lxx Algebraic Groups 14L24 Geometric
+%invariant theory [See also 13A50] 14L30 Group actions on varieties
+%or schemes (quotients) [See also 13A50, 14L24]
+%22E35          Analysis on $p$-adic Lie groups
+\date{\today}
+\maketitle
+% \begin{center}
+% with an appendix
+% by Alexander Kemarsky and Eitan Sayag\end{center}
+\begin{abstract}
+
+For a real reductive group $G$,
+the center $\fz(\cU(\fg))$ of the universal enveloping algebra of the Lie algebra $\fg$ of $G$ acts on the space of distributions on $G$.
+This action proved to be very useful (see e.g. \cite{HCBul,HCReg,Sha,Bar}).
+
+
+Over non-Archimedean local fields, one can replace the action of  $\fz(\cU(\fg))$  by the action of the Bernstein center $\fz$ of $G$, i.e. the center of the category of smooth representations.
+However, this action is not well studied. In this paper we provide some tools to work with this action and prove  the following results.
+\begin{itemize}
+
+\item The wave-front set of any $\fz$-finite distribution $\xi$ on $G$ over any point $g\in G$ lies inside the nilpotent cone of $T_g^*G \cong \fg$.
+
+\item Let $H_1,H_2 \subset G$ be symmetric subgroups. Consider the space $\cJ$ of $H_1\times H_2$-invariant distributions on $G$. We prove that the $\fz$-finite distributions in $\cJ$ form a dense subspace. In fact we prove this result in wider generality, where the groups $H_i$ are spherical groups of certain type and the invariance condition is replaced by equivariance.
+\end{itemize}
+
+Further we apply those results to density and regularity of spherical characters.
+
+
+
+
+ The first  result can be viewed as a version of Howe's expansion of characters.
+%Namely, Howe's expansion theorem is equivalent to the fact that the Fourier %transform of a pullback
+%We deduce from this density of spherical characters of admissible representations %in $\cI$.
+
+The second result can be viewed as a spherical space analog of
+%In the group case this density follows from
+a classical theorem on density of characters of admissible representations.
+It can also be viewed as a spectral version of Bernstein's localization principle.
+
+In the Archimedean case, the first result is well-known and the second remains open.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+%\subsection{Main results}
+
+
+Let $\mathbf{G}$ be a reductive group defined over a non-Archimedean local field $F$. Let $G:=\mathbf{G}(F)$ and let $\Sc(G)$  be the space of locally constant compactly supported functions on $G$. Let $\fz:=\fz(G):=\End_{G \times G}(\Sc(G))$ denote the Bernstein center (see \Cref{subsec:Ber}). The action of $\fz$ on $\cS(G)$ gives rise to the dual action on the space of distributions $\cS^*(G)$.
+
+In this
+paper we study $\fz$-finite distributions, i.e. distributions $\xi$ such that $\dim \fz\xi< \infty $.
+
+\subsection{Wave-front set of $\fz$-finite distributions}
+Our first result concerns the  wave-front set of such distributions.
+For  $x\in G$ let $WF_{x}(\xi)$ denote the intersection of the wave-front set of $\xi$ with the cotangent space $T_x^*G$ (see \Cref{subsec:WF}).
+
+In \Cref{sec:WF} we prove
+\begin{introthm}\label{thm:main}
+Suppose that $F$ has characteristic zero. Let $\xi \in \cS^*(G)$ be a $\fz$-finite distribution. Then for any $x\in G$ we have
+\begin{equation}
+WF_{x}(\xi) \subset \cN
+\end{equation}
+where $\cN \subset \fg^*$ is the nilpotent cone, and we identify \DimaA{the Lie algebra} $\fg$ with $T_xG$ using the right action\footnote{Since $\cN$ is invariant by conjugation it does not matter whether we use the right or the left action.}.
+\end{introthm}
+
+Our main tool is the theory of fuzzy balls. This theory was developed for $\mathbf{G}= \GL_n$ in \cite{S}, using some ideas from \cite{H,H2}. In \Cref{subsec:PrelFuzzy,sec:balls} we recall the relevant part of this theory and adapt it to general reductive groups.
+
+\DimaA{
+\begin{introremark}
+We need the characteristic zero assumption since we use the exponentiation map in order to identify a neighborhood of zero in $\fg$ with a neighborhood of the unit element in $G$. For $G=\GL_n$ one can use the map $X \mapsto \mathrm{Id} + X$ (as in \cite{S}) and drop the assumption on the characteristic. Probably, for other classical groups one can use the Cayley map, and considerably weaken the assumption on the characteristic.
+\end{introremark}
+}
+\subsection{Density of $\fz$-finite distributions}
+
+% In this paper we often consider closed subgroups of $G$ together with their characters. Will will use the term \emph{twisted pair} $(G,(H,\chi))$ for such data. Let $(G,(H_i,\chi_i))$ where $i=1,2$ be two twisted pairs.
+\Rami{Let $H_1,H_2\subset G$ be two (closed) subgroups and $\chi_i$ be characters of $H_i$.}
+Consider the two-sided action of $H_1\times H_2$ on $G$ and let $$\cI:=\Sc^*(G)^{(H_1\times H_2,\chi_1\times\chi_2)}$$ be the space of $(H_1\times H_2,\chi_1\times\chi_2)$-equivariant distributions on $G$. Note that the Bernstein center $\fz$ acts on $\cI$.
+% Let $\fz(G):=\End_{G\times G}(\Sc(G))$ denote the Bernstein center of $G$, i.e. the center of the category of smooth representations of $G$, see \Cref{subsec:Ber} for more details.
+
+We will require some conditions on the pairs $(G,H_i)$. We will describe those conditions in \Cref{defn:FinMult} below. %\Cref{subsec:FinType} below.
+We will call  a pair \Rami{$(G,H)$} satisfying these  conditions \textit{a \Rami{pair of finite type}}.    Conjecturally, if $F$ has characteristic zero then this holds for all spherical pairs. As explained below in \Cref{subsubsec:FinGen}, many cases of this conjecture follow from \Cref{sec:FinGen} and \cite[Theorem A]{AAG}, based on \cite[Theorem 5.1.5]{SV}, and \cite{Del}. Those cases include all symmetric pairs of reductive groups. %(with trivial $\chi$).
+In what follows we assume that  the \Rami{pairs $(G,H_i)$ are of finite type}.% SV Write: "This includes the vast majority of spherical varieties (e.g., %in Wasserman’s tables [Was96] of rank 2 spherical varieties, only three %fail to be wavefront), and in particular covers the Whittaker, Gross-Prasad, %and all symmetric cases.
+
+\begin{introthm}[see \Cref{sec:Dense} below] \label{thm:Dense}
+The space of $\fz$-finite distributions in $\cI$ is dense in $\cI$.
+\end{introthm}
+
+\subsection{Applications}
+
+Important examples of $\fz$-finite distributions in $\cI$ are $(H_{1}\times H_{2},\chi_1\times \chi_2)$-spherical characters of  admissible (finite length)  representations (see \Cref{def:SphChar}). It turns out that those examples are exhaustive. Namely, we have the following proposition.
+
+\begin{introprop}[see \Cref{sec:DistChar} below]\label{prop:DistChar}
+%Identify $\cI$ with the space of invariant generalized functions  $(\cH(G)^*)^{H_{1}\times %H_{2},\chi_1\times \chi_2}$.
+Any $\fz$-finite distribution in $\cI$ is an  $(H_1\times H_2, \chi_1\times \chi_2)$-spherical character of some admissible representation of $G$.
+\end{introprop}
+
+Together with \Cref{thm:Dense} it implies
+
+\begin{introcor}\label{cor:SphCharDense}
+The space of $(H_1\times H_2, \chi_1\times \chi_2)$-spherical characters of admissible representations of $G$ is dense in $\cI$.
+\end{introcor}
+
+\Cref{thm:main} provides a simple proof of the easy part of Harish-Chandra's regularity theorem \cite{HC_sub,H2}, namely the regularity of the character on the set of regular semi-simple elements. In \Cref{sec:reg} we generalize this result to the realm of spherical pairs. For that, we introduce the notion of $H_1\times H_2$-cotoric elements and prove
+the following result.
+%to the realm of symmetric pairs, which also slightly generalizes the main %result of \cite[\S 5]{RR}.
+\begin{introcor}\label{thm:reg}
+Suppose that $F$ has characteristic zero. Let $\xi \in \cI$ be a $\fz$-finite distribution.
+Then $\xi$ is smooth in the neighborhood of any $H_1\times H_2$-cotoric element.
+\end{introcor}
+This results generalizes the main result of \cite[\S 5]{RR}, since if $H_1=H_2$ is a symmetric subgroup then the $H$-regular semisimple elements are cotoric (see \Cref{lem:SymSmooth}).
+
+%In fact, we prove prove a certain more general result in the realm of spherical pairs.
+
+
+One can use \Cref{thm:main,thm:Dense} in order to simplify the analysis of invariant distributions. Together they imply
+
+
+\begin{introcor}\label{cor:WF}
+The subspace of distributions in $\cI$ whose wave-front set at any point is contained in the nilpotent cone in the dual Lie algebra $\fg^*$ is dense in $\cI$.
+\end{introcor}
+
+
+
+\subsection{Related results}
+
+
+The germ at the unit element of the character of an irreducible representation of $G$ expands as a linear combination of Fourier transforms of invariant measures of nilpotent orbits. This was shown in \cite{H} for $\mathbf{G}=\GL_n$ and in \cite{HCQ} for general $\mathbf{G}$. This cannot be naively generalized to the case of symmetric pairs, since the nilpotent orbital integrals are not defined for symmetric spaces in general. However, in \cite[\S 7]{RR} it is shown that the germ at the unit element of a spherical character is a Fourier transform of a distribution supported on the nilpotent cone.
+
+
+\Cref{thm:main}  can be viewed as a version of these results, which gives less information but works in  wider generality. Namely, it
+implies that the germ of a spherical character of any spherical pair is a Fourier transform of a distribution supported near the nilpotent cone.
+
+
+%Howe expansion, Harish-Chandra, Rader-Rallis generalize
+Distributions coming from the representation theory are often $\fz$-finite. In the Archimedean case (where $\fz$ means the center of the universal enveloping algebra of the Lie algebra) this was widely exploited. For example it was used to prove the Harish-Chandra regularity theorem (\cite{HCBul,HCReg}),
+uniqueness of Whittaker models (\cite{Sha}) and Kirillov's conjecture
+(\cite{Bar}). Recently, it was used in \cite{JSZ} to prove uniqueness of Ginzburg-Rallis models and in \cite{AG_ZR} to show non-vanishing of Bessel-like functions. However, in the non-Archimedean case there were no tools that use finiteness of distributions under the Bernstein center. This work provides such a tool.
+
+A classical result (see \cite[\S A.2]{DKV} and \cite[Appendix]{Kaz})
+ says that characters of admissible representations span a dense subspace of the space of conjugation-invariant distributions on $G$. One can view \Cref{cor:SphCharDense} as the relative counterpart of this result.
+
+One can attempt to generalize \Cref{thm:Dense} in the following direction. Let an $l$-group $G$ act on an $l$-space $X$, and let $\cE$ be a $G$-equivariant sheaf on $X$. Let a complex commutative algebra $A$ act on $\cS(X,\cE)$. Let $\cI:=\cS^*(X,\cE)^G$ be the space of invariant distributional sections of $\cE$. Assume that $A$ preserves $\cI$. Is the space of $A$-finite distributions in $\cI$ dense in $\cI$? Another important special case of this question is the case when $A=\cS(Y)$ where $Y$ is some $l$-space and the action of $A$ on $\cS(X)$ is given by a map from $X$ to $Y$.
+In this case the positive answer is given by Bernstein's localization principle \cite[\S 1.4]{BerP}.
+Thus, one can view \Cref{thm:Dense} as a spectral version of Bernstein's localization principle.
+
+
+The Archimedean analogs of \Cref{thm:Dense} as well as of Bernstein's localization principle are not known in general.
+
+
+\subsection{Tools developed in this paper}
+
+\subsubsection{Pairs of finite type}\label{subsubsec:FinGen}
+\Rami{
+\begin{introdefn}\label{defn:FinMult}
+
+Let $H<G$ be a closed subgroup and $\chi$ be its character.
+We say that the pair $(G,H)$ has \emph{finite type} if
+for any character $\chi$ of $H$ and any compact open %congruence
+subgroup $K<G$, the module $(\ind_{H}^{G}\chi)^K$
+%$\Sc(G/H,E_{\chi^{-1} \Delta_{H}^{-1}})^K$
+  over the Hecke algebra
+$\mathcal{H}_K(G)$ is
+finitely generated.
+\end{introdefn}
+
+In \Cref{sec:FinGen} we give  the following criterion for  pairs to be of  finite type.
+
+\begin{introtheorem}[cf. \Cref{thm:ExpFinGen}]\label{thm:FinGen}
+Let $H$ be a closed subgroup of $G$. Let $\mathbf{P}$ be a minimal parabolic  subgroup of $\mathbf{G}$ and $P=\mathbf{P}(F)$. Suppose that $H$ has finitely many orbits on $G/P$.
+Suppose that for any
+irreducible smooth representation $\rho$ of $G$ and any character $\chi$ of $H$ we have
+\begin{equation} \label{eq:FinMult}
+\dim\Hom_{H}(\rho|_{H}, \chi) < \infty .
+\end{equation}
+ Then the  pair  $(G,H)$ is of  finite type.
+ %, i.e. for any compact open %congruence
+% subgroup $K<G(F)$, $(ind_{H(F)}^{G(F)}\chi)^K$ is a
+% finitely generated module over the Hecke algebra
+% $\mathcal{H}_K(G(F))$.
+\end{introtheorem}
+
+\begin{introrem}$\,$
+\begin{enumerate}
+\item In fact, \Cref{thm:ExpFinGen} gives a more precise statement, which deduces finite generation of $(\ind_{H}^{G}\chi)^K$ from formula \eqref{eq:FinMult} for a specific character derived from $\chi$. One can strengthen other results of this paper in a similar way. However, this will require longer bookkeeping that we chose to avoid.
+
+\item An incomplete version of \Cref{thm:ExpFinGen} appeared in \cite{AAG}, see \Cref{rem:AAG} for more details.
+
+\item The condition \eqref{eq:FinMult} is proven in \cite{Del} and \cite[Theorem 5.1.5]{SV} for many cases, including arbitrary symmetric pairs  over a field with characteristic different from 2.
+\end{enumerate}
+\end{introrem}}
+%
+\subsubsection{Representations generated by $\fz$-finite distributions}
+In order to prove \Cref{prop:DistChar} we proved the following lemma:
+\begin{introlem}[see \Cref{sec:DistChar}]\label{lem:adm}
+\Rami{Let $(G,H)$ be a  pair of   finite type. Let $\chi$ be a character of $H$.
+Consider the left action of $H$ on $G$ and let}
+%Let
+$\xi \in \cS^*(G)^{(H,\chi)}$ be an $(H,\chi)$-equivariant $\DimaA{\fz}$-finite distribution. Then \RamiB{both $\cS(G)*\xi$ and $\xi*\cS(G)$} are admissible representations of $G$.
+\end{introlem}
+
+
+This lemma implies the following corollary:
+
+\begin{introcor}\label{cor:adm}
+Let $\xi \in \cS^*(G)$ be a $\fz$-finite distribution. Then $\RamiB{\cS(G)*\xi * \cS(G)}$ is an admissible representation of $G\times G$.
+\end{introcor}
+
+\subsubsection{Fuzzy balls}
+The theory of fuzzy balls was developed in \cite{S} based on \cite{H,H2} for $\mathbf{G}=GL_n$. This theory implies that any irreducible representation is annihilated by a certain collection of elements of the Hecke algebra. In \Cref{subsec:PrelFuzzy,sec:balls} we adapt this statement to representations of a general reductive group (see \Cref{thm:FuzzyFin}).
+
+\subsubsection{Relations between convolution and exponentiation}
+The exponentiation maps an open neighborhood $U$ of zero in the Lie algebra of $G$ to $G$. This gives rise to a map of the algebra $\cS(U)$ of smooth compactly supported functions on $U$ (with respect to convolution) to the Hecke algebra of $G$. Unfortunately, this map is not a homomorphism. In \Cref{prop:FouExp} we show that it does behave as a homomorphism on certain pairs of functions.
+
+\subsection{Idea of the proof}
+
+\subsubsection{Sketch of the proof of  \Cref{thm:main}}
+
+We first analyze the representation generated by $\xi$ under the two-sided action of the Hecke algebra  $\cH(G)$, which is admissible by \Cref{cor:adm}.
+%We show using the theory of the Bernstein center that
+%this representation is admissible.
+Then we use the theory of fuzzy balls, that produces, for any admissible representation, a large collection of elements   in the Hecke algebra $\cH(G)$ that annihilate it. Those elements will also annihilate $\xi$. In other words, for certain   $e_B \in \cH(G)$ we have the following vanishing of convolutions
+\begin{equation}\label{=:van}
+e_B * \xi=0
+\end{equation}
+Next we want to linearize this information. For this we use the exponentiation map and \Cref{prop:FouExp}. Unfortunately,  \Cref{prop:FouExp} is not directly applicable to the pair $(e_B,\xi)$. However, we use the vanishing \eqref{=:van}
+to construct other vanishing convolutions, to which \Cref{prop:FouExp} is applicable. Thus we get that  certain convolutions on the Lie algebra vanish. Those vanishings imply  the desired restriction on the wave front set.
+
+\subsubsection{Sketch of the proof of \Cref{thm:Dense}}
+Let us assume for simplicity that $\chi_i$ are trivial and $H_i$ are unimodular.
+To prove \Cref{thm:Dense} we first note that $\cI$ is dual to the space $\cS(G)_{H_1\times H_2}$ of  $(H_1\times H_2)$-coinvariants of $\Sc(G)$. We can decompose $\Sc(G) $ to a direct sum with respect to Bernstein blocks. This leads to a decomposition of $\cS(G)_{H_1\times H_2}$. The finite type assumption implies that each summand is finitely generated over $\DimaA{\fz}$. Thus Artin-Rees Lemma and Hilbert's Nullstellensatz imply that the space of $\DimaA{\fz}$-finite functionals on those summands is dense in the space of arbitrary functionals.
+
+For technical reasons, it is more convenient to work with unions of Bernstein blocks which correspond to compact open subgroups of $G$ than with individual Bernstein blocks.
+
+% To prove \Cref{prop:DistChar} we show that every $\fz(G)$-finite distribution $\xi \in \cI$, the representation $\xi * \cS(G)$ obtained by convolving $\xi$ with all smooth compactly supported functions
+% is admissible, and $\xi$ is its spherical character.
+
+
+
+
+
+\subsection{Future applications}
+
+We believe that \Cref{cor:WF}  can be used in order to prove the following analog of Harish-Chandra's density theorem \cite[Theorem 3.1]{HCQ}.
+
+\begin{introconj}
+Suppose that $G$ is quasisplit. Let $B$ be a Borel subgroup of $G$, $U$ be the nilradical of $B$, $\psi$ be a non-degenerate character of $U$,  $H\subset G$ be a reductive spherical subgroup and $X=G/H$. Let $\cO$ be the union of all open $B$-orbits in $X$.
+
+Then the sum of the  one-dimensional spaces $\Sc^*(Ux)^{U,\psi}$, where $x$ ranges over $\cO$, is dense in $\Sc^*(X)^{U ,\psi }$.
+\end{introconj}
+
+
+
+%
+% % The study of $\fz$-finite distributions can be applied to the study of general distributions, since in many cases one can approximate a non-$\fz$-finite distribution by $\fz$-finite distributions with similar properties. For example, in our work in progress \cite{AG_Zdense} we show that the space of $\fz$-finite $H_1\times H_2$ bi-invariant distributions on $G$ is dense in the space of all $H_1\times H_2$ bi-invariant distributions on $G$, where $H_1$ and $H_2$ are spherical subgroups of $G$ satisfying some weak condition.
+%
+% This density can be used in order to prove analogs of Harish-Chandra's theorem \cite[Theorem 3.1]{HCQ} on density of orbital integrals since instead of approximating general distributions it is enough to approximate $\fz$-finite distributions, and \Cref{thm:main} can be helpful in this task.
+%
+% In our work in progress \cite{AG_OrbitDense} we use \cite{AGK} and \cref{thm:main,thm:Dense} to prove density of regular ($\psi$-twisted) $U$-orbital integrals inside the space  of distributions on $X$ that change under the action of the unipotent radical $U$ of $B$ by $\psi$.
+
+
+
+%we expansion, Harish-Chandra, Rader-Rallis generalize
+% % Over Archimedean local fields, it is common to consider distributions which are finite under the action of the center $\fz(\cU(\fg))$ of the universal enveloping algebra of the Lie algebra $\fg$. For example, this center was used to prove the Harish-Chandra regularity theorem (\cite{HCBul,HCReg}),
+% % % uniqueness of Whittaker models (\cite{Sha}) and Kirillov's conjecture
+% % % (\cite{Bar}). Recently, it was used in \cite{JSZ} to prove uniqueness of Ginzburg-Rallis models and in \cite{AG_ZR} to show non-vanishing of Bessel-like functions. However, in the non-Archimedean case there were no tools that use finiteness of distributions under the Bernstein center. This work shows that there are enough distributions with this property. In our previous work \cite{AG_WF} we show that the wave-front set of a $\fz$-finite distribution lies in the nilpotent cone.
+
+
+
+
+
+% Namely, let $G$ be a quasisplit reductive group, $B$ be its Borel subgroup, $U$ be the nilradical of $B$, $\psi$ be a non-degenerate character of $B$, and $X=G/H$ where $(G,H)$ is a pair of finite type.
+% In our work in progress \cite{AGK} we will introduce an open $B$-invariant subset $X_0\subset X$, and prove that any $(U,\psi)$-equivariant  distribution on $X$ supported outside $X_0$ whose wave-front set at any point lies inside the nilpotent cone in the dual Lie algebra $\fg^*$ vanishes. In   \cite{AG_OrbitDense} we use this theorem  and \cref{cor:WF} to prove density of $\psi$-twisted $U$-orbital integrals in $X_0$ inside the space  of $(U,\psi)$-equivariant distributions on $X$.
+
+In our work in progress \cite{AGK} we prove a non-archimedean analog of \cite{AG_ZR}, which we consider as a step towards this conjecture. Namely, we use \Cref{thm:main} in order to prove that under certain conditions on $H$  any $\fz$-finite distribution $\xi \in \Sc^*(X)^{U,\psi }$ which is supported in the complement to $\cO$  vanishes.
+
+In our work in progress \cite{AGM} we prove that the set of cotoric elements is open and dense in $G$ if $H_1,H_2$ are spherical subgroups. By
+\Cref{thm:reg} this implies that $H_1\times H_2$-  spherical characters are smooth almost everywhere.
+In fact, in \cite{AGM} we show that the dimension of the variety
+$$ \fS=\{(x,v) \in G \times \cN \, |\, \langle v, \fh_1x\rangle=0\}\subset T^*G$$
+equals the dimension of $G$. \Cref{thm:main} implies that the wave-front set of any $H_1\times H_2$-  spherical character lies in $\fS$. Thus we obtain a certain version of holonomicity for spherical characters.
+
+
+
+% Note that while the analog of \Cref{thm:main} is known for the Archimedean case, it cannot yet be used to prove an analog of \cite{AG_OrbitDense} since the analog of \cref{thm:Dense} is still unknown.
+
+
+
+
+
+
+
+\subsection{Structure of the paper}
+
+In \Cref{sec:prel} we give the necessary preliminaries
+%, including the wave-front set,
+on the Bernstein center.
+% and fuzzy balls.
+
+In \Cref{sec:DistChar} we prove \Cref{lem:adm} and deduce \Cref{prop:DistChar}.
+
+In \Cref{sec:Dense} we prove \Cref{thm:Dense}.
+
+In \Cref{sec:WF} we prove \Cref{thm:main}. In \Cref{subsec:WF,subsec:PrelFuzzy} we give the necessary preliminaries on  wave-front set and on fuzzy balls. In \Cref{sec:PfWF} we deduce \Cref{thm:main} from two main ingredients, which we prove  in \Cref{subsec:PfEigenFinSupp,subsec:pfFouExp}.
+In \Cref{subsec:PfEigenFinSupp} we prove the vanishing \eqref{=:van}. In \Cref{subsec:pfFouExp} we prove \Cref{prop:FouExp} that states that exponentiation commutes with convolution in certain cases.
+In \Cref{sec:reg} we prove  \Cref{thm:reg} and \Cref{lem:SymSmooth}, which allows to specialize \Cref{thm:reg} to the  symmetric pair case and thus obtain a generalization of \cite[\S 5]{RR}.
+
+In \Cref{sec:balls} we prove the statements on fuzzy balls that were formulated without proof in \Cref{subsec:PrelFuzzy}.
+
+In \Cref{sec:FinGen} we prove \Cref{thm:FinGen}.
+
+\subsection{Acknowledgements}
+\DimaA{We thank Moshe Baruch for motivating questions, Nir Avni and Erez Lapid for fruitful discussions, Joseph Bernstein for useful remarks and Yuval Flicker for careful proofreading.}
+
+A.A. was partially supported by NSF grant DMS-1100943 and ISF grant 687/13;
+
+D.G. was partially supported by ISF grant 756/12,  ERC grant 291612, and a Minerva foundation grant.
+
+\section{Preliminaries}\label{sec:prel}
+
+\subsection{Conventions}
+
+The following conventions will be used throughout the paper.
+
+\begin{itemize}
+\item Fix a non-Archimedean local field $F$.
+\item All the algebraic groups and algebraic
+varieties that we consider  are defined over $F$.
+%In particular, reductive means reductive over $F$.
+We will use bold letters, e.g. $\mathbf{G},\mathbf{X}$ to denote algebraic groups and varieties defined over $F$, and their non-bold versions to denote the $F$-points of these varieties, considered as $l$-spaces or $F$-analytic manifolds (in the sense of \cite{Ser}).
+
+ \item We will use capital Latin letters to denote $F$-analytic groups and algebraic groups, and the corresponding Gothic letters to denote their Lie algebras.
+
+\item For an $l$-group $H$
+\Rami{
+\begin{itemize}
+\item let  $\cM(H)$ denote the category of smooth representations of $H$
+
+\item let $\Delta_H$ denote the modular character of $H$
+
+\item if $H$ acts on an $l$-space $X$ and  $x\in X$, we denote by $H_x$ the stabilizer of $x$.
+
+\item If  $V$ is a representation of $H$ we denote by $V_H$ the space of coinvariants
+$$V_H:=V/(\Span\{v-hv\, | \, v\in V, \, h\in H\})$$
+\end{itemize}
+}
+\item Fix  a reductive group $\mathbf{G}$.
+% \item For a subgroup $H<G$ and a character $\chi$ of $H$ we denote by $E_{\chi}$ the natural $G$-equivariant sheaf on $G/H$ such that the stalk at $[1]$ coincides with $\chi$ as a representation of $H$.
+\item We say that a representation $\pi$ of $G$ is \emph{admissible} if it is finitely generated and $\pi^K$ is finite-dimensional for any open compact subgroup $K<G$. It is well-known that this property is equivalent to finite length.
+\item
+\RamiB{ For a sheaf $\cF$ on an $l$-space $X$ we denote by $\Sc(X,\cF)$ the space of compactly-supported sections and by $\Sc^*(X,\cF)$ the dual space.}
+% Dima: before we wrote
+%We use the notation of \cite[\S 1]{BZ}, but they don't have ths notation. %They use $\cF_c$ and $\cF^*$ instead.  }.
+\end{itemize}
+
+
+
+
+
+\subsection{Bernstein center}\label{subsec:Ber}
+% The Bernstein center $\fz(G)$ is defined in \cite{BD} to be the algebra of endomorphisms of the identity functor of the category $\cM(G)$ of smooth representations of $G$.
+% It is canonically isomorphic to the center of the algebra $\End_G(\cS(G))$ of $G$-endomorphisms of $\cS(G)$ and also to the  algebra $\End_{G\times G}(\cS(G))$ of endomorphisms of $\cS(G)$ considered as a representation of $G\times G$.
+%
+% \begin{thm}[\cite{BD}]
+% $\cH_K(G)$ is finitely generated over $\fz(G)$.
+% \end{thm}
+%
+% Merge with:
+
+In this subsection we review the basics of the theory of the Bernstein center from \cite{BD}.
+\begin{defn}
+The \emph{Bernstein center} $\DimaA{\fz}:=\fz(G)$ is the algebra of endomorphisms of the identity functor of the category $\cM(G)$ of smooth representations of $G$.
+\end{defn}
+
+\begin{defn}
+Let  $K<G$ be a compact open subgroup. \RamiB{Denote by $\cH_K(G)$ the corresponding Hecke algebra.
+  For $V\in \cM(G)$ denote by $V^{(K)}$ the subrepresentation generated by its $K$-fixed vectors. Denote also $$\cM_K(G):= \{V \in \cM(G)\, | V \text{ = }V^{(K)}\}$$} and $$\cM_{K} (G)^{\bot}:=
+\{V \in \cM(G)\, | V^K = 0\}.$$
+
+We have a functor $\mathcal{P}_K( V):=V^K$ from $\cM(G)$ to the category $\cM(\cH_K(G))$ of modules over $\cH_K(G)$.
+We call $K$ a \emph{splitting subgroup} if the category $\cM(G)$ is the direct sum of the categories $\cM_{K}(G)$ and $\cM_{K}(G)^{\bot}$, and the functor $\mathcal{P}_K:\cM_{K}(G) \to \cM(\cH_K(G))$ is an equivalence of categories. Recall that an abelian category $\mathcal{A}$ is a direct sum of two abelian subcategories $\mathcal{B}$ and $\mathcal{C}$, if every object of $\mathcal{A}$ is isomorphic to a direct sum of an object in $\mathcal{B}$ and an object in $\mathcal{C}$, and, furthermore, that there are no non-trivial
+morphisms
+between objects of $\mathcal{B}$ and $\mathcal{C}$.
+\end{defn}
+
+
+
+
+\begin{thm}[\cite{BD}]\label{thm:Ber}
+$\,$
+\begin{enumerate}
+\item The center of the algebra $\End_G(\cS(G))$ of $G$-endomorphisms of $\cS(G)$  is the algebra $\End_{G\times G}(\cS(G)) $ and the natural morphism from $\DimaA{\fz}$ to this center is an isomorphism.
+%  Note that the latter equals to the  algebra $\End_{G\times G}(\cS(G))$ of endomorphisms of $\cS(G)$ considered as a representation of $G\times G$.
+
+\item \label{it:split} The set of splitting subgroups defines a basis at 1 for the topology of $G$.
+
+\item For any splitting open compact subgroup $K\subset G$ we have
+
+\begin{enumerate}
+\item \label{1}   The center $\fz(\cH_K(G))$ of the $K$-Hecke algebra is a direct summand of the Bernstein center $\DimaA{\fz}$. In particular, the natural map $\DimaA{\fz}\to \fz(\cH_K(G))$ is onto.
+\item \label{2} \DimaA{The $K$-Hecke algebra} $\cH_K(G)$ is finitely generated \RamiB{as a module} over its center $\fz(\cH_K(G))$, and thus also over $\DimaA{\fz}$.
+\item \label{3} The algebra $\fz(\cH_K(G))$ is finitely generated over $\bC$ and has no nilpotents.
+\end{enumerate}
+\end{enumerate}
+\end{thm}
+
+
+\section{$\fz$-finite distributions and spherical characters}\label{sec:DistChar}
+
+%\subsection{Twisted pairs of finite type}\label{subsec:FinType}
+
+
+% \begin{defn}\label{defn:FinMult}
+% Let $H<G$ be a closed algebraic subgroup and $\chi$ be its character.
+% We say that the pair $(G,(H,\chi))$ has finite multiplicities if
+%
+% \begin{enumerate}
+% \item For any parabolic subgroup $P \subset G$, there is a finite number
+% of double cosets $P \setminus G / H$.
+%
+% \item \label{it:IntFinMult} For any irreducible smooth representation $\rho$ of $G$ we have
+% \begin{equation*} \label{IntFinMult}
+% \dim\Hom_{H}(\rho|_{H}, \chi) < \infty .
+% \end{equation*}
+% \end{enumerate}
+% \end{defn}
+
+
+
+
+
+
+\subsection{Admissible representations, $\fz$-finite distributions and proof of \Cref{lem:adm}}%$\,$
+
+%\subsection{Spherical characters}\label{sec:DenChar}
+%\setcounter{lemma}{0}
+
+%In this section we prove \Cref{lem:adm} and deduce \Cref{prop:DistChar}.
+% First let us recall the definition of the spherical character.
+
+
+
+%\Cref{thm:SphCharDense} immediately follows from \Cref{thm:main} and the %following proposition.
+
+% \begin{prop}\label{prop:DistChar}
+% Identify $\cI$ with the space of invariant generalized functions  $(\cH(G)^*)^{H_{1}\times H_{2},\chi_1\times \chi_2}$. Any $\DimaA{\fz}$-finite distribution in $\cI$ is a finite combination of  $(H_1\times H_2, \chi_1\times \chi_2)$-spherical characters of some admissible $\fz$-finite representations of $G$.
+% \end{prop}
+
+%For the proof we will need the following lemmas.
+
+%\begin{lem}\label{lem:adm}
+%Let $(G,(H,\chi))$ be a twisted pair of dual finite type.
+%Let $\xi \in \cS^*(G)^{H,\chi}$ be an $(H,\chi)$-equivariant $\fz(G)$-finite distribution. Then $V:=\cS(G)*\xi$ is an admissible representation of $G$.
+%\end{lem}
+\RamiB{We start with several criteria for admissibility of smooth representations. For these criteria we will need the following definition.
+
+\begin{defn}
+We say that a smooth representation $\pi$ of $G$ is
+\begin{itemize}
+\item  \emph{locally finitely generated} if for any compact open subgroup $K\subset G$ the module $\pi^K$ is  finitely generated over the Hecke algebra $\cH_K(G)$,
+\item \emph{$\fz$-finite} if there exists an ideal $I \subset \fz$ of finite codimension that acts by zero on $\pi$.
+\end{itemize}
+\end{defn}
+
+\begin{lem}\label{lem:ZfinAdm}
+Let $\pi \in \cM(G)$ be a $\fz$-finite smooth representation. Assume that for any compact open subgroup $K\subset G$ the space $\pi^K$ is finite-dimensional. Then $\pi$ is finitely generated (and thus admissible).
+\end{lem}
+\begin{proof}
+
+It is enough to show that $\pi\subset \cM_K(G)$ for some splitting subgroup $K\subset G$. Let  $I \subset \fz$ be an ideal of finite codimension that acts by zero on $\pi$.
+For any splitting $K$ denote by $i_K \subset \fz$ the idempotent that acts by identity on $\cM_K(G)$ and by zero on $\cM_{K} (G)^{\bot}$. Let $j_K$ be the image of $i_K$ in $\fz/I$. Since $\fz/I$ is finite-dimensional there exists a splitting $K$ such that $j_K=j_{K'}$ for any splitting subgroup $K'\subset K$,  thus $\pi^{K'}\subset\pi^{(K')}=\pi^{(K)}$ and thus, by \Cref{thm:Ber}\eqref{it:split}, $\pi=\pi^{(K)}$.
+%  $\\End_{\bC}(\pi)$ the image of the action of $\fz(\cH_K(G))$ on $\pi$ defined via the embedding $\phi:\fz(\cH_K(G))\to \fz(G)$ given by \cref{thm:Ber}\eqref{1}.
+% Since $\pi$ is $\fz$-finite, there exists a splitting $K$ such that $A_K=A_{K'}$ for any splitting subgroup $K'\subset K$.
+% For any $v\subset \pi$ one can find a splitting subgroup $K'\subset K$ such that $e_{K'}v=v$. Since $A_{K'}=A_K$ there exists  $z \in \fz(\cH_K(G))$ such that $zv=v$. On the other hand, $z$ acts by zero on the category $\cM_{K} (G)^{\bot}$ and thus  $v \in \cM_K(G)$.
+\end{proof}
+
+\begin{cor}\label{cor:zLocFinGenAdm}
+Any $\fz$-finite locally finitely generated $\pi \in \cM(G)$ is admissible.
+\end{cor}
+\begin{proof}
+By \Cref{lem:ZfinAdm} and \Cref{thm:Ber}\eqref{it:split} it is enough to show that $\pi^K$ is finite-dimensional for any  splitting subgroup $K\subset G$. This follows from \Cref{thm:Ber}(\ref{1},\ref{2}).
+\end{proof}
+
+\begin{prop}\label{prop:LocFinAdm}
+Let $\pi \in \cM(G)$ be  locally finitely generated. Then
+\begin{enumerate}[(i)]
+\item \label{it:AdmQuo}any $\fz$-finite quotient $\rho$ of $\pi$ is admissible,
+\item \label{it:AdmSub}any $\fz$-finite subrepresentation $\rho$ of $\widetilde{\pi}$ is admissible.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Part \eqref{it:AdmQuo} follows from \Cref{cor:zLocFinGenAdm}. To prove part \eqref{it:AdmSub} denote by $\rho_{\bot} \subset \pi$ the joint kernel of all the functionals in $\rho$. Then $\rho \subset (\rho_{\bot})^{\bot}\cong\widetilde{\pi/\rho_{\bot}}$. Since $\pi/\rho_{\bot}$ is admissible by part \eqref{it:AdmQuo}, we get that $\rho$ is admissible.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{lem:adm}]
+$\,$
+\begin{enumerate}[(i)]
+\item \label{it:VKFin} \emph{Proof that $\Sc(G)*\xi$ is admissible.}\\
+%Let $H$ act on $G$ (and on $H$) by $h(g):=gh^{-1}$. This gives rise to an action of $H$ on $\cS(G)$.
+%Let $\cV:=\cS(G)_{H,\chi^{-1}}$.
+Consider the natural epimorphism $\Sc(G)\onto \Sc(G)*\xi$. It is easy to see that there exists a character $\chi'$ of $H$ such that this epimorphism factors through $\ind_H^G(\chi')$. Since $(G,H)$ has finite type, $\ind_H^G(\chi')$ is locally finitely generated and thus, by \Cref{prop:LocFinAdm}\eqref{it:AdmQuo},
+$\Sc(G)*\xi$ is admissible.
+
+% $\cV$. Let $\cF$ be the natural $G$-equivariant sheaf on $G/H$ such that $\cV=\cS(G/H,\cF)$. Since the stalks of $\cF$ are 1-dimensional, there is a character $\chi'$ s.t. $\cV=ind_H^G(\chi') $
+% We have $\cF_{[1]}=\cS(H)_{(H,\chi^{-1})}$. Thus as an $H$-module $\cF_{[1]}$ is the character ${\chi \Delta_{H}}$ and thus $\cV \cong \Sc(G/H,E_{\chi \Delta_{H}})$.
+%
+%  From the considerations above $V^K$ is a quotient of $\ind_H^G(\chi')^{K}$. Since $(G,H)$  is of   finite type, this implies that $V^K$ is finitely generated over $\cH_K(G)$. By \Cref{thm:Ber}(\ref{2}) this implies that $V^K$ is finitely generated over $\fz$. Let $\phi_i:= \lambda_{i}*\xi$ be generators. Since $\xi$ is $\fz$-finite and the action of $\fz$ commutes with the convolution with $\lambda_{i}$, $V^K$ is finite-dimensional.
+
+\item \emph{Proof that  $\xi*\Sc(G)$ is admissible.}\\
+Let $G$ act on itself by $g \cdot x = xg^{-1}$. This gives rise to an action of $G$ on $\Sc^*(G)^{(H,\chi)}$. Let $\cF$ be the natural equivariant sheaf on $X= G/H$ such that $\Sc^*(G)^{(H,\chi)}\cong\Sc^*(X,\cF)$. Consider $\xi$ as an element in $\Sc^*(X,\cF)$. Then
+$$\xi*\Sc(G) \into \widetilde{\Sc(X,\cF)}=\widetilde{\ind_H^G(\chi'')}$$
+for some character $\chi''$ of $H$, and \Cref{prop:LocFinAdm}\eqref{it:AdmSub} implies  that
+$\xi*\Sc(G)$ is admissible.
+\end{enumerate}
+\end{proof}
+}
+%The following immediately follows from \cref{lem:DualFinMult}.
+%
+\subsection{Spherical characters and proof of \Cref{prop:DistChar}}$\,$
+
+
+
+Let us recall the definition of  spherical character.
+\begin{defn}\label{def:SphChar}
+%Fix a Haar measure $\mu$ on $G$
+Let $(\pi,V)$ be an admissible representation of $G$. Let $(\tilde \pi,\tilde V) $ be its smooth contragredient. Let $H_1,H_2 \subset G$ be subgroups and $\chi_1,\chi_2$ be their characters. Let $l_{1}\in(V^*)^{H_1,\chi_1^{-1}}$ and $l_{2}\in(\tilde V^*)^{H_2,\chi_2^{-1}}$ be equivariant functionals. The \emph{spherical character} $\Xi^{\pi}_{l_1,l_2} \in \cH(G)^*$ is the generalized function on $G$ given by
+\begin{equation}
+\Xi^{\pi}_{l_1,l_2}(f) := \langle l_2 , \pi^*(f) l_1 \rangle.
+\end{equation}
+
+We refer to such spherical characters as  $(H_1\times H_2, \chi_1\times \chi_2)$-spherical characters of $\pi$.
+\end{defn}
+Since we can identify $\cI$ with the space  $(\cH(G)^*)^{H_{1}\times H_{2},\chi_1\times \chi_2}$ of invariant generalized functions, we can consider the spherical character as an element in $\cI$.
+
+\begin{lem}[see \Cref{subsec:FinDual}]\label{lem:admFin}
+Let $(G,H)$ be a  pair of  finite type. Let $V$ be an admissible representation of $G$ and $\chi$ be a character of $H$. Then $\dim V_{(H,\chi)}< \infty$.
+\end{lem}
+
+\begin{proof}[Proof of \Cref{prop:DistChar}]
+Let $\xi\in \cI$.  Consider the pullback of $\xi$ to $G\times G$ under the multiplication map. This gives us a $G$-invariant bilinear form $B$ on $\cH(G)$. Let $\cL$ be its left kernel and $\cR$ be its right kernel, $M:=\cL\backslash  \cH(G)$ and $N:=\cH(G)/\cR$. \Rami{We consider the right $G$-module $M$ as a left one using the anti-involution $g \mapsto g^{-1}$.  We get} a non-degenerate pairing between $M$ and $N$. \Cref{lem:adm} implies that $M$ and $N$ are admissible and thus $M=\tilde N$.  We can consider the form $B$ as an element in $(M_{H_1,\Rami{\chi_1}}\otimes N_{H_2,\Rami{\chi_2}})^*$.
+\Rami{Since the pairs $(G,H_i)$ are of   finite type}, \Cref{lem:admFin} implies that  $M_{H_1,\Rami{\chi_1}}$ and $N_{H_2,\Rami{\chi_2}}$ are finite-dimensional and thus
+$$(M_{H_1,\chi_1}\otimes N_{H_2,\chi_2})^*\cong (M_{H_1,\chi_1})^*\otimes (N_{H_2,\chi_2})^*\cong (M^*)^{H_1,\chi_1^{\Rami{-1}}}\otimes (N^*)^{H_2,\chi_2^{\Rami{-1}}}.$$
+Therefore $B$ defines an element in $(M^*)^{H_1,\chi_1^{\Rami{-1}}}\otimes (N^*)^{H_2,\chi_2^{\Rami{-1}}}$ which can be written in the form $B=\sum_{i=1}^k l_1^i \otimes l_2^i$.
+Let $l_1:=(l_1^1,\dots,l_1^k)\in ((M^k)^*)^{H_1,\chi_1^{\Rami{-1}}},\,l_2:=(l_2^1,\dots,l_2^k)\in ((N^k)^*)^{H_2,\chi_2^{\Rami{-1}}}$
+ It is easy to see that $$\xi=\sum_{i=1}^k \Xi^M_{l_1^i,l_2^i}=\Xi^{M^k}_{l_1,l_2}.$$
+\end{proof}
+
+
+
+
+
+\section{Density of $\fz$-finite distributions}\label{sec:Dense}
+\setcounter{lemma}{0}
+For the proof of \Cref{thm:Dense} we will need the following %notation and
+\RamiB{lemma}.
+
+
+\Dima{
+\begin{lem}\label{lem:(K)}
+Let $H<G$ be a closed subgroup and $\chi$ be a character of $H$.
+Then there exists a character $\chi'$ of $H$ such that for any
+ $V\in \cM(G)$ and any splitting subgroup $K\subset G$ we have
+$$(V^{(K)})_{(H,\chi)}\cong (\ind_H^G\chi')^K \otimes _{\cH_K(G)} V^K .$$
+Here we consider the left ${\cH_K(G)}$-module $(\ind_{H}^G\chi')^K $ as a right one using the anti-involution $g \mapsto g^{-1}.$\end{lem}
+\begin{proof}
+First note that $V^{(K)} \cong \cH(G) \otimes _{\cH_K(G)} V^K,$ where the action of $G$ is given by the left action on $\cH(G)$.
+\RamiB{
+Let $H$ act on $G$ from the left and $G$ act on itself by $g\cdot x = x g^{-1}$. This gives an action of $G$ on $\cH(G)_{(H,\chi)}$. It is easy to see that we have an isomorphism  $\cH(G)_{(H,\chi)}\cong (\ind_H^G\chi')$ for some character $\chi'$ of $H$.
+ Now}
+%\begin{multline*}
+$$(V^{(K)})_{(H,\chi)}\cong \cH(G)_{(H,\chi)} \otimes _{\cH_K(G)} V^K \cong  \ind_H^G\chi' \otimes _{\cH_K(G)} V^K \cong  (\ind_H^G\chi')^K \otimes _{\cH_K(G)} V^K.
+$$
+%\end{multline*}
+\end{proof}
+}
+% The following lemma is an immediate corollary of Nakayama's lemma and Hilbert's Nullstellensatz.
+\begin{lem}\label{lem:comalg}
+Let $A$ be a unital commutative algebra finitely generated over $\bC$. Let $M$ be a finitely generated $A$-module, and $M^*$ denote the space of all $\bC$-linear functionals on $M$. Then the space of $A$-finite vectors in $M^*$ is dense in $M^*$.
+\end{lem}
+\begin{proof}
+It is enough to show that the intersection of the kernels of all $A$-finite functionals on $M$ is zero. Let $v$ be an element of this intersection,  $\fm\subset A$ be any maximal ideal and $i$ be any integer. Then $M/ \fm^iM$ is finite-dimensional over $\bC$ and thus any functional on it defines an $A$-finite functional on $M$. This functional vanishes on $v$, and thus the image of $v$ in $M/ \fm^iM$ is zero. We conclude that $v$ belongs to the space $\bigcap_{\fm} \bigcap_{i} (\fm^iM)$, which is zero by the Artin-Rees lemma.
+\end{proof}
+\Dima{
+\begin{proof}[Proof of \Cref{{thm:Dense}}]
+Denote $X_i:=G/H_i$. For some line bundle $\cF_1$ on $X_1$ we have
+$$\cI \cong \Sc^*(X_1,\cF_1)^{(H_2,\chi_2)} \cong (\Sc(X_1,\cF_1)_{(H_2,\chi_2^{-1})})^*.$$
+Thus it is enough to show that for any $f\in \Sc(X_1,\cF_1)_{(H_2,\chi_2^{-1})}$ such that $\langle \xi, f\rangle=0$ for any $\DimaA{\fz}$-finite distribution $\xi \in \cI,$ we have $f=0$. Let $f$ be like that. Let $K<G$ be a splitting open compact subgroup that fixes a representative of $f$ in $\Sc(X_1,\cF_1)$. Note that $V:=\Sc(X_1,\cF_1)=\ind_{H_{1}}^G\chi_1'$ for some character $\chi_1'$ of $H_1$ . \RamiB{Since $K$ is a splitting subgroup, $V^{(K)}$  is a direct summand of $V$ as a $G$-representation. Hence} $M:=(V^{(K)})_{(H_2,\chi_2^{-1})}$ is a direct summand of $V_{(H_2,\chi_2^{-1})}$ as a $\DimaA{\fz}$-module which contains $f$. Therefore it is enough to show that the space of $\DimaA{\fz}$-finite vectors in $M^*$ (which by \Cref{thm:Ber}\eqref{1} equals  the space of $\fz(\cH_K(G))$-finite vectors in $M^*$) is dense in $M^*$. By \Cref{lem:(K)}, \RamiC{there exists a character $\chi_2'$ of $H_2$ such that}
+$$
+M=(\ind_{H_2}^G\chi_{2}')^K \otimes _{\cH_K(G)} V^K = (\ind_{H_2}^G\chi_{2}')^K \otimes _{\cH_K}(\ind_{H_{1}}^G\chi_{1}')^K,
+$$
+where we consider the left ${\cH_K(G)}$-module $(\ind_{H_2}^G\chi_{2}')^K $ as a right one using the anti-involution $g \mapsto g^{-1}$.
+The assumption implies that $(\ind_{H_i}^G\chi_{i}')^K $ are finitely generated over $\cH_K(G)$. By \Cref{thm:Ber}\eqref{2} this implies that they are also finitely generated over $\fz(\cH_K(G))$.
+%Thus
+%$$\Sc(X_2,E_{\chi_2^{-1} \Delta_{H_{2}}^{-1}})^{K}\otimes _{\fz(\cH_K(G))}\Sc(X_1,E_{\chi_1^{-1}\Delta_{H_1}^{-1}})^K$$
+%is finitely generated over $\fz(\cH_K(G))$. % (or equivalently over $\fz(G)$).
+ Thus $M$ is also finitely generated over $\fz(\cH_K(G))$.
+ The assertion follows now from \Cref{lem:comalg} in view of  \Cref{thm:Ber}\eqref{3}.
+\end{proof}}
+
+
+
+\section{Wave-front set of $\fz$-finite distributions and the proof of \Cref{thm:main}}\label{sec:WF}
+\setcounter{lemma}{0}
+%
+In this section we assume that $F$ has characteristic zero.
+\nextversion{Remove this assumption for classical groups?}
+%
+\subsection{Preliminaries on wave front set}\label{subsec:WF}
+
+
+
+
+\RamiD{
+In this section we give an overview of the theory of the wave front set as developed  by D.~Heifetz \cite{Hef}, following L.~H\"ormander (see \cite[\S 8]{Hor}). }\RamiD{For simplicity we ignore here the difference between distributions and generalized functions.}
+\begin{defn}\label{def:wf}$ $
+\begin{enumerate}
+\item
+Let $V$ be a finite-dimensional vector space over $F$.
+Let $f \in C^{\infty}(V^*)$ and $w_0 \in V^*$. We  say that $f$ \emph{vanishes asymptotically in the direction of} $w_0$
+%\footnote{\RamiQC{I do not really like this name. Do you have better suggestion?}}
+if there exists $\rho \in \Sc(V^*)$ with $\rho(w_0) \neq 0$ such that the function $\phi \in C^\infty(V^* \times F)$ defined by $\phi(w,\lambda):=f(\lambda w) \cdot \rho(w)$ is compactly supported.
+
+\item
+Let $U \subset V$ be an open set and $\xi \in \Sc^*(U)$. Let $x_0 \in U$ and $w_0 \in V^*$.
+We say that $\xi$ is \emph{smooth at} $(x_0,w_0)$ if there exists a compactly supported non-negative function $\rho \in \Sc(V)$ with $\rho(x_0)\neq 0$ such that the Fourier transform $\cF^*(\rho \cdot \xi)$ vanishes asymptotically in the direction of
+$w_0$.
+\item
+The complement in $T^*U$
+of the set of smooth pairs $(x_0, w_0)$ of $\xi$ is called the
+\emph{wave front set of} $\xi$ and denoted by $WF(\xi)$.
+
+\item For a point $x\in U$ we denote $WF_x(\xi):=WF(\xi)\cap T^*_xU$.
+\end{enumerate}
+\end{defn}
+
+\begin{remark}
+Heifetz  defined  $WF_{\Lambda}(\xi )$ for any open subgroup $\Lambda$ of $F^{\times}$ of finite index. Our definition above is slightly different from the definition in \cite{Hef}. They relate by
+% Let us explain the relation between
+% $WF_H (\xi )$ and $WF (\xi )$. First of all, $WF_H (\xi )$ is a subset of $T^*U -(U \times \{ 0\})$
+% stable under multiplication by $\lambda\in\Lambda$, where $\Lambda \subset F^{\times}$ is
+% some open subgroup (the definition of $WF_H$ from \cite{Hef} explicitly depends on a choice of
+% $\Lambda$, H\"ormander always takes $F=\R_{> 0}$), However it is not necessarily stable under multiplication by
+%  $F^{\times}$. Second,
+\begin{equation*}%\label{eq:WF_relation}
+WF(\xi)-(U \times \{0\})= WF_{F^{\times}}(\xi).
+\end{equation*}
+\end{remark}
+
+
+\RamiD{
+\begin{prop}
+[{see  \cite[Theorem 8.2.4]{Hor}  and \cite[Theorem 2.8]{Hef}}]\label{prop:SubPull}
+\label{submrtion}
+Let $U \subset F^m$ and $V \subset F^n$ be open subsets. Suppose that  $f: U \to V$ is an analytic submersion. Then for any
+$\xi \in \Sc^*(V)$, we have $$WF(f^*(\xi)) \subset f^*(WF(\xi)):=\left\{ (x,v) \in T^*U \vert \,  \exists w\in WF_{f(x)}(\xi) \text{ s.t. } d_{f(x)}^*f(w)=v \right \} .$$
+\end{prop}
+
+\begin{corollary} \label{iso}
+Let $V, U \subset F^n$ be open subsets. Let $f: V \to U$ be an
+analytic isomorphism. Then for any $\xi \in \Sc^*(V)$ we have
+$WF(f^*(\xi)) = f^*(WF(\xi))$.
+\end{corollary}}
+
+
+
+\begin{corollary}\label{cor:bundle}
+Let $X$ be an $F$-analytic manifold\footnote{In  the classical
+sense of \cite{Ser} and not in the sense of rigid geometry or Berkovich geometry.}. We can define the wave front set of any distribution in
+$\Sc^*(X)$, as a subset of the cotangent bundle $T^*X$.
+\end{corollary}
+%
+We will need the following standard properties of the wave-front set.
+
+% \begin{cor}
+%  $WF_x(\phi\xi)=WF_x(\xi)$ if $\phi(x)\neq 0$.
+%  \end{cor}
+
+\begin{lem}\label{lem:WFSmooth}
+Let $X$  be an $F$-analytic manifold and
+$\xi \in \Sc^*(X)$ be a distribution on it.
+\begin{enumerate}
+\item \label{it:smooth} Let $x\in X$. Assume that $WF_x(\xi)=\{0\}$. Then $\xi$ is smooth at $x$, i.e. there exists an analytic embedding $\phi:U \hookrightarrow  X$ from an open neighborhood $U$ of the origin in $F^n$ to $X$ such that
+$\phi(0)=x$ and $\phi^*(\xi)$ coincides with a Haar measure.
+
+\item \label{it:equiv} \cite[Theorem 4.1.5]{Aiz} Let an $F$-analytic group $H$ act analytically on $X$. Suppose that $\xi$ changes under the action of $H$ by some character of $H$. Then $$WF(\xi) \subset \{(x,v) \in T^*X|v(\fh x)=0 \},$$
+where $\fh x$ denotes the image of the differential of the action map $h \mapsto hx$.
+\end{enumerate}
+\end{lem}
+
+%
+% \begin{theorem}
+% Let an algebraic group $G$ act on a smooth algebraic variety $X$.
+% Let $\g$ be the  Lie algebra of $G$. Let $\xi \in \Sc^*(X)^G$.
+% Then $WF(\xi) \subset \{(x,v) \in T^*X(F)|v(\g x)=0 \}.$
+% \end{theorem}
+% We will prove a slightly more general theorem.
+% \begin{theorem}\label{G_inv_dist}
+% Let an analytic group $G$ act on an analytic manifold $X$. Let $E$
+% be a $G$-equivariant locally constant sheaf on $X$. Let $\xi \in
+% \Sc^*(X,E)^G$. Then $WF(\xi) \subset \{(x,v) \in T^*X(F)|v(\g x)=0
+% \}.$
+% \end{theorem}
+
+
+
+\subsection{Preliminaries on fuzzy balls}\label{subsec:PrelFuzzy}
+
+The notions of fuzzy balls and admissible balls were defined in \cite{S} for $\mathbf{G}=GL_n$. Here we generalize them to arbitrary reductive groups, using the standard theory of exponentiation.
+\DimaA{
+\begin{notn}
+Let $\cO$ be the ring of integers in $F$. Fix  a uniformizer $\varpi \in \cO$ and
+denote $q:=|\varpi|^{-1}$.
+%?? Dima inverted q, and replaced \pi by \overline \omega
+\end{notn}
+}
+
+We start with the following standard lemma.
+\begin{lemma}
+There exists a lattice (i.e. a free finitely-generated $\cO$-submodule of full rank) $\cL \subset \fg$ and an analytic map $exp:\cL \to G$ such that
+\begin{enumerate}
+\item  $[\cL,\cL]\subset \DimaA{ \varpi}\cL$.
+\item For any $x \in \cL, \, exp|_{\cO \cdot x} $ is a group homomorphism
+\item $\frac{d}{dt}exp(tx)|_{t=0}=x$
+\end{enumerate}
+\end{lemma}
+
+
+We fix such an $\cL$. Fix also an additive character $\psi$ of $F$ that is trivial on $\cO$.
+
+
+\begin{defn} $\,$
+\begin{itemize}
+\item For a vector space $V$ over $F$ and a lattice $\Lambda\subset V$ denote $\Lambda^{\bot}:=\{y\in V^* \, \vert \, \forall x\in \Lambda,\, \,  \langle x , y\rangle \in \cO\} \subset V^*$
+
+
+\item An \emph{admissible ball} is a set $B \subset \fg^*$ of the form $a + \Lambda$ where $\Lambda\supset \cL^{\bot}$ is a lattice such that
+$B\subset [\Lambda^{\bot},\Lambda^{\bot}]^{\bot}$.
+%$[\Lambda^{\bot},\Lambda^{\bot}] \subset \Lambda^{\bot}$ and $a \in [\Lambda^{\bot},\Lambda^{\bot}]^{\bot}$}.
+%$\exp_{*}(a|_{\Lambda^{\bot}})$ is a character of $\exp(\Lambda^{\bot})$.
+
+\item For an admissible ball $B=a + \Lambda \subset \fg^*$ define a subgroup $K_B:=exp(\Lambda^{\bot}) \subset G$. Define also a character $\eta_B$ of $K_B$ by $\eta_B(exp(x))=\psi(\langle a , x \rangle)$.
+Note that $K_B$ is indeed a group and $\eta_B$ is indeed its character, since $B\subset [\Lambda^{\bot},\Lambda^{\bot}]^{\bot}$. Moreover, they depend only on the ball $B$ and not on its presentation as $a + \Lambda$.
+
+Define $e_B \in \cH(G)$ to be the measure $\eta_B e_{K_B}$, where $e_{K_B}$ is the normalized Haar measure on $K_B$.
+
+
+
+\item An admissible ball $B$ is called \emph{nilpotent} if it intersects the nilpotent cone $\cN\subset \fg^*$.
+
+\item For an element $x \in \fg^*$ we define $|x|:=\min\{|\alp| \, \vert x \in \alp \cL^{\bot}, \alp  \in     F\}$.
+
+\item A fuzzy ball of radius $r\geq 1$ is a set $B \subset \fg^*$ of the form $c + \alp \cL^{\bot}$, where $\alp \in F, \, c \in \fg^*, |\alp|=r$ and either $|c| =r^2$ or $|c\DimaA{\varpi}|=r^2$. \RamiC{It is easy to see that any fuzzy ball is an admissible ball.}
+
+
+
+
+\item For $Y\in \fg^*$ we denote by $B(Y)$ the unique fuzzy ball containing $Y$.
+
+\item Denote the set of all fuzzy balls by $\mathfrak{F}$.
+
+\item $\cL_n:=\DimaA{\varpi}^{n}\cL,\, K_n:=\exp(\cL_n)$ for $n \ge 0$.
+
+\end{itemize}
+\end{defn}
+
+In \Cref{sec:balls} we give more details about admissible and fuzzy balls and prove the following fundamental statements.
+
+
+\begin{thm}\label{thm:fuzzy decomp}
+Let $(\pi,V)$ be a smooth representation. Then $\{\pi(e_B)\}_{B\in \mathfrak{F}}$ form a full family of mutually orthogonal projectors, i.e.
+\begin{enumerate}
+\item \label{thm:fuzzy decomp:orthproj} for any $B,C \in \mathfrak{F}$ we have $$   e_{B}e_{C}= \begin{cases}e_B & B=C, \\
+0 & B\neq C. \\
+\end{cases}$$
+
+\item \label{thm:fuzzy decomp:full} $$ \displaystyle V = \bigoplus_{B\in \mathfrak{F}} \pi(e_B)V.$$
+
+\end{enumerate}
+
+\end{thm}
+%For proof see Appendix \ref{subsec:ballsDecomp}.
+
+
+
+\begin{thm}\label{thm:FuzzyFin}
+For any finitely generated smooth representation $\pi$ there exist only finitely many non-nilpotent fuzzy balls $B$ such that $\pi(e_B)\neq 0$.
+\end{thm}
+%For proof see Appendix \ref{subsec:ballsFin}.
+
+
+\begin{lemma}\label{lem:FouFuzz}
+Let $B$ be an admissible ball and let $1_B\in \Sc(\fg^*)$ denote the characteristic function of $B$. Let $\cF(1_B)\in \Sc(\fg)$  denote the Fourier transform of $1_B$. Then $\cF(1_B)=\exp^{*}(e_B )$.
+\end{lemma}
+%For proof see Appendix \ref{subsec:PfFouFuzz}.
+
+
+\subsection{Proof of \Cref{thm:main}}\label{sec:PfWF}
+
+
+%The theorem immediately follows from the next two propositions.
+We will need some preparations.
+%the following proposition, whose proof we postpone till \Cref{subsec:PfEigenFinSupp}.
+\begin{prop}[\RamiC{see \Cref{subsec:PfEigenFinSupp}}]\label{prop:EigenFinSupp}
+Let $\xi \in \cS^*(G)$ be a $\fz$-finite distribution. Then there exists a compact subset $D\subset \g^*$  such that for any  non-nilpotent fuzzy ball $B\subset \g^*\setminus D$ we have $e_{B}*\xi= 0$.
+\end{prop}
+
+% \begin{prop}\label{prop:FinSuppWF}
+% Let $\xi \in \cS^*(G)$ be a distribution such that there exist only finitely many non-nilpotent balls $B$ such that the convolution $e_B*\xi * e_B\neq 0$. Then for any $x\in G$ we have
+% $WF_{x}(\xi) \subset \cN$.
+% \end{prop}
+
+The following is a straightforward computation.
+\begin{lemma}
+Let $B:=a+ \alp \cL$ be an admissible ball. Let $\DimaA{S}$ be the set of all fuzzy balls contained in $B$. Then $e_B=\sum_{C \in \DimaA{S}}e_C$.
+\end{lemma}
+\RamiC{The last 2 statements give us the following corollary.}
+\begin{cor}\label{cor:Bxi0}
+Let $\xi \in \cS^*(G)$ be a $\fz$-finite distribution. Then there exists a compact subset $D\subset \g^*$  s.t. for any non-nilpotent admissible ball of the form  $B:=a+ \alp \cL\subset \g^*\setminus D$
+we have $e_{B}*\xi= 0$.
+\end{cor}
+
+\begin{prop}[\RamiC{See \Cref{subsec:pfFouExp}}]\label{prop:FouExp}
+Let $B=a+ \DimaA{\varpi}^n \cL$ be an admissible ball. Assume that $|a|=|\DimaA{\varpi}^{n+l}|$. Then for any $\xi \in \cS^*(\exp(\DimaA{\varpi}^l\cL))$ we have $$\exp^*(e_B *\xi)=\exp^*(e_B)*\exp^*(\xi)$$ \end{prop}
+
+
+
+
+\begin{proof}[Proof of \Cref{thm:main}]
+Since any shift of $\xi$ is also $\fz$-finite, we can assume that $x$ is the unit element $1\in G$. Thus it is enough to show that $WF_0(exp^*(\xi))\subset \cN.$
+
+ Let $Y \in \fg^*$ be non-nilpotent. Then there exists $l$ such that  for for all big enough $\alp \in F$ the set $\alp (Y+\DimaA{\varpi}^l\cL)$  is a non-nilpotent admissible ball. Let $B:=Y+\DimaA{\varpi}^l\cL$.
+Let $\phi$ be the characteristic function of $\DimaA{\varpi}^l\cL$ and $\mu$ be the characteristic function of $K_l:=exp(\DimaA{\varpi}l\cL)$. Let $\zeta:=\mu\xi$ and $\eta:=\phi exp^*(\xi)=exp^*(\zeta)$. We have to show that for all big enough $\alp \in F$ we have $\cF(\eta)|_{\alp B}=0$.
+
+By  \Cref{cor:Bxi0}, for all big enough $\alp \in F$ we have $$\RamiC{e_{\alp B} * \eta =0}$$
+
+By \Cref{prop:FouExp}  for all big enough $\alp \in F$ we have: $$\RamiC{exp^{*}(e_{\alp B} * \zeta )}=exp^{*}(e_{\alp B} )*\eta =\cF^{-1}(\cF(\exp^{*}(e_{\alp B} ))\cF(\eta)).$$
+\Cref{lem:FouFuzz} implies now that $\cF(\eta)|_{\alp B}=0$ for all big enough $\alp \in F$.
+\end{proof}
+
+
+\subsection{Proof of \Cref{prop:EigenFinSupp}}\label{subsec:PfEigenFinSupp}
+
+% \begin{lemma}
+% Let $\xi \in \cS^*(G)$ be a $\fz$-finite distribution. Then $\Sc(G)*\xi*\Sc(G)$ is an admissible representation of $G\times G$.
+% \end{lemma}
+%
+% \begin{proof}
+% Let $M:=\Sc(G)*\xi*\Sc(G)$. Let $K$ be an open compact subgroup of $G$. We have to prove that $M^{K\times K}$ is finite dimensional. Let $\cI\subset \DimaA{\fz}$ denote the annihilator ideal of $\xi$. Note that $\cI$ has finite codimension in $\DimaA{\fz}$. Let $N\subset C^{\infty}(G)^{K \times K}$ be the subspace of functions annihilated by $\cI$. Since
+%  $M^{K\times K}\subset N$, it is enough to prove that $N$ is finite dimensional. It is easy to see that $N=(\cH_K(G)/\cI(\cH_K(G))^*$. The latter is finite dimensional since $\cH_K(G)$ is finitely generated over $\fz(G)$.
+% \end{proof}
+
+\begin{proof}[Proof of \Cref{prop:EigenFinSupp}]
+Let $\pi:=\Sc(G)*\xi*\Sc(G)$. By \Cref{cor:adm}, $\pi$ is an admissible representation of $G\times G$ and thus, by \Cref{thm:FuzzyFin}, there exists a finite set $X$ of fuzzy balls of $G\times G$ such that $\pi(e_{\cB})=0$ for a non-nilpotent $\cB \notin X$. Let $D$ be the union of the projections of the balls in $X$ to the first coordinate. It is easy to see that for any non-nilpotent fuzzy ball $B\subset\g^* \setminus D$ and any fuzzy ball $C, \, B\times C \notin X$ and thus for any   $f \in \cS(G)$ we have
+$$e_{B}*\xi*f*e_{C}=
+e_{B}*e_{B}*\xi*f*e_{C}=\pi(e_{B\times C})(e_{B}*\xi*f)=0$$
+By \Cref{thm:fuzzy decomp}, $$e_{B}*\xi*f= \sum_{C,C'\in \mathfrak{F}} e_{C'}*e_{B}*\xi*f*e_C= \sum_{C\in \mathfrak{F}} e_{B}*\xi*f*e_C,$$
+where the sum goes over all fuzzy balls in $\g^*$.
+This implies $e_{B}*\xi*f=0$. Since this holds for any $f \in \cS(G), \, e_{B}*\xi$ vanishes.
+\end{proof}
+
+
+\subsection{Proof of \Cref{prop:FouExp}}\label{subsec:pfFouExp}
+
+$\,$
+
+We will need the following simple corollary of the Campbell-Hausdorff formula.
+
+\begin{lemma}
+For any two natural numbers $n,l$ and any $x \in \cL_{n},\, y \in \cL_{l}$,
+we have $$\exp^{-1}(\exp(x)\exp(y))-x-y \in \cL_{n+l}$$
+\end{lemma}
+
+\begin{cor}\label{cor:exp}$\,$
+\begin{enumerate}[(i)]
+\item \label{it:exp}
+For any natural number $n$ and any $a \in \cL$ we have
+$$ \exp(a+\cL_n)=\exp(a)\exp(\cL_n)=\exp(a)K_{n}$$
+\item \label{it:expL}
+Let $e_{K_0}$ be the Haar probability measure on $K_0$. Then $\exp^*(e_{K_0})$ is the Haar probability measure on $\cL$.
+
+\item \label{it:expbar}
+Let $n$ and $l$ be natural numbers. By \eqref{it:exp} we can define $\overline{\exp}:\cL_0/\cL_{n+l}\to K_0/K_{n+l}$. Let $\alp,\beta$ be measures on $K_0/K_{n+l}$ such that $\alp$ is supported on $K_l/K_{n+l}$ and $\beta$ is supported on $K_n/K_{n+l}$. Then $$\overline{\exp}^*(\alp *\beta)=\overline{\exp}^*(\alp)*\overline{\exp}^*(\beta)$$
+\end{enumerate}
+\end{cor}
+
+\begin{proof}[Proof of \Cref{prop:FouExp}]$\,$
+\begin{enumerate}[Step 1.]
+\item \label{FouExp:1} Proof for the case $l=0$.\\
+In this case for any $a\in \cL_0$ we have $$(e_{B} * \xi)|_{\exp(a)K_n}=(e_{K_n} * \xi)|_{\exp(a)K_n}=\left(\int_{\exp(a)K_n}\xi\right)(\#K_0/K_n) e_{K_0}|_{\exp(a)K_n}.$$
+Also,
+$$(\exp^*(e_B)*\exp^*(\xi))|_{a+\cL_n}= \left(\int_{a+\cL_n}\exp^*(\xi)\right)(\#\cL_0/\cL_n) \mu_{\cL_0}|_{a+\cL_n},$$
+where $\mu_{\cL_0}$ is the Haar probability measure on $\cL_0$.
+By \Cref{cor:exp}\eqref{it:exp}, $$\exp^{-1}({\exp(a)K_n})=a+\cL_n \text{ and } \int_{\exp(a)K_n}\xi=\int_{a+\cL_n}\exp^*(\xi).$$
+Thus, by \Cref{cor:exp}\eqref{it:expL}, $$exp^*(e_{K_0}|_{\exp(a)K_n})=\mu_{\cL_0}|_{a+\cL_n}.$$
+We get
+\begin{multline*}
+\exp^*(e_B*\xi)|_{(a+\cL_n)}=\exp^*((e_B*\xi)|_{(\exp(a)K_n)})=\\
+=\exp^*\left(\left(\int_{\exp(a)K_n}\xi\right)(\#K_0/K_n) e_{K_0}|_{\exp(a)K_n}\right)=\\=\left(\int_{\exp(a)K_n}\xi\right)(\#K_0/K_n)\exp^*(e_{K_0}|_{\exp(a)K_n})= \\ =\left(\int_{\exp(a)K_n}\xi\right)(\#K_0/K_n)\mu_{\cL_0}|_{a+\cL_n}= \left(\int_{a+\cL_n}\exp^*(\xi)\right)(\#\cL_0/\cL_n)\mu_{\cL_0}|_{a+\cL_n}=\\=(\exp^*(e_B)*\exp^*(\xi))|_{a+\cL_n}.
+\end{multline*}
+
+\item Proof for the general case.\\ Denote by $p_{\cL}$ and $p_K$ the natural projections $\cL_0\to \cL_0/\cL_{n+l}$ and $K_0\to K_0/K_{n+l}$. There exist measures \RamiC{$\beta$ and $\alp$ on $ K_0/K_{n+l}$ such that $e_{K_{n+l}}*\xi = p_K^*(\beta)$ and $e_B=p_K^*(\alp)$. Clearly $\supp (\beta)\subset K_l/K_{n+l}$ and $\supp (\alp)\subset K_n/K_{n+l}$.
+We have
+\begin{equation}\label{FouExp:=1}
+\exp^*(e_B*\xi)=\exp^*(e_B*e_{K_{n+l}}*\xi)=\exp^*(p_K^*(\alp)*p_K^*(\beta))=
+\exp^*(p_K^*(\alp*\beta)).
+\end{equation}
+
+From the commutative diagram
+\begin{equation}\label{diag}\xymatrix{\parbox{20pt}{$\cL_0$}\ar@{->}^{\exp}[r]\ar@{->}^{p_{\cL}}[d]&
+\parbox{20pt}{$K_0$}\ar@{->}^{p_K}[d]\\
+%
+\parbox{40pt}{$\cL_0/\cL_{n+l}$}\ar@{->}^{\overline{\exp}}[r] &
+\parbox{40pt}{$K_0/K_{n+l}$}}
+\end{equation}
+ we have
+\begin{equation}\label{FouExp:=2}
+\exp^*(p_K^*(\alp*\beta))=p_L^*(\overline{\exp}^*(\alp*\beta)).
+\end{equation}
+
+By \Cref{cor:exp}\eqref{it:expbar}
+we have
+\begin{equation}\label{FouExp:=3}
+p_L^*(\overline{\exp}^*(\alp*\beta))= p_L^*(\overline{\exp}^*(\alp) * \overline{\exp}^*(\beta)) =
+p_L^*(\overline{\exp}^*(\alp))* p_L^*(\overline{\exp}^*(\beta)).
+\end{equation}
+
+Applying the diagram \eqref{diag} again we get
+\begin{equation}\label{FouExp:=4}
+p_L^*(\overline{\exp}^*(\alp))* p_L^*(\overline{\exp}^*(\beta))=\exp^*(p_K^*(\alp))* \exp^*(p_K^*(\beta))=\exp^*(e_B)*\exp^*(e_{K_{n+l}}*\xi).
+\end{equation}
+
+Applying Step \ref{FouExp:1} twice we have
+\begin{multline}\label{FouExp:=5}
+\exp^*(e_B)*\exp^*(e_{K_{n+l}}*\xi)
+=\exp^*(e_B)*\exp^*(e_{K_{n+l}})*\exp^*(\xi)=\\=\exp^*(e_{K_{n+l}})*\exp^*(e_B)*\exp^*(\xi)=\exp^*(e_{K_{n+l}}*e_B)*\exp^*(\xi)=\exp^*(e_B)*\exp^*(\xi).
+\end{multline}
+Combining (\ref{FouExp:=1},\ref{FouExp:=2}-\ref{FouExp:=5}) we get $\exp^*(e_B*\xi)=\exp^*(e_B)*\exp^*(\xi)$.
+}
+\end{enumerate}
+\end{proof}
+
+\subsection{Regularity of invariant $\fz$-finite distributions at cotoric elements and proof of \Cref{thm:reg}}\label{sec:reg}
+
+\setcounter{lemma}{0}
+
+In this section we prove a generalization of \Cref{thm:reg}. We will need the following notion.
+
+\begin{defn}
+Let $\mathbf{H_1},\mathbf{H_2} < \mathbf{G}$ be algebraic subgroups. We say that an element $g\in G$ is $H_1 \times H_2$-\emph{cotoric} if the conormal space to $H_1xH_2$ at $x$ intersects trivially the nilpotent cone of $\fg^*$.
+\end{defn}
+
+\begin{lem}\label{lem:SymSmooth}
+Let $(\mathbf{G},\mathbf{H})$ be a symmetric pair. Let $g\in G$ be an $\mathbf{H} \times \mathbf{H}$-regular semisimple element, i.e. an element such that the double coset $\mathbf{H} g \mathbf{H}$ is closed and of maximal dimension. Then $g$ is $\mathbf{H} \times \mathbf{H}$-cotoric.
+
+In particular, the set of cotoric elements contains an open dense subset of $\mathbf{H} \times \mathbf{H}$.
+\end{lem}
+
+\begin{proof}
+Let $\theta$ be the involution that defines $\mathbf{H}$. Let $\sigma$ be the anti-involution given by $\sigma(g):=\theta(g^{-1})$. Let $(\mathbf{H}\times \mathbf{H})_g$ be the stabilizer of $g$ with respect to the two-sided action of $ \mathbf{H} \times \mathbf{H}$, and $N_{\mathbf{H}g \mathbf{H},g}^{\mathbf{G}}$ be the normal space to the double coset $\mathbf{H}g \mathbf{H}$ at $g$ in $\mathbf{G}$. Since $g$ is $\mathbf{H} \times \mathbf{H}$-regular semisimple, the Luna slice theorem (see e.g. \cite[Theorem 5.4]{Dre}) implies that $(\mathbf{H}\times \mathbf{H})_g$ acts trivially on $N_{\mathbf{H}g \mathbf{H},g}^{\mathbf{G}}$.
+
+
+Let $x=g\sigma(g)$. It is easy to see that $(\mathbf{H}\times \mathbf{H})_g$ is canonically isomorphic to the centralizer $\mathbf{H}_x$ of $x$ in $\mathbf{H}$, and $N_{\mathbf{H}g \mathbf{H},g}^{\mathbf{G}}$
+ is canonically isomorphic to the centralizer $\mathfrak{g}_x^{\sigma}$ of $x$ in the space $\mathfrak{g}^{\sigma}$ of fixed points of $\sigma$ in $\fg$. Moreover, those isomorphisms intertwine the action of  $(\mathbf{H}\times \mathbf{H})_g$ on  $N_{\mathbf{H}g \mathbf{H},g}^{\mathbf{G}}$ with the adjoint action of $\mathbf{H}_x$ on $\fg^{\sigma}_x$. Since $g$ is $\mathbf{H}\times\mathbf{H}$-semisimple, a standard argument shows that $x$ is a semisimple element of $\mathbf{G}$. Thus $\mathbf{G}_x$ is a reductive group.
+
+Now, assume that $x$ is not cotoric. Then, using a non-degenerate $\theta$-invariant and $\mathbf{G}$-invariant quadratic form on $\fg$, we can find a nilpotent element $\alpha \in \mathfrak{g}_x^{\sigma}$. Using the Jacobson-Morozov theorem for symmetric pairs (see e.g. \cite[Lemma 7.1.11]{AG_HC}), for any $t\in F$ we can find an element $h\in H_x$ such that $ad(h)(\alpha)=t\alpha$. This contradicts the fact that $H_x$ acts trivially $\mathfrak{g}_x^{\sigma}$.
+\end{proof}
+
+In view of \Cref{lem:WFSmooth}, \Cref{thm:main} gives us the following corollary.
+
+\begin{cor}\label{cor:sm}
+Let $\mathbf{H_1},\mathbf{H_2} < \mathbf{G}$ be algebraic subgroups. Let $\chi_i$ be characters of $H_i$, and let $\xi$ be an $(H_1\times H_2,\chi_1\times \chi_2)$-equivariant $\DimaA{\fz}$-finite distribution. Let $x\in G$ be an $H_1 \times H_2$-\emph{cotoric} element. Then $\xi$ is smooth at $x$.
+\end{cor}
+
+In view of \Cref{lem:SymSmooth} this corollary implies \Cref{thm:reg}.
+
+\nextversion{Positive charactreristics: can use Cayley transform}
+
+\appendix
+\section{Fuzzy balls (joint with Alexander Kemarsky) }\label{sec:balls}
+\setcounter{lemma}{0}
+
+
+
+
+In this section we prove the statements on admissible balls and fuzzy balls formulated in \Cref{subsec:PrelFuzzy}. \RamiC{We} follow \cite[\S 4 and \S 5.1]{S}. Throughout the section we assume that $F$ has characteristic zero.
+
+We start with the following easy lemma.
+
+\begin{lemma}\label{lem:BallDisj} Let $\cB$ denote the collection of all fuzzy balls. Then $\fg^*$ decomposes as a disjoint union
+$$\gotG^* = \coprod_{B\in\cB} B.$$
+\end{lemma}
+\begin{proof}
+Let $X \in \gotG^*$. If $|X| \le 1$, then $X \in B(0,\cL_1)$. If $|X| = q^m > 1$, then
+$X \in B(X, \cL_{[\frac{m}{2}]}) $. Thus $\gotG^* = \bigcup B$. Let $B_1 = B(X,\cL_m),
+B_2 = B(Y,\cL_n)$ be fuzzy balls and suppose that $z = X + l_1 = Y+l_2 \in B_1 \cap B_2$.
+Then $|z| = |X| = |Y|$, so $m=n$. Let $Y+l' \in B_2$. We can rewrite this element as
+$$Y+l' = Y+l_2 + l'-l_2 = z + (l'-l_2) \in X + \cL_m^{\perp} = B_1.$$
+We have obtained $B_2 \subset B_1$ and clearly by the same argument applied to $B_1$, we obtain
+$B_1 \subset B_2$. Therefore, $B_1 = B_2$.
+\end{proof}
+
+%Such a $m$ always exists, since for small $m$, $\exp(L_m)$
+%will not be in the maximal compact subgroup of $G$. \\
+
+\subsection{Proof of \Cref{thm:fuzzy decomp} }\label{subsec:ballsDecomp}
+
+Let $(\pi,V)$ be a smooth representation.
+
+We start with the following straightforward lemma.
+\begin{lemma}\label{lem:proj}
+For an admissible ball $B$, the image of $\pi(e_B)$ consists of $(\eta_B^{-1},K_B)$-equivariant vectors in $V$, i.e.
+$$\pi(e_B)V = \left\{ v \in V: \pi(k)v = \eta_B^{-1}(k) v \;\; \forall k\in K_B  \right\}.
+$$ Moreover, $e_B$ is a projection, that is $e_B=e_B^2$.
+\end{lemma}
+
+\begin{lemma}\label{lem:orthproj}
+Let $B_1, B_2$ be distinct fuzzy balls. Then $e_{B_1} e_{B_2} = 0$
+\end{lemma}
+\begin{proof}
+Suppose $B_1 \ne B_2$ and $e_{B_1}e_{B_2} \ne 0$. Then for any $a \in K :=
+K_{B_1} \cap K_{B_2}$ we have $$\eta_{B_1}(a^{-1})e_{B_1} e_{B_2}=
+ae_{B_1} e_{B_2} = e_{B_1}a e_{B_2} = \eta_{B_2}(a^{-1})
+e_{B_1}e_{B_2}  $$
+We get $\eta_{B_1}|_K = \eta_{B_2}|_K$. Now, if $K_{B_1} = K_{B_2}$, then
+$B_1 = B_2$, a contradiction. Otherwise we can assume $K_{B_1} \subset K_{B_2}$,
+but then the character $\eta_{B_1}$ is a restriction of $\eta_{B_2}$ from the bigger
+group $K_{B_2}$, thus $B_1$ and $B_2$ intersect and thus by \Cref{lem:BallDisj} they coincide, which again is a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:BigBallVan}
+Let  $v \in V^{K_N}$ and $B$ be a fuzzy ball with radius bigger
+than $q^N$. Then $\pi(e_B)v = 0$.
+\end{lemma}
+\begin{proof}
+$$\pi(e_B)v = \int_{K_B} \eta_B(k) \pi(k)v dk = \left(\int_{K_B} \eta_B(k) dk \right)v = 0.$$
+\end{proof}
+
+
+
+\begin{lemma}\label{lem:FuzzyNonVan}
+For every $0 \neq v \in V$, there exists a fuzzy ball $B$, such that
+$\pi_B(v) \neq 0$.
+\end{lemma}
+\begin{proof}
+Let $0 \ne v \in V$. If $v \in V^{K_0}$ then $v \in V(B)$ for $B = 0 +\cL^{\bot}$.\\
+Suppose $v \not \in V^{K_0}$. Let $n \ge 1$ be the minimal $n$ such that
+ $v \in V^{K_{2n}},
+v \not \in V^{K_{2n-2}}$. Thus the group $A = K_n / K_{2n}$ acts on the finite dimensional
+space $W$ generated in $V$ by the orbit $K_n v$. Note that $K_n/K_{2n} \simeq \cL_n/ \cL_{2n}$ and
+by Baker-Campbell-Hausdorff formula, the group $\cL_n/\cL_{2n}$ is commutative.
+Thus, the group $A$ is a commutative finite group.
+The space $W$ can be decomposed as a direct sum of  one-dimensional characters of $A$. For a character $\chi$ of $A$ and $w \in W$,
+let $w(\chi) \in W$ be the projection of $w$ to the $\chi$-isotypic component of $W$.
+Then
+%for every $w \in W$, $w = \sum_{\chi \in A^{*}} w(\chi)$. As $v \in W$, we obtain that
+$v =\sum_{\chi \in A^{*}} v(\chi)$, and thus there exists a character $\chi$ of $A$ with $v(\chi)\neq 0$ and $\chi|_{K_{2n-2}/K_{2n}}\neq 1$. Lift $\chi$ to a character $\eta$ of $K_n$ and note that there exists a unique fuzzy ball $B$ with $K_B=K_{n}$ and $\eta_B=\eta$. Then $\pi(B)v=v(\chi)\neq 0$.
+% %there is a character $\chi \in A^{\perp}$ such that $v(\chi) \ne 0$.
+%  $$ \int_{K_n} \eta(k) \pi(k) v dk = \frac{1}{|A|}
+% \sum_{a \in A} \chi(a) \pi(a)v = v(\chi).$$
+% We would like to prove that there is a fuzzy ball $B$ such that $\pi(e_B)v = v(\chi)$.\\
+% Now assume that for every fuzzy ball of radius $q^n$, that is, $B = B(X,\cL_n)$,
+% we have $P_B(v) = 0$. Then for all characters $\eta$ of $K_n$ which are trivial on $K_{2n}$ and
+% non-trivial on $K_{2n-2}$ we would have $$\int_{K_n} \eta(k) \pi(k)v dk = 0.$$
+% In particular $$ v= \sum_{\chi} v(\chi),$$ where $\chi$ in the sum runs over
+% characters of $A = K_n/K_{2n}$ trivial on $K_{2n-2}$. But then all summands $v(\chi) \in V^{K_{2n-2}}$
+%and thus $v \in V^{K_{2n-2}}$, contradicting our assumption.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:fuzzy decomp}]
+Part \eqref{thm:fuzzy decomp:orthproj} follows from \Cref{lem:proj,lem:orthproj}. To prove part \eqref{thm:fuzzy decomp:full} take $0 \neq v \in V$, and let $w = \sum_{\DimaA{ B \in \mathfrak{F}}} \pi(e_B)v$. By \Cref{lem:BigBallVan} we know that the
+sum is well-defined. By \Cref{lem:proj,lem:orthproj}, $\pi(e_B)(v-w) = 0$ for all fuzzy balls $B$. By \Cref{lem:FuzzyNonVan}, it
+follows that $v = w$.
+\end{proof}
+
+
+\subsection{Proof of \Cref{thm:FuzzyFin}}\label{subsec:ballsFin}
+
+
+\begin{defn} A \emph{fuzzy set} is a finite union of fuzzy balls. For a fuzzy set $T = \cup B_i$, denote
+$e_T := \sum e_{B_i}$.
+\end{defn}
+
+
+
+\begin{lemma}\label {lem: fuzzy adjoint}
+Let $T$ and $S$ be two fuzzy sets in $\gotG^*$ and let $g\in G$. Let $(\pi,V)$ be a  smooth  representation of $G$. Suppose that $\pi(e_T) \pi(g) \pi(e_S) \ne 0$. Then
+$ad(g)S \cap T \ne \emptyset$.
+%Let $B$ and $C$ be two admissible balls in $\gotG^*$. Suppose that $P_B \pi(g) P_C \ne 0$. Then
+%$Ad(g)C \cap B \ne \emptyset$.
+\end{lemma}
+\begin{proof}
+By linearity we reduce to the case where $$T=B=X + \cL_m^{\bot} \text{ and } S=B'=X' + \cL_{m'}^{\bot}$$ are fuzzy balls. Let
+$$K= K_B=\exp(\cL_m), \,K' = K_{B'}=\exp(\cL_{m'}),\,\eta = \eta_B, \eta' = \eta_{B'}$$  We first check that
+$$\eta(a) = \eta'(g^{-1}ag) $$ for all $a \in K \cap gK'g^{-1}$. Indeed, let
+$v \in V$ be such that $\pi(e_B) \pi(g) \pi(e_B')(v) \ne 0$. Then for all $a \in K \cap gK'g^{-1}$
+we have
+\begin{equation}\label{eq:1}
+\eta(a)^{-1} \pi(e_B) \pi(g) \pi(e_{B'})(v) = \pi(a) \pi(e_B )\pi(g) \pi(e_{B'})(v) =
+\pi(e_B) \pi(a) \pi(g) \pi(e_{B'})(v),
+\end{equation}
+since $\pi(e_B) \pi(a) = \pi(a) \pi(e_B)$ for $a \in K$. On the other hand,
+\begin{equation}\label{eq:2}
+\pi(e_B) \pi(a) \pi(g) \pi(e_{B'})(v) = \pi(e_B) \pi(g) \pi(g^{-1}ag) \pi(e_{B'})(v) =
+\eta'^{-1}(g^{-1}ag) \pi(e_B)\pi(g) \pi(e_{B'})(v).
+\end{equation}
+Combining equations (\ref{eq:1}) and (\ref{eq:2}), we obtain $\eta(a)
+= \eta'(g^{-1}ag)$ for every $a \in K \cap gK'g^{-1}$.
+Therefore, $$ \psi_0\left(X(\log(a))\right) = \psi_0
+\left(X'(Ad(g^{-1})\log(a))\right) = \psi_0\left( (Ad(g)X')(\log(a)) \right). $$ \\
+We see that for $b \in \cL_m \cap Ad(g)\cL_{m'}$,
+$$(Ad(g)X' - X)(b) \in \OO.$$ Thus,
+$$ Ad(g)X' - X \in (\cL_m \cap Ad(g)\cL_{m'})^{\perp} = \cL_m^{\perp} +
+Ad(g)\cL_{m'}^{\perp},$$
+that is, there exist $u \in \cL_m^{\perp}$ and $v \in \cL_{m'}^{\perp}$ such that
+$$ Ad(g)X' - X = u + Ad(g)v.$$
+Hence $Ad(g)(X'-v) = X + u \in X +\cL_m^{\bot}=B$.
+\end{proof}
+
+The following Lemma due to Howe plays a central role in the proof of \Cref{thm:FuzzyFin}.
+%For $\mathbf{G}=GL_n$  it was proven in \cite{H}, and the same proof works in general. We provide it here for completeness.
+%This is  \cite[Lemma 4.19]{S}.
+%For a convenience of the reader we rewrite it completely with the proof here.
+\begin{lemma}[{\cite[Lemma 12.2]{HCDBS}}]\label{lem:comp}
+Let $S \in \gotG$ be compact. There exists a compact subset $S_1$ such that $$Ad(G)S
+\subset S_1 + \NN.$$
+\end{lemma}
+% \begin{proof}
+% Let $K$ be a maximal compact subgroup of $G$ and $Lie(K) \subset \gotG$ its Lie algebra.
+% %It is enough
+% %to prove the Lemma for $S \subset Lie(K)$. Indeed, if Lemma is true for $S$ it is clearly true for
+% %$\lambda S$ for every $\lambda \in F$. Clearly, $Ad(K)S \subset S$.
+% By Cartan decomposition $G = K A^{+} K$ where $A$ - torus of $G$ and
+% $A^{+}$ - set of representatives for $A / W(\Phi,G)$.
+% Clearly, $Ad(K)(\NN) \subset \NN$, and since $K$ is compact $Ad(K)S$ remains compact for a compact
+% $S$. Also $$Ad(K)(S+N) \subset Ad(K)S + Ad(K)N \subset Ad(K)S + N.$$
+% So it is enough to prove that for $S$ compact, $Ad(A^{+})S \subset S_1 + \NN$ for $S_1$ - compact subset of $\gotG$.
+% For this, write $X \in S$ as $X = X_{-} + X_{+}$, where $X_{-} \in Span(\Phi^{-})$ and
+% $X_{+} \in Span(\Phi^{+}) \oplus \mathfrak{t}$. Then $Ad(A^{+})X_{-} \in \NN$ and
+% $Ad(A^{+})X_{+}$ remains in a bounded set since on $\mathfrak{t} \oplus Span(\Phi^{+})$,
+% the action of $A^{+}$ is by contractions.\\
+ %The Lemma is proved.
+%\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:FuzzyFin}]
+Suppose $V$ is generated by $v_1,...,v_n$ and for each $i$ pick all fuzzy balls
+$B_{ij}$ such that $\pi(e_{B_{ij}})(v_i) \ne 0$. Note that
+by \Cref{{lem:BigBallVan}} for every $v \in V$, there are only finitely
+many fuzzy ball $B$ such that $\pi(e_B)v \ne 0$.  Let $S = \cup B_{ij}$.
+By \Cref{thm:fuzzy decomp} $\pi(S)v_i=v_i$.
+ Since $S$ is compact, \Cref{lem:comp} implies
+$$Ad(G)S \subset \cL_{m}^{\bot} + \NN$$ for some large $m$.
+Let $B$ be a fuzzy ball such that $\pi(e_B) \ne 0.$  Let us show that there exists  $g \in G$ such
+that $\pi(e_B) \pi(g) \pi(e_S) \ne 0$.
+Indeed, suppose on the contrary that $\pi(e_B) \pi(g) \pi(e_S) = 0$ for every
+$g \in G$. Let $v$ be such that $\pi(e_B)v \neq 0$ and write $$v = \sum_{j=1,1 \le i_j \le n }^{k} c_i \pi(g_i) v_{i_j}. $$
+Then $$\pi(e_B)(v) = \sum_{j=1,1 \le i_j \le n }^{k} c_i \pi(e_B) \pi(g_i) v_{i_j}
+= \sum_{j=1,1 \le i_j \le n }^{k} c_i \pi(e_B) \pi(g_i) \pi(e_S) v_{i_j} = 0, $$
+and we obtain a contradiction!
+By Lemma \ref{lem: fuzzy adjoint} $$Ad(g)S \cap B \ne \emptyset.$$
+In particular $B \cap (\cL_{m}^{\bot} + \NN) \ne \emptyset.$ Suppose $B = X+\cL_n^\bot$ with $n \ge m$ and
+let $Y \in B \cap (\cL_{m}^{\bot}+ \NN)$. Then $Y = X + l = l' + n$, $l \in \cL_m^{\perp}, l' \in \cL_n^{\perp}$, and
+$n \in \NN$. In particular, $n = X + (l-l') \in X + \cL_n^{\perp}$, so $n \in B \cap \NN$. \\
+We have obtained that every fuzzy ball $B$ that acts on $V$ as non-zero and has big enough radius is
+a nilpotent fuzzy ball. Since the number of fuzzy balls with a bounded radius is finite, we obtain that
+all except of finitely many non-nilpotent balls act on $V$ as zero.
+\end{proof}
+
+\subsection{Proof of \Cref{lem:FouFuzz}}\label{subsec:PfFouFuzz}
+We follow \cite[\S 5.1]{S}.
+Assume that $ B = B(X,L)$.
+Note that $\exp^*(e_B) = f \mu$, where $\mu$ is the Haar measure on $L$, normalized such
+that $\mu(L)=1$ and $f$ is a function given by $f(y) =\psi_0(\langle y,X\rangle) 1_L(y)$.
+Then $$\cF(\mu)(Z) = \int_{y \in L} \psi_0(\langle y,X+Z\rangle) d\mu(y).$$
+The last integral is an integral of an additive character on an additive group. Such an integral is zero, unless
+the character is trivial. In our case this means that the integral is zero, unless
+$X+Z \in L^{\perp}$, which happens if and only if $-Z \in X + L^{\perp}$ and in that case the integral equals $1$.
+Therefore,  $\cF(\mu)(Z) = 1_{X +L^{\perp}}(-Z)$. As $\cF \circ \cF = -Id$ (under the identification
+$\gotG \simeq \gotG^{**}$), we get that $\cF(1_B) = \exp^*(e_B)$, as claimed.
+
+
+
+
+
+
+
+
+
+
+\section{Finite Generation of Hecke Modules (by A. Aizenbud and D. Gourevitch)} \label{sec:FinGen}
+In this section we prove \Rami{a stronger version of \Cref{thm:FinGen}. For its formulation we will need the following definition.
+\begin{defn}$ $
+Let $(G,(H,\chi))$ be a twisted pair, i.e. $H <G$ is a (closed) subgroup, and $\chi$ is its character.
+\begin{enumerate}
+\item Denote by $D_{G/H}$ the $G$-equivariant sheaf of smooth measures on $G/H$ and by $\Delta_{G/H}$ its fiber at $[1]\in G/H$, considered as a character of $H$.
+Note that $\Delta_{G/H}=(\Delta_{G})|_H\cdot\Delta_{H}^{-1}=\Delta_{H}^{-1}$.
+\item We define the \emph{dual} of the twisted pair $(G,(H,\chi))$ to be the pair $(G,(H,\DimaA{\hat \chi}))$, where $\DimaA{\hat \chi}=\Delta_{G/H}\chi^{-1}$. \RamiC{Note that $\DimaA{\hat{ \hat \chi}}=\chi.$}
+\end{enumerate}
+\end{defn}
+
+The following theorem clearly implies \Cref{thm:FinGen}.
+\begin{theorem}\label{thm:ExpFinGen}
+Let $(G,(H,\chi))$ be a twisted pair.
+Let $\mathbf{P}$ be a minimal parabolic  subgroup of $\mathbf{G}$ and $P=\mathbf{P}(F)$. Suppose that $H$ has finitely many orbits on $G/P$.
+Suppose that for any
+irreducible smooth representation $\rho$ of $G$ we have
+\begin{equation} \label{eq:FinMultExp}
+\dim\Hom_{H}(\rho|_{H}, \DimaA{\hat \chi}) < \infty .
+\end{equation}
+ Then for any open compact subgroup $K$ of $G$ the module $\ind_H^G(\chi)^K$ over the Hecke algebra $\cH_K(G)$ is finitely generated.
+
+\end{theorem}
+}
+Let us now  give an overview of the argument.
+% \Dima{We prove a more precise statement, saying that condition  for a fixed character $\chi$ imply finite generation of the induction $\ind_H^G(\DimaA{\hat \chi})^K$ of a certain dual character $\widetilde \chi$. For that purpose we introduce the term \emph{twisted pair} $(G,(H,\chi))$ to denote a closed subgroup $H\subset G$ and a character $\chi$ of $H$.}
+In Lemma \ref{VKFinGen} we present a criterion, due to Bernstein, for the finite generation of spaces of $K$-invariants. The proof of the criterion uses the theory of Bernstein Center. \Dima{Using this criterion we \RamiC{introduce a notion}  of twisted pairs of finite type \RamiC{(see \Cref{def:Fin}\eqref{Fin:type})} which is equivalent to the \RamiC{local} finite generation of  $\ind_H^G(\chi)$.
+Bernstein's} criterion is given in terms of all parabolic subgroups of $G$. This allows us to define an intermediate notion of finite cuspidal  type \RamiC{(see \Cref{def:Fin}\eqref{Fin:CuspType})}, which means that the criterion holds for the group $G$ as a parabolic subgroup of itself.
+
+Then we introduce duality between twisted pairs. We prove that
+% if the conditions of  \Cref{thm:FinGen} hold then
+\Dima{condition \eqref{eq:FinMultExp}
+% finite multiplicities for a twisted pair
+implies that }the dual  pair $(G,(H, \DimaA{\hat \chi}))$ is of finite cuspidal  type (see \Cref{subsec:CuspFinType}). We use a simple trick (\Cref{cor:CuspMultType}) to imply that the pair $(G,(H,\chi))$ is itself of finite cuspidal  type.
+
+In order to analyze the condition of  Lemma \ref{VKFinGen} for all parabolic subgroups of $G$ we introduce the notion of a descendant of the pair $(G,(H,\chi))$ and prove that if all the descendants are of finite cuspidal  type then the pair itself is of finite  type (see \Cref{SecPfFinGen}).
+
+Thus it remains to show that if the conditions of \Cref{thm:FinGen} hold for a twisted pair then they hold for all its descendants. This we do in \Cref{subsec:desc.cusp}, using a homological algebra argument.
+
+
+
+
+
+% We directly prove this condition when the parabolic is $G$ (this is Step 1 in the proof of  Theorem \ref{thm:FinGen}).
+%
+% The case of general parabolic is reduced to the case where the parabolic is $G$. For this, the main step is to show that the assumptions of the theorem imply similar assumptions for the Levi components of the parabolic subgroups of $G$. This is proved in Lemma \ref{FinMultCuspDesc} by stratifying the space $G(F)/P(F)$ according to the $H(F)$-orbits inside it.
+%
+% In the proof of this lemma we use two homological tools: Lemma \ref{FinDimH1H0} that which gives a criterion for finite dimensionality of the first homology of a representation and
+% Lemma \ref{LemShap} which connects the homologies of a representation and of its induction.
+
+
+%\cref{cor:CuspMultType}
+
+\begin{rem}\label{rem:AAG}
+The argument here is an adaptation of a similar argument in \cite{AAG} that dealt with the case of trivial $\chi$.
+However, the argument in \cite{AAG} did not take into account the modular characters of various groups that appear along the way. As a result, it is not valid for non-unimodular $H$ and even for  unimodular $H$ it is not complete. The gap in the original  argument is filled \RamiC{mainly} by the proof of \Cref{cor:CuspMultType}.
+\end{rem}
+\subsection{Preliminaries} \lbl{subsec:prel}
+% \begin{notn}
+% For an $l$-group $H$ define the functor of coinvariants $CI_H:\cM(H) \to Vect$ by
+%  $$CI_H(V):= V/(\Span\{v-hv\, | \, v\in V, \, h\in H\}).$$
+% Sometimes we will also denote $V_H:=CI_H(V)$.
+% \end{notn}
+
+
+% \begin{notn}
+% For an $l$-group $G$ and an open compact subgroup $K$ we denote by
+%  $\cH(G,K)$ or $\cH_K(G)$ the Hecke algebra of $G$ w.r.t. $K$, i.e. the algebra of compactly supported measures on $G$ that are invariant w.r.t. both left and right multiplication by $K$.
+%
+% For a local field $F$ and a reductive group $G$ defined over $O_F$ we will also denote $\cH_{\ell}(G):=\cH_{K_{\ell}(G)}(G)$.
+% \end{notn}
+
+
+
+
+\begin{notn}
+ For a subgroup $H<G$ we denote by $\ind_H^G: \cM(H) \to \cM(G)$ the compactly supported induction functor and by $\Ind_H^G: \cM(H) \to \cM(G)$ the full  induction functor. \RamiC{For $\pi \in \cM(G)$ denote by $\widetilde{\pi}:=(\pi^*)^{\infty}$ the smooth contragredient representation. Note that for any character $\chi$ of $H$ we have $\widetilde{\ind_H^G(\chi)}=\Ind_H^G(\DimaA{\hat \chi})$.}
+\end{notn}
+
+
+
+\begin{defn}
+Let $\mathbf{P}<\mathbf{G}$ be a parabolic subgroup with unipotent radical $\mathbf{U}$, and let $\mathbf{M}:=\mathbf{P}/\mathbf{U}$.
+Such $\mathbf{M}$ is called a Levi subquotient of $G$.
+Note that every representation of $M$ can be considered as a  representation of $P$ using the quotient morphism $P \twoheadrightarrow M$.
+Define:
+\begin{enumerate}
+ \item The Jacquet functor $r^G_{M}:\cM(G) \to \cM(M)$ by $r^{G}_{M}(\pi):=(\pi|_{P})_{U}$.
+ Note that $r^G_{M}$ is defined for any representation of $P$.
+ \item The parabolic induction functor $i^G_{M}:\cM(M) \to \cM(G)$ by $i^G_{M}(\tau):=\ind_{P}^{G}(\tau)$.
+\end{enumerate}
+Note that $i^{G}_{M}$ is right adjoint to $r^{G}_{M}$.
+A representation $\pi$ of $G$ is called cuspidal if $r^{G}_{M}(\pi)=0$ for any Levi subquotient $\mathbf{M}$ of $\mathbf{G}$.
+\end{defn}
+
+It is well-known that $i^G_M$ and $r^G_M$ are exact functors.
+
+\begin{definition}
+A smooth representation $V$ of $G$ is
+called \emph{compact} if for any $v \in V$ and $\xi \in
+\widetilde{V}$ the matrix coefficient function defined by
+$m_{v,\xi}(g):= \xi(gv)$ is a compactly supported function on $G$.
+\end{definition}
+
+\begin{theorem}[Bernstein-Zelevinsky]\lbl{CompProj}
+Any compact representation of $G$ is
+a projective object in the category $\cM(G)$.
+\end{theorem}
+
+
+
+\begin{definition}$\,$
+\begin{enumerate}
+ \item  Denote by $G^1$ the preimage in $G$ of the maximal compact
+subgroup of $G/[G,G]$.
+\item Denote by $Z(G)$ the center of $G$ and denote $G_0:=G^1Z(G)$.
+\item \RamiC{We call } a complex character of $G$  \emph{unramified} if it is trivial
+on $G^1$. We denote the set of all unramified
+characters by $\Psi_G$. Note that $G/G^1$ is a lattice and therefore we can identify $\Psi_G$ with $(\bC^{\times})^n$. This defines a structure of algebraic variety on $\Psi_G$.
+\item For any smooth representation $\rho$ of $G$ we denote
+$\Psi(\rho):= \ind_{G^1}^G(\rho|_{G^1})$. Note that $\Psi(\rho) \simeq  \rho \otimes \cO(\Psi_G),$
+where $G$ acts only on the first factor, but this action depends on the  second factor.
+This identification gives a structure of $\cO(\Psi_G)$-module on $\Psi(\rho)$.
+\end{enumerate}
+\end{definition}
+
+
+\nextversion{What is the standard definition of unramified characters?}
+% \begin{rem} The definition of unramified characters above is not the standard one, but it is more convenient for our purposes.
+% \end{rem}
+
+\begin{theorem}[Harish-Chandra]\lbl{CuspComp}
+Let $V$ be a cuspidal representation
+of $G$. Then $V|_{G^1}$ is a compact representation of $G^1$.
+\end{theorem}
+
+
+\begin{corollary} \lbl{CuspProj}
+Let $\rho$ be a cuspidal
+representation
+of $G$. Then\\
+(i) $\rho|_{G^1}$ is a projective object in the category
+$\cM(G^1)$.\\
+(ii) $\Psi(\rho)$ is a projective object in the category
+$\cM(G)$.
+\end{corollary}
+\begin{proof}
+(i) \RamiC{Follows from \Cref{CuspComp,CompProj}}.\\
+(ii) note that $$Hom_G(\Psi(\rho),\pi) \cong
+Hom_{G/G_1}(\cO(\Psi_M),Hom_{G^1}(\rho,\pi)),$$
+%
+for any representation $\pi$. Therefore the functor $\pi \mapsto
+Hom_G(\Psi(\rho),\pi)$ is a composition of two exact functors and
+hence is exact.
+\end{proof}
+
+
+% \begin{defn}
+% Let $G$ be a reductive group and $K<G(F)$ be a compact open subgroup.  Denote $$\cM(G,K):= \{V \in \cM(G(F))\, | V \text{ is generated by }V^K\}$$ and $$\cM(G,K)^{\bot}:=
+% \{V \in \cM(G(F)\, | V^K = 0\}.$$
+% We call $K$ a splitting subgroup if the category $\cM(G(F))$ is the direct sum of the categories $\cM(G,K)$ and $\cM(G,K)^{\bot}$, and $\cM(G,K) \cong \cM(\cH_K(G))$. Recall that an abelian category $\mathcal{A}$ is a direct sum of two abelian subcategories $\mathcal{B}$ and $\mathcal{C}$, if every object of $\mathcal{A}$ is isomorphic to a direct sum of an object in $\mathcal{B}$ and an object in $\mathcal{C}$, and, furthermore, that there are no non-trivial
+% morphisms
+% between objects of $\mathcal{B}$ and $\mathcal{C}$.
+% \end{defn}
+
+
+
+We will use Bernstein's second adjointness theorem.
+
+\begin{thm}[{\cite{BerSec} or \cite[Theorem 3]{Bus}}]\label{thm:2adj}
+\RamiC{Let $\mathbf{P}\subset \mathbf{G}$ be a parabolic subgroup and let $\overline{\mathbf{P}}$ be an opposite parabolic subgroup. Let $\mathbf{M}$ be the Levi quotient of $\mathbf{P}$} and let $\overline{r}^G_{M}:\cM(G) \to \cM(M)$ denote the Jacquet functor defined using $\overline{P}$.
+Then $\overline{r}^G_{M}$ is right adjoint to $i^G_{M}$. In particular, $i^G_{M}$ maps projective objects to projective ones and hence for any irreducible cuspidal
+representation $\rho$
+of $M$, %(where $M$ denotes the Levi subgroup of $P$), %we have
+$i^G_{M}(\Psi(\rho))$ is a projective object of $\cM(G)$.
+\end{thm}
+
+% statements from Bernstein's theory on
+% the center of the category $\cM(G)$.
+% Let $P<G$ be a parabolic subgroup and $M$ be the reductive quotient of $P$.
+%
+% \begin{enumerate}
+% % \item \lbl{1}  The set of splitting subgroups defines a basis at 1 for the topology of $G(F)$. If $G$ splits over
+% %
+% % $O_F$
+% % %$F$
+% % then, for any large enough $\ell$, the congruence subgroup $K_\ell(G,F)$ is splitting.
+% \item \lbl{2} Let $\overline{P}$ denote the parabolic subgroup of $G$ opposite to $P$, and let $\overline{r}_{M}^G:\cM(G(F)) \to \cM(M(F))$ denote the Jacquet functor defined using $\overline{P}$.
+% Then $\overline{r}_{GM}$ is right adjoint to $i_{GM}$. In particular, $i_{GM}$ maps projective objects to projective ones and hence for any irreducible cuspidal
+% representation $\rho$
+% of $M(F)$, %(where $M$ denotes the Levi subgroup of $P$), %we have
+% $i_{GM}(\Psi(\rho))$ is a projective object of $\cM(G(F))$.
+%
+% % For any parabolic subgroup $P<G$ and any irreducible cuspidal
+% % representation $\rho$
+% % of $M(F)$ (where $M$ denotes the Levi subgroup of $P$), %we have
+% % $i_{GM}(\Psi(\rho))$ is a projective object of $\cM(G(F))$.
+% \item \lbl{3} Denote by $\cM_{\rho}$ the subcategory of $\cM(G(F))$
+% generated by $i_{GM}(\Psi(\rho))$. Then $$\cM(G,K) =
+% \oplus_{(M,\rho) \in B_K} \cM_{\rho},$$ where $B_K$ is some finite
+% set of pairs consisting of a Levi subquotient of $G$ and its cuspidal
+% representation. Moreover, for any Levi subquotient $M<G$ and a
+% cuspidal representation $\rho$ of $M(F)$ such that $\cM_{\rho}
+% \subset \cM(G,K)$ there exist $(M',\rho ' )\in B_K$ such that
+% $\cM_{\rho} = \cM_{\rho '}$.
+% \item \lbl{4} $\End(i_{GM}(\Psi(\rho)))$ is finitely generated over
+% $\cO(\Psi)$ which is finitely generated over the center of the ring
+% $\End(i_{GM}(\Psi(\rho)))$. The center of the ring $\End(i_{GM}(\Psi(\rho)))$ is equal to the center $Z(\cM_{\rho})$ of the category $\cM_{\rho}$.
+% \end{enumerate}
+%
+% %For statement \ref{1} see e.g. \cite[pp. 15-16]{BD} and \cite[\S 2]{HcHvDJ}.
+% %1 \cite{HcHvD}
+%
+% For
+% statement \ref{2} see \cite{BerSec} or \cite[Theorem 3]{Bus}. %\cite{Roche}.
+% For statements \ref{3},\ref{4} see \cite[Proposition 2.10,2.11]{BD}.
+% \Dima{
+% \begin{rem}
+% Our assumption that $G$ is defined over $O_F$ is made for simplicity of exposition - in order to use congruence subgroups. In fact, we could use arbitrary compact open subgroups $K<G(F)$ satisfying the above conditions. The set of such subgroups defines a basis at 1 for the topology of $G(F)$ for any reductive group $G$ defined over $F$ (see e.g. \cite{BerSec} and \cite[Part 2, Theorem 5]{HcHvD}.\\
+% \end{rem}}
+
+We now present a criterion, due to Bernstein, for \RamiC{local} finite generation. %of the space $V^K$, consisting of vectors in a representation $V$ that are invariant with respect to a compact open subgroup $K$.
+
+\begin{lemma}[{\cite[Lemma 2.1.10]{AAG}}] \lbl{VKFinGen}
+Let $V\in \cM(G)$. Suppose that for any
+parabolic $P<G$ and any irreducible cuspidal representation $\rho$
+of $M$ (where $M$ denotes the reductive quotient
+of $P$),
+$ \Hom_{G}(i^G_{M}(\Psi(\rho)),V)$ is a finitely generated
+module over $\cO(\Psi_M)$. Then $V^K$ is a finitely generated
+module over  $\fz(\mathcal{H}_K(G))$, for any compact open
+subgroup $K<G$.
+\end{lemma}
+
+% \begin{proof}$ $\\
+% %[Proof of Lemma \ref{VKFinGen}]
+%
+% Step 1.  Proof for the case when $K$ is splitting and $V=i_{GM}(\Psi(\rho))$ for some Levi
+% subquotient $M$ of $G$ and an irreducible cuspidal representation $\rho$
+% of $M(F).$
+% Let $P$ denote the parabolic subgroup that defines $M$ and $U$ denote its unipotent radical.
+% Denote $K_M:=K/(U\Dima{(F)}\cap K)<M\Dima{(F)}$.
+% If $V^K=0$ there is nothing to prove. Otherwise $\cM_{\rho}$ is a
+% direct summand of $\cM(G,K)$. Now
+% $$V^K = \Psi(\rho)^{K_M} = \rho^{K_M} \otimes \cO(\Psi).$$
+% Hence $V^K$ is finitely generated over $Z(\cM_{\rho})$. Hence
+% $V^K$ is finitely generated over $Z(\cM(G,K)) = Z(\cH_K(G))$.
+%
+%
+% Step 2. Proof for the case when $K$ is splitting and $V \in \cM_{\rho}$ for some Levi
+% subquotient $M<G$ and an irreducible cuspidal representation $\rho$
+% of $M(F)$.
+%
+%
+%
+% Let $$\phi: i_{GM}(\Psi(\rho)) \otimes \Hom(i_{GM}(\Psi(\rho)),V)
+% \twoheadrightarrow V$$ be the natural epimorphism. We are given that
+% $\Hom(i_{GM}(\Psi(\rho)),V)$ is finitely generated over
+% $\cO(\Psi)$. Hence it is finitely generated over $Z(\cM(\rho))$.
+% Choose some generators $\alpha_1, ..., \alpha_n \in
+% \Hom(i_{GM}(\Psi(\rho))$. Let $$\psi: i_{GM}(\Psi(\rho))^n
+% \hookrightarrow i_{GM}(\Psi(\rho)) \otimes
+% \Hom(i_{GM}(\Psi(\rho)),V)$$ be the corresponding morphism.
+% $Im(\phi \circ \psi)$ is $Z(\cM(\rho))$-invariant and hence
+% coincides with $Im(\phi)$. Hence $\phi \circ \psi$ is onto. The
+% statement now follows from the previous step.
+%
+%
+%
+% Step 3. Proof for the case when $K$ is splitting.
+%
+%
+%
+% Let $W<V$ be the subrepresentation generated by $V^K$. By
+% definition $W \in \cM(G,K)$ and hence $W = \oplus_{i=1}^n W_i$
+% where $W_i \in \cM_{\rho_i}$ for some $\rho_i$. The lemma now
+% follows from the previous step.
+% Step 4. General case
+%
+%
+%
+% Let $K'$ be a splitting subgroup s.t. $K'<K$.
+% Let $v_1...v_n \in V^{K'}$ be the generators of $V^{K'}$ over
+% %$Z(\mathcal{H}_K(G(F)))$
+% $Z(\mathcal{H}_{K'}(G(F)))$ given by the previous step. Define $w_i:=e_{K}v_i \in V^{K}$ where  $e_{K}\in \mathcal{H}_{K}(G(F))$ is the normalized Haar measure of $K.$ Let us show that $w_i$ generate $V^{K}$ over
+%
+% %$\mathcal{H}_{K}(G(F))$
+%
+%
+% $Z(\mathcal{H}_{K}(G(F)))$.  Let $x \in  V^{K}$. We can represent $x$ as a sum $\sum h_i v_i$, where $h_i \in Z(\mathcal{H}_{K'}(G(F)))$. Now $$x=e_{K}x=\sum e_{K}h_i v_i=\sum e_{K} e_{K}h_i v_i=\sum e_{K} h_i e_{K}v_i=\sum e_{K} h_i e_{K} e_{K}v_i= \sum e_{K} h_i e_{K} w_i.$$
+% \end{proof}
+
+
+The theory of Bernstein center gives us the following Lemma:
+
+\begin{lem}\label{lem:Noeth}
+Let $V$ be a smooth finitely generated representation of $G$. Let $W \subset V$ be a subrepresentation.
+Then $W$ is finitely generated.
+\end{lem}
+\nextversion{Eitan: this lemma is easy, does not need Bernstein's center. For cuspidal you get it since they are compact, for others - deduce.}
+\begin{proof}
+Let $v_1, \dots, v_n$ be the generators of $V$. By \Cref{thm:Ber}\eqref{it:split} we can choose a splitting subgroup $K \subset G$ s.t. $v_i \in V^K$. Then $V\in \cM_K(G)$ and $V^K$ is finitely generated   over $\cH_K(G)$. Hence  $W\in \cM_K(G)$ and thus it is enough to show that $W^K$ is finitely  generated over $\cH_K(G)$.
+By \Cref{thm:Ber}\eqref{2} $\cH_K(G)$ is finite over its center $\fz(\mathcal{H}_K(G))$. So  $V^K$ is  finitely generated   over $Z(\cH_K(G))$. From \Cref{thm:Ber}\eqref{3} it follows that  $\fz(\cH_K(G))$ is Notherian, and thus $W^K$ is finitely generated  generated over $\fz(\cH_K(G))$.
+\end{proof}
+
+
+\subsection{Finite multiplicity and duality of twisted pairs}\label{subsec:FinDual}
+Let $(G,(H,\chi))$ be a twisted pair.
+\begin{defn}\label{def:Fin}
+ We say that the pair  $(G,(H,\chi))$ \begin{enumerate}
+\item \label{Fin:mult} has \emph{finite multiplicities} \RamiC{(resp. \emph{finite cuspidal multiplicities})} if for any irreducible \RamiC{(resp. cuspidal irreducible)} representation $\pi$ of $G$, $$\dim\Hom(\ind_{H}^G(\chi),\pi)<\infty.$$
+%?? Is this correct?
+% \item has finite cuspidal multiplicities if for any irreducible cuspidal representation $\pi$ of $G$, $$\dim\Hom(\ind_{H}^G(\chi),\pi)<\infty$$
+\item \label{Fin:type} has \emph{finite type} if  for any
+parabolic \RamiC{$\mathbf{P}<\mathbf{G}$} and any irreducible cuspidal representation $\rho$
+of $M$ (where $\mathbf{M}$ denotes the reductive quotient of $\mathbf{P}$),
+$$ \Hom_{G}(i^G_{M}(\Psi(\rho)),\ind_{H}^G(\chi))$$ is a finitely generated
+module over $\cO(\Psi_M)$.
+
+\item \label{Fin:CuspType} has \emph{finite cuspidal  type} if  for any irreducible cuspidal representation $\rho$
+of $G$,
+$ \Hom_{G}(\Psi(\rho),\ind_{H}^G(\chi))$ is a finitely generated
+module over $\cO(\Psi_M)$.
+\item is $F$-\emph{spherical}\footnote{
+If $char F=0$ and $G$ is quasi-split over $F$ then $(G,H)$ is an $F$-spherical pair if and only if
+it is a spherical pair of algebraic groups.
+%However, we do notknow whether this is true if $char F>0$.
+} if for any
+parabolic subgroup $\mathbf{P} \subset \mathbf{G}$, there is a finite number of
+double cosets in $P \setminus G / H$.
+
+\end{enumerate}
+
+
+\end{defn}
+
+% \begin{defn}$ $
+% \begin{enumerate}
+% \item Denote by $D_{G/H}$ the $G$-equivariant sheaf of smooth measures on $G/H$ and by $\Delta_{G/H}$ its fiber at $[1]\in G/H$, considered as a character of $H$.
+% Note that $\Delta_{G/H}=(\Delta_{G})|_H\cdot\Delta_{H}^{-1}=\Delta_{H}^{-1}$.
+% \item We define the dual of the twisted pair $(G,(H,\chi))$ to be the pair $(G,(H,\tilde\chi))$, where $\tilde \chi=\Delta_{G/H}\chi^{-1}$.
+% \end{enumerate}
+% \end{defn}
+
+The following lemma helps to connect multiplicities to duality.
+
+\begin{lem}\label{lem:tilde}
+Let $\pi,\rho \in \cM(G)$ and assume that $\rho$ is admissible. Then the natural morphism $\Hom(\pi,\rho) \to \Hom(\widetilde{\rho},\widetilde{\pi}) $ is an isomorphism.
+\end{lem}
+
+\begin{proof}
+By \Cref{thm:Ber} we can choose a splitting subgroup $K$ such that $\rho^K$ generates $\rho$. Then
+%\begin{multline*}
+$$
+\Hom(\pi,\rho) \cong \Hom_{\cH_K(G)}(\pi^K,\rho^K)\cong \{v \in (\pi^K)^*\otimes \rho^K \, \vert \, \forall a \in \cH_K(G), \, (a\otimes 1 - 1 \otimes a)v = 0\}.$$
+Here we consider the standard action of $\cH_K(G)^{opposite}\otimes \cH_K(G)$ on acts on $(\pi^K)^*\otimes \rho^K$. Also
+\begin{multline*}\Hom(\widetilde{\rho},\widetilde{\pi})\cong\Hom_{\cH_K}((\rho^{*})^{K},(\pi^*)^K) \cong  \Hom_{\cH_K}((\rho^K)^*,(\pi^{K})^*)\cong\rho^K \otimes (\pi^*)^K \cong \\ \cong\{v \in \rho^K \otimes (\pi^K)^*  \, \vert \, \forall a \in \cH_K(G), \, (a\otimes 1 - 1 \otimes a)v = 0\}
+\end{multline*}
+This easily implies the assertion.
+%\end{multline*}
+\end{proof}
+
+Using Frobenius reciprocity we obtain the following corollary.
+
+\begin{cor}\label{lem:DualFinMult}
+Let $\pi$ be an \RamiC{admissible} representation of $G$. Then
+$$\dim\Hom_G(\ind_{H}^G(\chi),\pi)=\dim\Hom_H(\tilde \pi, \DimaA{\hat \chi})$$
+%\end{enumerate}
+\end{cor}
+
+\RamiA{\Cref{lem:admFin} follows from \Cref{lem:DualFinMult} and the next lemma.
+
+\begin{lem}\label{lem:FinTypeFinMult}
+If $(G,(H,\chi))$ has (cuspidal) finite type then it has (cuspidal) finite multiplicities.
+%\end{enumerate}
+\end{lem}
+\begin{proof}
+ Let $\pi$ be a irreducible (cuspidal) representation of $G$. By \Cref{thm:Ber} we can choose a splitting compact open subgroup $K<G$ s.t. $\pi^K \neq 0$. Then $$\Hom_{G}(\ind_H^G(\DimaA{\hat \chi}),\pi) = \Hom_{\cH_K(G)}((\ind_H^G(\DimaA{\hat \chi}))^K,\pi^K).$$ Since $(\ind_H^G(\DimaA{\hat \chi}))^K$ is finitely generated, this implies that $\dim \Hom_{G}(\ind_H^G(\DimaA{\hat \chi}),\pi)<\infty$.
+\end{proof}
+}
+
+
+
+% By Frobenius reciprocity, $\Hom_H(\tilde \pi, \tilde\chi)=\Hom_G(\tilde \pi, Ind_H^G(\tilde\chi))$.
+%
+% By duality, there is an embedding $$\Hom_G(\ind_{H}^G(\chi),\pi) \hookrightarrow \Hom_G(\tilde \pi, Ind_H^G(\tilde\chi)).$$
+% To the other direction, if $\dim\Hom_G(\ind_{H}^G(\chi),\pi)<\infty$ then $\dim\Hom_{\cH_K(G)}(\ind_{H}^G(\chi)^K,\pi^K)<\infty$, thus the joint kernel of all homomorphisms from $\ind_{H}^G(\chi)^K$ to $\pi^K$ is of finite codimension. Thus the sum of the images of all homomorphisms from $(\tilde\pi)^K$ to $Ind_H^G(\tilde\chi)^K$ has finite dimension. This implies that $\dim\Hom_{\cH_K(G))}(\tilde \pi^K, Ind_H^G(\tilde\chi))^K<\infty$ and thus $\dim\Hom_G(\tilde \pi, \Ind_H^G(\tilde\chi))<\infty$.
+%\end{proof}
+
+In view of \Cref{VKFinGen,lem:DualFinMult}, \Dima{\Cref{thm:ExpFinGen}} is equivalent to  the following one.
+
+\begin{thm}\label{thm:EqFinGen}
+If $(G,(H,\chi))$ is $F$-spherical and has finite multiplicity then it has finite type.
+\end{thm}
+
+
+
+\subsection{Descent Of
+Finite Multiplicity} \lbl{subsec:desc.cusp}
+
+
+
+
+%
+% \begin{defn}
+% Let $(\mathbf{G},\mathbf{H})$ be an $F$-spherical pair and $\chi$ be a character of $H$. We say that the twisted pair $(G,(H,\chi))$ has finite multiplicities if for every irreducible smooth representation $\pi$ of $G$ we have
+% \begin{equation}\label{eq:FinMult}
+% \dim \Hom_H(\pi,\chi)< \infty
+% \end{equation}
+% We will say that the pair  $(G,(H,\chi))$ has finite cuspidal multiplicities \eqref{eq:FinMult} holds for every irreducible cuspidal smooth representation $\pi$ of $G$.
+% \end{defn}
+%
+% \begin{notation}
+% For a pair $H\subset G$ denote by $D_{G/H}$ the $G$-equivariant sheaf of smooth measures on $G/H$ and by $\Delta_{G/H}$ its fiber at $[1]\in G/H$, considered as a character of $H$.\end{notation}
+%
+%
+% \begin{lem}
+% Let $(G,(H,\chi))$ be a twisted pair. Then the following are equivalent
+% \begin{enumerate}
+% \item $(G,(H,\chi))$ has finite multiplicities
+% \item For every irreducible smooth representation $\rho$ of $G$,
+% $$ \dim \Hom_G(\ind_H^G(\Delta_{G/H}\chi^{-1}),\rho) < \infty $$
+% \end{enumerate}
+% \end{lem}
+% \begin{proof}
+% ??
+% \end{proof}
+
+
+
+\begin{notation}
+Let $(G,(H,\chi))$ be a twisted pair.
+ Let \RamiC{$\mathbf{P}<\mathbf{G}$ be
+a parabolic subgroup and $\mathbf{M}$ be its Levi quotient. Let $\mathbf{\overline{P}}<\mathbf{G}$ be
+a parabolic subgroup opposite to $\mathbf{P}$ and $\mathbf{\overline{U}}$ be its unipotent radical.} Let $X:=G/H$.
+\Rami{Let $\cF$ be the natural $G$-equivariant sheaf on $X$ such that the stalk at $[1]$ coincides with $\chi$ as a representation of $H$.}
+%We denote by$H_M$ the image of \nir{$H\cap P$} under the projection $P \twoheadrightarrow\,M$.
+
+Let $x \in X$. It is easy to see that there exists a geometric quotient $A^{x} = \overline{U}\backslash\overline{P}x$. Denote by $\cF^{x}$  the natural $M$-equivariant sheaf on $A^{x}$ such that $\overline{r}_M^G(\Sc(\overline{P}x, \cF|_{\overline{P}x}))=\Sc(A^{x},\cF^{x})$.
+Suppose that $\cF^{x}\neq 0$. Let $y$ be the image of $x$ in $A^{x}$. We denote its stabilizer in $M$ by $H^x_M$, and we consider the fiber $(\cF^{x})_y$ as a character of $H^x_M$, and denote it by $\chi_M^x$.
+
+We say that the twisted pair $(M, (H_M^x,\chi_M^x))$ is a \emph{$P$-descendent} of the twisted pair $(G,(H,\chi))$.  We will say that descendants $(M, (H_M^x,\chi_M^x))$ and $(M, (H_M^{x'},\chi_M^{x'}))$ are equivalent if $x$ and $x'$ belong to the same $P$-orbit.
+\end{notation}
+
+
+The following \RamiC{version of the Bernstein-Zelevinski geometric} lemma follows from the exactness of $\overline{r}_M^G$.
+
+\begin{lem}\label{lem:geo}
+\RamiC{Let $\mathbf{P}<\mathbf{G}$ be
+a parabolic subgroup and $\mathbf{M}$ be its Levi quotient.} Let $(G,(H,\chi))$ be an $F$-spherical twisted pair. Then $ \ind_H^G(\chi)$ has a finite filtration such that $$Gr(\overline{r}_M^G( \ind_H^G(\chi)))\simeq\bigoplus_{i} \ind_{H_i}^G(\chi_i), $$
+where $(M,(H_i,\chi_i))$ ranges over all the $P$-descendants of $(G,(H,\chi))$ up to equivalence.
+\end{lem}
+
+
+
+The goal of this subsection is to prove the following lemma.
+
+\begin{lemma} \lbl{FinMultCuspDesc}
+Let $(G,(H,\chi))$ be an $F$-spherical pair of finite multiplicity. Let $P<G$ be a parabolic
+subgroup and $M$ be its Levi quotient.  Let $(M,(H',\chi'))$ be a descendant of $(G,(H,\chi))$.  Then $(M,(H',\chi'))$ is  an $F$-spherical pair of finite cuspidal multiplicity.
+\end{lemma}
+
+\begin{remark}
+One can easily show that the converse statement to this lemma is also true. Namely, if all the descendants of the pair  has finite cuspidal multiplicity then the pair has finite multiplicity.  This also implies that in this case all the descendants have finite multiplicity.
+However we will not use these facts.
+\end{remark}
+
+We will need the following lemmas.
+
+\begin{lemma} \lbl{LinAlg}
+Let $M$ be an l-group and $V,W$ be smooth representations of $M$ such that
+that $\dim \Hom(V,W) < \infty$.
+Let $0=F^0V \subset ... \subset F^{n-1}V \subset F^nV=V$ be a
+finite filtration of $V$ by subrepresentations. Suppose that for
+any $i$, either $$\dim \Hom(F^iV/F^{i-1}V,W) = \infty$$ or $$\text{both }\dim\Hom(F^iV/F^{i-1}V,W)< \infty \text{ and }\dim \Ext^{1}(F^iV/F^{i-1}V,W) <
+\infty.$$ Then $\dim\Hom(F^iV/F^{i-1}V,W) < \infty$ for any $i$.
+\end{lemma}
+\begin{proof}
+We prove by a decreasing induction on $i$ that $\dim\Hom(F^iV,W)<\infty$, and, therefore, $\dim\Hom(F^iV/F^{i-1}V,W)<\infty$ and by the conditions of the lemma $$\dim \Ext^{1}(F^iV/F^{i-1}V,W)<\infty.$$ Consider the short exact sequence
+$$0 \to F^{i-1}V \to F^iV \to F^iV/F^{i-1}V \to 0,$$
+and the corresponding long exact sequence
+$$...\ot \Ext^1(F^iV/F^{i-1}V,W)  \ot \Hom(F^{i-1}V,W) \ot \Hom(F^iV,W) \ot \Hom(F^iV/F^{i-1}V,W) \ot 0.$$
+In this sequence $\dim \Ext^{1}(F^iV/F^{i-1}V,W) < \infty$ and $\dim \Hom
+(F^iV,W) < \infty$, and hence $\dim \Hom(F^{i-1}V,W) < \infty$.
+\end{proof}
+
+
+
+% \begin{lemma} \lbl{FinDimH1H0}
+% Let $G$ be an algebraic group and $U$ be its unipotent radical.
+% Let $\rho$ be an irreducible cuspidal representation of
+% $(G/U)(F)$. We treat $\rho$ as a representation of $G(F)$ with
+% trivial action of $U(F)$.
+%
+% Let $H<G$ be an algebraic subgroup. Suppose that the space of
+% coinvariants $\rho_{H(F)}$ is finite dimensional. Then $\dim
+% \oH_1(H(F),\rho)< \infty .$
+% \end{lemma}
+
+
+
+
+\begin{lemma}%[For the proof see \Cref{subsec:homologies}]
+\lbl{FinDimH1H0}
+Let $(G,(H,\chi))$ be a twisted pair.
+Let $\rho$ be an irreducible cuspidal representation of
+$G$.  Suppose that $\dim \Hom(\ind_H^G(\chi), \rho)< \infty$. Then $\dim \Ext^1(\ind_H^G(\chi), \rho)< \infty$.
+\end{lemma}
+
+For the proof we will need the following straightforward lemma.
+
+\begin{lemma} \lbl{AFG}
+Let $L$ be a lattice. %finitely generated abelian group.
+Let $V$ be a linear
+space. Let $L$ act on $V$ by a character. Then
+$$\oH_1(L,V) =  \oH_0(L,V) \otimes_{\bC}(L \otimes_{\bZ}\bC).$$
+\end{lemma}
+
+
+
+
+\begin{proof}[Proof of \Cref{FinDimH1H0}]
+By \Cref{lem:tilde} $$\Ext^i(\ind_H^G(\chi)\RamiC{,\rho}) \cong \Ext^i(\widetilde{\rho},\Ind_H^G(\DimaA{\hat \chi})).$$ By Frobenius reciprocity $$\Ext^i(\widetilde{\rho},\Ind_H^G(\DimaA{\hat \chi}))\cong \Ext^i_H(\widetilde{\rho},\DimaA{\hat \chi}).$$ Let $I:=H\cap G^1$ and $J:=H\cap G_0$.  Note that
+$$ \Ext^i_H(\widetilde{\rho},\DimaA{\hat \chi} )\cong \Ext^i_H(\widetilde{\rho}\otimes \DimaA{\hat \chi}^{-1}, \bC) \cong \Ext^i_{H/I}((\widetilde{\rho}\otimes \DimaA{\hat \chi}^{-1})_{I}, \bC),$$
+where the last isomorphism follows from \Cref{CuspProj}. Now\RamiC{, since $H/J$ is finite,}
+$$ \Ext^i_{H/I}((\widetilde{\rho}\otimes \DimaA{\hat \chi}^{-1})_{I}, \bC) \cong \Hom _{H/J}(\oH_i(J/I,(\widetilde{\rho}\otimes\DimaA{\hat \chi}^{-1})_{I}),\bC),$$
+which implies the assertion by \Cref{AFG}.
+\end{proof}
+
+
+% Old-intermidiate formulation:
+% \begin{lemma}
+% %[{cf. \cite[Lemma 2.1.11]{AAG}}]
+% \label{FinDimH1H0}
+% Let $G$ be an algebraic group and $U$ be its unipotent radical.
+% Let $\rho$ be an irreducible cuspidal representation of
+% $(G/U)$. We treat $\rho$ as a representation of $G$ with
+% trivial action of $U$.
+%
+% Let $H<G$ be an algebraic subgroup. Let $\chi$ be a character of $H$ which is trivial on $H\cap U$. Suppose that the space of
+% coinvariants $(\rho|_{H}\otimes \chi)_{H}$ is finite dimensional. Then %$$\dim
+% \oH_1(H,\rho|_{H}\otimes \chi)< \infty $$
+%\end{lemma}
+
+
+
+
+
+
+Now we are ready to prove Lemma \ref{FinMultCuspDesc}.
+\begin{proof}[Proof of Lemma \ref{FinMultCuspDesc}]
+Clearly $(M,H')$ is $F$-spherical. It remains to prove that
+\begin{equation}\label{eq:CuspDesMult}
+\dim \Hom(\ind_{H'}^{M}(\chi'),\tau)<\infty,
+\end{equation} for any irreducible cuspidal representation $\tau$ of $M$.
+
+Since $(G,(H,\chi))$ has finite multiplicity, we have  $\dim \Hom(\ind_H^G(\chi),\pi)<\infty$ for any irreducible $\pi\in \cM(G)$. Thus for any irreducible $\tau \in \cM(M)$ we have
+$$\dim \Hom_G(\ind_H^G(\chi),\overline{i}_{M}^G(\tau)))<\infty.$$
+Thus $$\dim \Hom_M(\overline{r}^G_{M}(\ind_H^G(\chi)),\tau)<\infty.$$ By \Cref{lem:geo},
+there exists a filtration on $\overline{r}^G_{M}(\ind_H^G(\chi))$ such that $Gr^i(\overline{r}^G_{M}(\ind_H^G(\chi)))=\ind_{H_i}^G(\chi_i)$ where $(M,(H_i,\chi_i))$ ranges over all the descendants of $(G,(H,\chi))$ up to equivalence. In particular we can assume that for some $i_0$, we have $H_{i_0}=H',\, \chi_{i_0}=\chi'$.
+By \Cref{FinDimH1H0}, this filtration satisfies the conditions of \Cref{LinAlg} and thus \eqref{eq:CuspDesMult} holds.
+% (ii) Let $P<G$ be a parabolic subgroup, $M$ be the Levi quotient
+% of $P$ and let $\rho$ be a cuspidal representation of $M(F)$. We
+% know that $\dim (i_{GM}\rho)_{H(F)}< \infty$ and we have to show
+% that $\dim \rho_{H_M(F)}< \infty$.
+%
+% Let $\mathcal{I}$ denote the natural $G(F)$-equivariant \nir{locally constant sheaf of complex vector spaces} on
+% $G(F)/P(F)$ such that $i_{GM}\rho \cong \Sc(G(F)/P(F),
+% \mathcal{I})$. Let $Y_j$ denote the $H(F)$ orbits on $G(F)/P(F)$.
+% We know that there exists a natural filtration on $\Sc(G(F)/P(F),
+% \mathcal{I})|_{H(F)}$ with associated graded components isomorphic
+% to $\Sc(Y_j,\mathcal{I}_j)$, where $\mathcal{I}_j$ are $H(F)$-
+% equivariant sheaves on $Y_j$ corresponding to $\mathcal{I}$. For
+% any $j$ choose a representative $y_j \in Y_j$. Do it in such a way
+% that there exists $j_0$ such that $y_{j_0}=[1]$. Let
+% $P_j:=G_{y_j}$ and $M_j$ be its Levi quotient. Note that $P_{j_0} = P$ and
+% $M_{j_0} = M$. Let $\rho_j$ be the stalk of $\mathcal{I}_j$ at the
+% point $y_j$. Clearly $\rho_j$ is a cuspidal irreducible
+% representation of $M_j(F)$ and $\rho_{j_0}=\rho$. By Shapiro Lemma
+% (Lemma \ref{LemShap}) $$\oH_i(H(F),\Sc(Y_j,\mathcal{I}_j)) \cong
+% \oH_i((H \cap P_j)(F), \rho_j).$$% \cong \oH_i(\oH_{M_j}(F), \rho_j).$$
+% %The last equality is by Lemma \ref{HomQGroups}.\\
+% By Lemma \ref{FinDimH1H0} either $\dim \oH_0((H \cap P_j)(F),
+% \rho_j) = \infty$ or both $\dim \oH_0((H \cap P_j)(F), \rho_j) <
+% \infty$ and $\dim \oH_1((H \cap P_j)(F), \rho_j) < \infty$. Hence
+% by Lemma \ref{LinAlg} $\dim \oH_0((H \cap P_j)(F), \rho_j) <
+%\infty$ and hence $\dim \rho_{H_M(F)}< \infty$.
+\end{proof}
+
+\subsection{Finite cuspidal type} \label{subsec:CuspFinType}
+Let us now prove the following cuspidal analogue of theorem \ref{thm:EqFinGen}
+\begin{thm}\label{thm:EqCuspFinGen}
+If $(G,(H,\DimaA{\hat \chi}))$  has cuspidal  finite multiplicity, then $(G,(H,\chi))$ has cuspidal finite  type.
+\end{thm}
+
+
+
+
+
+We will need several lemmas.
+
+% \begin{lemma}[{\cite[Lemma 2.1.10]{AAG}}]\label{VKFinGen}
+% Let $V$ be a smooth representation of $G$. Suppose that for any
+% parabolic $P<G$ and any irreducible cuspidal representation $\rho$
+% of $M$ (where $M$ denotes the reductive quotient %Levi subgroup
+% of $P$),
+% $ \Hom_{G}(i_{GM}(\Psi(\rho)),V)$ is a finitely generated
+% module over $\cO(\Psi_M)$.
+%
+% Then $V^K$ is a finitely generated
+% module over  $Z(\mathcal{H}_K(G))$, for any compact open %)  %congruence
+%
+% subgroup $K<G$.
+% \end{lemma}
+
+\begin{lemma}\label{lem:CharExt}
+Let $A$ be a locally compact group and $B$ be a closed subgroup. Suppose that $A=BZ(A)$. Then any character of $B$ can be lifted to $A$.
+\end{lemma}
+\begin{proof}
+Taking quotient by the kernel of the character we reduce to the case of abelian $A$. In this case the statement is \cite[Theorem 5]{Dix}.
+\end{proof}
+
+\begin{lemma}
+%[cf. {\cite[Lemma 2.3.3]{AAG}}]
+\label{G1}
+Let $(G,H)$ be an $F$-spherical pair, and denote $\widetilde{H}=HZ(G)\cap G^1$. Let $\chi$ be a character of $H$. Suppose that for any smooth
+(respectively cuspidal) irreducible representation $\rho$ of
+$G$ we have $$\dim\Hom_{H}(\rho|_{H}, \chi) < \infty$$ Then
+for any smooth (respectively cuspidal) irreducible representation
+$\rho$ of $G$ and for every character $\psi$ of $\widetilde{H}$ whose restriction to $H\cap G^1$ coincides with $\chi$, we have
+$$\dim\Hom_{\widetilde{H}}(\rho|_{\widetilde{H}}, \psi) < \infty.$$
+\end{lemma}
+\begin{proof}
+Let $\rho$ be a smooth (respectively cuspidal) irreducible
+representation of $G$.  Using Lemma \ref{lem:CharExt} extend $\chi$ to a character $\chi'$ of $HZ(G)$. Let $\phi$ be a character of $\widetilde{H}$ whose restriction to $H\cap G^1$ is trivial.
+ We have to show that $$\dim \Hom_{\widetilde{H}}\left (\rho|_{\widetilde{H}}, \phi\chi' \right) < \infty.$$ We have
+ \[
+\Hom_{\widetilde{H}}\left (\rho|_{\widetilde{H}},\phi\chi' \right ) =
+\Hom_{H Z(G)\cap G_0} \left (\rho|_{(H Z(G))\cap G_0}, \Ind_{\widetilde{H}}^{H Z(G)\cap G_0}\phi\chi'\right).
+\]
+Since $$HZ(G)\cap G_0=\widetilde{H}Z(G)\cap G_0=\widetilde{H}Z(G),$$
+the subspace of $\Ind_{\widetilde{H}}^{(H Z(G))\cap G_0}\phi\chi'$ that transforms under $Z(G)$ according to the central character of $\rho$ is at most one dimensional. If this subspace is $0$, then the lemma is clear. Otherwise, denote it by $\tau$. Since $H\cap G^1$ is normal in $HZ(G)$, we get that the restriction of $\Ind_{\widetilde{H}}^{(H Z(G))\cap G_0}\phi$ to $H\cap G^1$ is trivial, and thus that $\tau|_{H\cap G^1}=\chi'_{H\cap G^1}$. Hence
+\begin{multline*}  \Hom_{\widetilde{H}}\left (\rho|_{\widetilde{H}}, \phi\chi' \right )=
+\Hom_{(H Z(G))\cap G_0} \left (\rho|_{(H Z(G))\cap G_0}, \tau\right)=\\=\Hom_{H\cap G_0} \left (\rho|_{H \cap G_0}, \tau|_{H\cap G_0}\right)
+=\Hom_{H}\left(\rho|_{H},\Ind_{H\cap G_0}^{H}\tau|_{H\cap G_0}\right).
+\end{multline*}
+Since $H / H\cap G_0$ is finite and abelian, we have
+$$\Ind_{H\cap G_0}^{H}(\tau|_{H\cap G_0})=\chi\left(\bigoplus_{i=1}^N \chi_i\right)$$
+where $\chi_i$ are  characters of $H$, s.t.  $(\chi_i)|_{H\cap G^1}=1$. \RamiC{By \Cref{lem:CharExt}} the characters $\chi_{i}$ can be extended to  characters of $G$, because $H/(H\cap G^1)$ is a sub-lattice of $G/G^1$. Denoting the extensions by $\Theta_{i}$, we get that
+\[
+\Hom_{H}\left(\rho|_{H},\chi\chi_i\right)=\Hom_{H}\left((\rho\otimes\Theta_{i}^{-1})|_{H},\chi\right),
+\]
+but $\rho\otimes\Theta_{i}^{-1}$ is again smooth (respectively cuspidal) irreducible representation of $G$, so this last space is finite-dimensional.
+\end{proof}
+
+
+ \begin{lemma} \lbl{CA}
+ Let $A$ be a commutative unital Noetherian algebra without zero divisors and let $K$ be its field of fractions. Let $K^\bN$ be the space of all sequences of elements of $K$. Let $V$ be a finite dimensional subspace of $K^\bN$ and let $M:=V \cap A^\bN$. Then $M$ is finitely generated.
+\end{lemma}
+
+
+\begin{proof} Since $A$
+%is reduced
+does not have zero divisors, $M$ injects into $K^\bN$. There is a number $n$ such that the projection of $V$ to $K^{\{1,\ldots n\}}$ is injective. Therefore, $M$ injects into $A^{\{1,\ldots n\}}$, and, since $A$ is Noetherian, $M$ is finitely generated.
+\end{proof}
+
+
+%  \begin{lemma} \lbl{fg}
+% Let $M$ be an $l$-group, let $L\subset M$ be a closed subgroup, and let $L' \subset L$ be an open normal subgroup of $L$ such that $L/L'$  is a lattice. Let $\rho$ be a smooth representation of $M$ of countable dimension. Suppose that for any character $\chi$ of $L$ whose restriction to $L'$ is trivial we have $$\dim\Hom_{L}(\rho|_{L}, \chi) < \infty.$$
+% Consider $\Hom_{L'}(\rho, \Sc(L/L'))$ as a representation of $L$, where %$L$ acts by $((hf)(x))([y])=(f(x))([y h])$. Then this representation is %finitely generated. \end{lemma}
+
+%The proof of \cite[Lemma 2.3.5]{AAG} in fact proves the following more general lemma.
+
+\begin{lemma}\label{fg}
+Let $L$ be an $l$-group, and let $L' \subset L$ be an open normal subgroup of $L$ such that $L/L'$  is a lattice. Let $\rho$ be a smooth representation of $L$ of countable dimension. Suppose that for any character $\chi$ of $L$ whose restriction to $L'$ is trivial we have $$\dim\Hom_{L}(\rho, \chi) < \infty.$$
+Consider $\Hom_{L}(\rho, \Sc(L/L'))$ as a representation of $L$, where $L$ acts by $((hf)(x))([y])=(f(x))([y h])$. Then this representation is finitely generated.
+\end{lemma}
+
+
+\begin{proof} By assumption, the action of $L$ on $\Hom_{L}(\rho,\Sc(L/L'))$ factors through $L/L'$. Since $L/L'$ is discrete, $\Sc(L/L')$ is the group algebra $\bC[L/L']$. We want to show that $\Hom_{L}(\rho,\bC[L/L'])$ is a finitely generated module over $\bC[L/L']$.
+
+Let $\bC(L/L')$ be the fraction field of $\bC[L/L']$. Choosing a countable basis for the vector space of $\rho$, we can identify any $\bC$-linear map from $\rho$ to $\bC[L/L']$ with an element of $\bC[L/L']^\bN$. Moreover, the condition that the map intertwines the action of $L/L'$ translates into a collection of linear equations that the tuple in $\bC[L/L']^\bN$ should satisfy. Hence, $\Hom_{L'}(\rho,\bC[L/L'])$ is the intersection of the $\bC(L/L')$-vector space $\Hom_{L}(\rho,\bC(L/L'))$ and $\bC[L/L']^\bN$. By Lemma \ref{CA}, it suffices to prove that $\Hom_{L}(\rho,\bC(L/L'))$ is finite dimensional over $\bC(L/L')$.
+
+Since %$L/L'$ is countable,
+$L$ is separable, and $\rho$ is smooth and of countable dimension,
+there are only countably many linear equations defining $\Hom_{L}(\rho,\bC(L/L'))$; denote them by $\phi_1,\phi_2,\ldots\in\left(\bC(L/L')^\bN\right)^*$. Choose a countable subfield $K\subset\bC$ that contains all the coefficients of the elements of $\bC(L/L')$ that appear in any of the $\phi_i$'s. If we define $W$ as the
+%$K$
+$K(L/L')$-linear subspace of
+%$K^\bN$
+$K(L/L')^\bN$
+% cut
+defined by the $\phi_i$'s, then $\Hom_{L}(\rho,\bC(L/L'))=W\otimes_{K(L/L')} \bC(L/L')$, so $\dim_{\bC(L/L')}\Hom_{L}(\rho,\bC(L/L'))=\dim_{K(L/L')}W$.
+
+Since $L/L'$ is a lattice generated by, say, $g_1,\ldots,g_n$, we get that $K(L/L')=K(t_1^{\pm 1},\ldots,t_n^{\pm 1})$ $=K(t_1,\ldots,t_n)$. Choosing elements $\pi_1,\ldots,\pi_n\in\bC$ such that $tr.deg_K(K(\pi_1,\ldots,\pi_n))=n$, we get an injection $\iota$ of
+$K(L/L')$ into $\bC$. As before, we get that if we denote the $\bC$-vector subspace of $\bC^\bN$ cut by the equations $\iota(\phi_i)$ by $U$, then $\dim_{K(L/L')}W=\dim_{\bC}U$. However, $U$ is isomorphic to $\Hom_{L}(\rho,\chi)$, where $\chi$ is the character of $L/L'$ such that $\chi(g_i)=\pi_i$. By assumption, this last vector space is finite dimensional.
+\end{proof}
+Now we are ready to prove Theorem \ref{thm:EqCuspFinGen}.
+\begin{proof}[Proof of Theorem \ref{thm:EqCuspFinGen}]
+Let $\rho$ be an irreducible cuspidal representation of $G$. By \Cref{lem:DualFinMult} we know that $\dim \Hom_{H} (\rho, \chi) < \infty$. We need to show that $
+\Hom_{G}(\Psi(\rho),\ind_{H}^{G}\chi)
+$ is finitely generated over $\cO(\Psi_G)$.
+We have
+$$
+\Hom_{G}(\Psi(\rho),\ind_{H}^{G}\chi) =
+\Hom_{G^1}(\rho,\ind_{H}^{G}\chi).$$
+%
+Here we consider the space $\Phi:=\Hom_{G^1}(\rho,\ind_{H}^{G}\chi)$ with
+the natural action of $G$. Note that $G^1$ acts trivially and
+hence this action gives rise to an action of $G/G^1$, which gives
+the $\cO(\Psi_G)$ - module structure. Let $\Theta:=\Hom_{G^1}(\rho,\Ind_{HZ(G)}^{G}\ind_{H}^{HZ(G)}\chi)$.
+Clearly $\Phi \subset \Theta$. Thus, by \Cref{lem:Noeth}, it is enough to show that $\Theta$ is finitely generated over $G$.
+
+Denote $H':=H \cap
+G^1$ and $H'':= (H Z(G))\cap G^1$.
+Consider the subspace $$V:=\Hom_{G^1}(\rho, \Ind_{H''}^{G^1}(\ind_{H'}^{H''}(\chi|_{H'})))  \subset \Theta.$$  It generates
+$\Theta$ as a representation of $G$,
+and therefore also as an $\cO(\Psi_G)$ - module. Note that $V$ is $H$-invariant. Therefore it is enough to show that $V$ is finitely generated over $H.$
+
+%Note that $$ind_{H'}^{G^1}(\chi|_{H'})\cong ind_{H''}^{G^1}(ind_{H'}^{H''}(\chi|_{H'}))
+% \subset Ind_{H''}^{G^1}(ind_{H'}^{H''}(\chi|_{H'})).$$ Therefore $V$ is %canonically embedded into
+
+By Frobenius reciprocity we have $V \cong \Hom_{H''}(\rho,\ind_{H'}^{H''}(\chi|_{H'}))$.
+
+ By Lemma \ref{lem:CharExt} $\chi$ can be extended to a character $\chi'$ of $H Z(G)$. Thus $$\ind_{H'}^{H''}(\chi|_{H'}) \cong \chi'|_{H''}\Sc(H''/H').$$
+
+Let $\rho':=\chi'|_{H}^{-1}\rho|_{H}$. Then
+%
+$$ V \cong \Hom_{H''}(\rho',\Sc(H''/H')).$$
+%
+Under this isomorphism, the action $\Pi$ of $H$ on $V$ is given by $$((\Pi(h)(f))(v))([k])=f(\rho'(h^{-1})v)([h^{-1}kh]),$$
+where $h\in H, \, f\in \Hom_{H''}(\rho',\Sc(H''/H')), \, v \in \rho', \, k \in H'', \, [k]=kH'\in H''/H'.$
+
+Let $\Xi$ be the action of $H''$ on $\Hom_{H''}(\rho',\Sc(H''/H'))$ as described in  \Cref{fg}, i.e. $$((\Xi(h)(f))(v))([k])=f(v)([kh]).$$
+
+Let us show that $\Hom_{H''}(\rho',\Sc(H''/H'))$ is finitely generated w.r.t. the action $\Xi$.  By \Cref{fg} it is enough to show that
+\begin{equation}\label{=H''Fin}
+\dim \Hom_{H''}(\rho', \theta) < \infty
+\end{equation}
+ for any character $\theta$ of $H''$ with trivial restriction to $H'$. Note that $\Hom_{H''}(\rho', \theta)\cong \Hom_{H''}(\rho, \chi' \theta)$. Thus \eqref{=H''Fin} follows from the hypothesis $\dim \Hom_{H}(\rho, \chi) < \infty$ in view of
+ \Cref{G1} and we have shown that $\Hom_{H''}(\rho',\Sc(H''/H'))$ is finitely generated w.r.t. the action $\Xi$.
+
+
+
+Now it is enough to show that for any $h \in H''$ there exist an $h' \in H$ and a scalar $\alpha$ s.t. $$\Xi(h)=\alpha \Pi(h').$$ In order to show this let us decompose $h$ to a product $h=zh'$ where $h' \in H$ and $z\in Z(G)$. Now
+\begin{multline*}
+((\Xi(h)(f))(v))([k])=f(v)([kh])=f(h^{-1}v)([h^{-1}kh])=f(h^{'-1}z^{-1}v)([h^{'-1}kh'])=\\=
+\alpha f(h'^{-1}v)([h^{'-1}kh'])= \alpha((\Pi(h')(f))(v))([k]),
+%\alpha f(h^{-1}v)([h^{'-1}kh'])= \alpha((\Pi(h)(f))(v))([k])
+\end{multline*}
+where $\alpha$ is the scalar with which
+$z^{-1}$ acts on $\rho'$.
+
+Thus $V$ is finitely generated over $H$, thus $\Phi$ and $\Theta$ are finitely generated over $G$ and $\Hom_{G}(\Psi(\rho),\ind_{H}^{G}\chi)$ is finitely generated over $\cO(\Psi_G)$.
+\end{proof}
+
+\begin{corollary}\label{cor:CuspMultType}
+If $(G,(H, \chi))$  has   finite cuspidal multiplicity, then $(G,(H,\chi))$ has finite cuspidal type.
+\end{corollary}
+\begin{proof}
+Assume that If $(G,(H, \chi))$  has   finite cuspidal multiplicity. By \Cref{thm:EqCuspFinGen} the twisted pair $(G,(H, \DimaA{\hat \chi}))$ has finite cuspidal type.
+\RamiA{ By
+\Cref{lem:FinTypeFinMult} the pair  $(G,(H, \DimaA{\hat \chi}))$  has   finite cuspidal multiplicity. Applying \Cref{thm:EqCuspFinGen} again we obtain that  $(G,(H,\chi))$ has finite cuspidal type.}
+\end{proof}
+\subsection{Proof of \Cref{thm:EqFinGen}} \lbl{SecPfFinGen} $\, $
+%\RamiQ{I think it should be \cref{thm:EqFinGen}}
+
+Let $\mathbf{P} < \mathbf{G}$ be a parabolic subgroup and $\mathbf{M}$  be the Levi quotient of $\mathbf{P}$. Let $\rho$ be a cuspidal representation of $M$. We have to  show that $\Hom(i_M^G(\Psi(\rho)),\ind_H^G(\chi))$ is finitely generated over $\cO(\Psi_M)$. By second adjointness theorem (\Cref{thm:2adj}), we have $$\Hom(i_M^G(\Psi(\rho)),\ind_H^G(\chi))=\Hom((\Psi(\rho)),\bar r_M^G(\ind_H^G(\chi))).$$
+ By \Cref{lem:geo} the representation $\bar r_M^G(\ind_H^G(\chi))$ has a filtration s.t. $$Gr_i(\bar r_M^G(\ind_H^G(\chi)))=\ind_{H_i}^M(\chi_i)$$ where $(M,(H_i,\chi_i))$ are the descendants of $(G,(H,\chi))$.
+Since $i_M^G(\Psi(\rho))$ is  a projective object (\Cref{thm:2adj}), this give us filtration on $\Hom((\Psi(\rho)),\bar r_M^G(\ind_H^G(\chi)))$ with $$Gr_i\Hom((\Psi(\rho)),\bar r_M^G(\ind_H^G(\chi)))=\Hom((\Psi(\rho)),\ind_{H_i}^M(\chi_i)).$$
+  So it remains to show that $(M,(H_i,\chi_i))$  are of  finite cuspidal type. This follows from \Cref{FinMultCuspDesc,cor:CuspMultType}.
+%\setcounter{lemma}{0}
+%
+%
+%
+% \subsection{Homologies of $l$-groups and proof of \cref{FinDimH1H0}}\lbl{subsec:homologies}$ $
+%
+% %The goal of this subsection is to prove Lemma \ref{FinDimH1H0} and Lemma \ref{LemShap}.
+%
+% We start with some generalities on abelian categories.
+% %We will need the following lemmas.
+% \begin{definition}
+% Let $\cC$ be an abelian category. We call a family of objects $\cA
+% \subset Ob(\cC)$ \textbf{generating} family if for any object $X
+% \in Ob(\cC)$ there exists an object $Y \in \cA$ and an epimorphism
+% $Y \twoheadrightarrow X$.
+% \end{definition}
+%
+% \begin{definition}
+% Let $\cC$ and $\cD$ be abelian categories and $\cF: \cC \to \cD$
+% be a right-exact additive functor. A family of objects $\cA
+% \subset Ob(\cC)$ is called \textbf{$\cF$-adapted} if it is
+% generating, closed under direct sums
+% and for any exact sequence $0 \to A_1 \to A_2 \to ...
+% $ with $A_i \in \cA$, the sequence $0 \to \cF(A_1) \to \cF(A_2) \to...$ is also exact.
+%
+%
+% %and for any short exact sequence $0 \to A \to B \to C
+% %\to 0$ with $C \in \cA$, the sequence $0 \to \cF(A) \to \cF(B) \to
+% %\cF(C) \to 0$ is also exact.
+%
+%
+%
+% For example,
+% a generating,
+% closed under direct sums system consisting of
+% %if the family of
+% projective  objects
+% %is  generating, then it
+% is $\cF$-adapted for any right-exact %additive
+% functor $\cF$.
+% %v3_982
+% For an $\l$-group $G$ the system of objects consisting of direct sums of copies of $\Sc(G)$ is an example of such system.
+% \end{definition}
+% The following results are well-known.
+% \begin{theorem}
+% Let $\cC$ and $\cD$ be abelian categories and $\cF: \cC \to \cD$
+% be a right-exact additive functor. Suppose that there exists an
+% $\cF$-adapted family $\cA \subset Ob(\cC)$. Then $\cF$ has derived
+% functors.
+% \end{theorem}
+%
+%
+% \begin{lemma} \lbl{HomLeib}
+% Let $\cA$, $\cB$ and $\cC$ be abelian categories. Let $\cF:\cA \to
+% \cB$ and $\cG:\cB \to \cC$ be right-exact additive functors.
+% Suppose that both $\cF$ and $\cG$ have derived functors.
+%
+% (i) Suppose that $\cF$ is exact. Suppose also that there exists a
+% class $\cE \subset Ob(\cA)$ which is $\cG \circ \cF$-adapted and
+% such that $\cF(X)$ is $\cG$-acyclic for any $X \in \cE$. Then the functors $L^i(\cG \circ \cF)$ and $L^i\cG \circ \cF$ are isomorphic.
+%
+% (ii) Suppose that there exists a class $\cE \subset Ob(\cA)$ which
+% is $\cG \circ \cF$-adapted and $\cF$-adapted and such that
+% $\cF(X)$ is $\cG$-acyclic for any $X \in \cE$. Let $Y \in \cA$ be
+% an $\cF$-acyclic object. Then $L^i(\cG \circ \cF)(Y)$ is (naturally) isomorphic to $L^i\cG( \cF(Y))$.
+%
+% (iii) Suppose that $\cG$ is exact. Suppose that there exists a
+% class $\cE \subset Ob(\cA)$ which is $\cG \circ \cF$-adapted and
+% $\cF$-adapted. Then  the functors $L^i(\cG \circ \cF)$ and $\cG \circ L^i\cF$ are isomorphic.
+% \end{lemma}
+%
+%  \begin{definition}
+%  Let $G$ be an $l$-group. For any smooth representation $V$ of $G$ denote $\oH_i(G, V):=L^iCI_G(V)$.
+% Recall that $CI_G$ denotes the coinvariants functor.
+%  \end{definition}
+%
+%
+%
+%
+% \begin{proof}[Proof of Lemma \ref{LemShap}]
+% Note that $\cF(X) = \ind_{G_x}^G \cF_x$. Note also that
+% $\ind_{G_x}^G$ is an exact functor, and $CI_{G_x} = CI_{G} \circ
+% \ind_{G_x}^G$. The lemma follows now from Lemma \ref{HomLeib}(i).
+% \end{proof}
+%
+% \begin{lemma} \lbl{AFG}
+% Let $L$ be a lattice. %finitely generated abelian group.
+% Let $V$ be a linear
+% space. Let $L$ act on $V$ by a character. Then
+% $$\oH_1(L,V) =  \oH_0(L,V) \otimes_{\bC}(L \otimes_{\bZ}\bC).$$
+% \end{lemma}
+% The proof of this lemma is straightforward.
+%
+% \begin{lemma} \lbl{HomCoinv}
+% Let $L$ be an $l$-group and $L'<L$ be a subgroup. Then\\
+% (i) for any representation $V$ of $L$ we have
+% $$\oH_i(L',V)=L^i\mathcal{F}(V),$$ where $\mathcal{F}: \cM(L) \to
+% Vect$ is the functor defined by $\mathcal{F}(V)=V_{L'}$.\\
+% (ii) Suppose that $L'$ is normal. Let $\mathcal{F'}: \cM(L) \to
+% \cM(L/L')$ be the functor defined by $\mathcal{F'}(V)=V_{L'}$. Then
+% for any representation $V$ of $L$ we have
+% $\oH_i(L',V)=L^i\mathcal{F'}(V).$
+% \end{lemma}
+% \begin{proof}
+% (i) Consider the restriction functor $Res_{L'}^L: \cM(L) \to
+% \cM(L')$. Note that it is exact. Consider also the functor
+% $\cG:\cM(L') \to Vect$ defined by $\cG(\rho):=\rho_{L'}$. Note
+% that $\cF=\cG \circ Res_{L'}^L$. The
+% %lemma
+% %v3_982
+% assertion
+% follows now from Lemma
+% \ref{HomLeib}(i)
+% %v3_982
+% {using the fact that $\Sc(L)$ is a projective object in $\cM(L')$}.\\
+% (ii) follows from (i) in a similar way, but using part (iii) of
+% Lemma \ref{HomLeib} instead part (i).
+% \end{proof}
+%
+% % \begin{lemma} \lbl{CuspAcyc}
+% % Let $G$ be a reductive group and $H<G$ be a subgroup. Consider the
+% % functor $$\mathcal{F}: \cM(G(F)) \to \cM(H(F)/(H(F)\cap G^1))
+% % \text{ defined by }\mathcal{F}(V)=V_{H(F)\cap G^1}.$$ Then any \nir{finitely generated}
+% % cuspidal representation of $G(F)$ is an $\mathcal{F}$-acyclic
+% % object.
+% % \end{lemma}
+% % \begin{proof}
+% % Consider the restriction functors $$Res_{1}^{H(F)/(H(F)\cap G^1)}:
+% % \cM(H(F)/(H(F)\cap G^1)) \to Vect$$ and $$Res_{G^1}^{G(F)}:
+% % \cM(G(F)) \to \cM(G^1).$$ Note that they are exact. Consider also
+% % the functor $\cG:\cM(G^1) \to Vect$ defined by
+% % $\cG(\rho):=\rho_{G^1 \cap H(F)}$. Denote $\cE:= \cG \circ
+% % Res_{G^1}^{G(F)}$. Note that $\cE= Res_{1}^{H(F)/(H(F)\cap G^1)}
+% % \circ \cF$.
+% %
+% % $$\xymatrix{\parbox{40pt}{$\cM(G(F))$}\ar@{->}^{\cF \quad \quad
+% % \quad \quad}[r]\ar@{->}^{\cE}[dr]\ar@{->}_{Res_{G^1}^{G(F)} }[d] &
+% % \parbox{110pt}{$\cM(H(F)/(H(F)\cap
+% % G^1))$}\ar@{->}^{Res_{1}^{H(F)\cap G^1}}[d]\\
+% % %
+% % \parbox{30pt}{$\cM(G^1)$}\ar@{->}^{\cG}[r] &
+% % \parbox{25pt}{$Vect$}}$$
+% %
+% % Let $\pi$ be a cuspidal finitely generated representation of $G(F)$. By Corollary
+% % \ref{CuspProj}, $Res_{G^1}^{G(F)}(\pi)$ is projective and hence
+% % $\cG$-acyclic. Hence by Lemma \ref{HomLeib}(ii) $\pi$ is
+% % $\cE$-acyclic. Hence by Lemma \ref{HomLeib}(iii) $\pi$ is
+% % $\cF$-acyclic.
+% %\end{proof}
+%
+% \begin{lemma}[{cf. \cite[2.4.8]{AAG}}] \label{CuspAcyc}
+% Let $G$ be a reductive group and $H<G$ be a subgroup. Let $\chi$ be a character of $H$.
+% Consider the
+% functor $$\mathcal{F}: \cM(G) \to \cM(H/(H\cap G^1))
+% \text{ defined by }\mathcal{F}(V)=(V|_{H}\otimes \chi)_{H\cap G^1}.$$ Then any finitely generated
+% cuspidal representation of $G$ is an $\mathcal{F}$-acyclic
+% object.
+% \end{lemma}
+% \begin{proof}
+% Consider the restriction functors $$Res_{1}^{H/(H\cap G^1)}:
+% \cM(H/(H\cap G^1)) \to Vect$$ and $$Res_{G^1}^{G}:
+% \cM(G) \to \cM(G^1).$$ Note that they are exact. Consider also
+% the functor $\cG:\cM(G^1) \to Vect$ defined by
+% $\cG(\rho):=(\rho|_{H}\otimes \chi)_{G^1 \cap H}$. Denote $\cE:= \cG \circ
+% Res_{G^1}^{G}$. Note that $\cE= Res_{1}^{H/(H\cap G^1)}
+% \circ \cF$.
+%
+% $$\xymatrix{\parbox{40pt}{$\cM(G)$}\ar@{->}^{\cF \quad \quad
+% \quad \quad}[r]\ar@{->}^{\cE}[dr]\ar@{->}_{Res_{G^1}^{G} }[d] &
+% \parbox{110pt}{$\cM(H/(H\cap
+% G^1))$}\ar@{->}^{Res_{1}^{H\cap G^1}}[d]\\
+% %
+% \parbox{30pt}{$\cM(G^1)$}\ar@{->}^{\cG}[r] &
+% \parbox{25pt}{$Vect$}}$$
+%
+% Let $\pi$ be a cuspidal finitely generated representation of $G$. Since $Res_{G^1}^{G}(\pi)$ is projective (see e.g. \cite[Corollary 2.1.8]{AAG}), it is
+% $\cG$-acyclic. Hence $\pi$ is
+% $\cE$-acyclic and hence $\pi$ is
+% $\cF$-acyclic (see e.g. \cite[Lemma 2.4.4]{AAG}).
+% \end{proof}
+%
+% \begin{lemma} \lbl{HomQGroups}
+% Let $L$ be an l-group and $L'<L$ be a normal subgroup. Suppose
+% that $\oH_i(L',\bC)=0$ for all $i>0$. Let $\rho$ be a
+% representation of $L/L'$. Denote by $Ext(\rho)$ the natural
+% representation of $L$ obtained from $\rho$. Then
+% $\oH_i(L/L',\rho)=\oH_i(L,Ext(\rho))$.
+% \end{lemma}
+% \begin{proof}
+% Consider the coinvariants functors $\cE: \cM(L) \to Vect$ and
+% $\cF: \cM(L/L') \to Vect$ defined by $\cE(V):=V_L$ and
+% $\cF(V):=V_{L/L'}$. Note that $\cF = \cE \circ Ext$ and $Ext$ is
+% exact. By Shapiro Lemma (Lemma \ref{LemShap}), $\Sc(L/L')$ is acyclic with respect to
+% both $\cE$ and $\cF$. The lemma follows now from Lemma
+% \ref{HomLeib}(ii).
+% \end{proof}
+%
+%
+% \begin{remark}
+% Recall that if $L'=N$ where $\mathbf{N}$ is a unipotent algebraic group,
+% then $\oH_i(L')=0$ for all $i>0$.
+% \end{remark}
+%
+%
+%
+% Now we are ready to prove Lemma \ref{FinDimH1H0}
+% % \begin{proof}[Proof of Lemma \ref{FinDimH1H0}]
+% % By Lemma \ref{HomQGroups} we can assume that $G$ is reductive.
+% %
+% % Let $\cF:\cM(G(F)) \to Vect$ be the functor defined by
+% % $\cF(V):=V_{H(F)}.$ Let $$\cG:\cM(G(F)) \to \cM(H(F)/(H(F)\cap
+% % G^1))$$ be defined by $$\cG(V):=V_{H(F)\cap G^1}.$$ Let
+% % $$\cE:\cM(H(F)/(H(F)\cap G^1)) \to Vect$$ be defined by
+% % $$\cE(V):=V_{H(F)/(H(F)\cap G^1)}.$$ Clearly, $\cF=\cE \circ \cG$.
+% % By Lemma \ref{CuspAcyc}, $\rho$ is $\cG$-acyclic. Hence by Lemma
+% % \ref{HomLeib}(ii), $L^i\cF(\rho)=L^i\cE(\cG(\rho))$.
+% %
+% %
+% %
+% % $$\xymatrix{\parbox{40pt}{$\cM(G(F))$}\ar@{->}^{\cG \quad \quad \quad \quad}[r] \ar@/^3pc/@{->}^{\cF}[rrr] &
+% % \parbox{105pt}{$\cM(H(F)/(H(F)\cap G^1))$}\ar@/^2pc/@{->}^{\cE}[rr]\ar@{->}^{\cK}[r] &
+% % \parbox{105pt}{$\cM(H(F)/(H(F)\cap G^0))$} \ar@{->}^{\quad \quad \quad \quad \cC}[r] &
+% % \parbox{25pt}{$Vect$}}$$
+% %
+% % Consider the coinvariants functors $\cK: \cM(H(F)/(H(F)\cap G^1))
+% % \to \cM(H(F)/(H(F)\cap G^0))$ and $\cC:\cM(H(F)/(H(F)\cap G^0))
+% % \to Vect$ defined by $\cK(\rho):=\rho_{(H(F) \cap G_0)/(H(F)\cap
+% % G^1)}$ and $\cC(\rho):=\rho_{H(F)/(H(F)\cap G^1)}$. Note that $\cE
+% % = \cC \circ \cK$.
+% %
+% %  Note that
+% % $\cC$ is exact since the group $H(F)/(H(F)\cap G^1)$ is finite.
+% % Hence by Lemma \ref{HomLeib}(iii), $L^i\cE = \cC \circ L^i\cK$.
+% %
+% % Now, by Lemma \ref{HomCoinv},
+% % $$\oH_i(H(F),\rho)=L^i\cF(\rho)=L^i\cE(\cG(\rho))=
+% % \cC(L^i\cK(\cG(\rho)))=\cC(\oH_i((H(F) \cap G_0)/(H(F)\cap
+% % G^1),\cG(\rho))).$$
+% %
+% % Hence, by Lemma \ref{AFG}, if $\oH_0(H(F),\rho)$ is finite
+% % dimensional then $\oH_1(H(F),\rho)$ is finite dimensional.
+% % \end{proof}
+%
+%
+%
+% We will also use the following version of Shapiro Lemma.
+%
+% \begin{lemma} \lbl{LemShap}
+% Let $G$ be an $l$-group that acts transitively on an $l$-space
+% $X$. Let $\cF$ be a $G$-equivariant sheaf over $X$. Choose a point
+% $x \in X$, let $\cF_x$ denote the stalk of $\cF$ at $x$ and $G_x$
+% denote the stabilizer of $x$. Then
+% $$\oH_i(G,\cF(X))= \oH_i(G_x,\cF_x).$$
+% \end{lemma}
+%
+%
+% \begin{proof}[Proof of Lemma \ref{FinDimH1H0}]
+% ? update the pf.
+% %By \cite[Lemma 4.4.9]{AAG} we can assume that $G$ is reductive.
+% %? This proof was written for the old-intermidiate formulation, check it!
+%
+% Let $\cF:\cM(G) \to Vect$ be the functor defined by
+% $\cF(V):=(V|_{H} \otimes \chi) _{H}.$ Let $$\cG:\cM(G) \to \cM(H/(H\cap
+% G^1))$$ be defined by $$\cG(V):=(V|_{H} \otimes \chi)_{H\cap G^1}.$$ Let
+% $$\cE:\cM(H/(H\cap G^1)) \to Vect$$ be defined by
+% $$\cE(V):=V_{H/(H\cap G^1)}.$$ Clearly, $\cF=\cE \circ \cG$.
+% By Lemma \ref{CuspAcyc}, $\rho$ is $\cG$-acyclic. Hence
+% %by Lemma \ref{HomLeib}(ii),
+% $L^i\cF(\rho)=L^i\cE(\cG(\rho))$.
+%
+%
+%
+%
+%
+% Consider the coinvariants functors $\cK: \cM(H/(H\cap G^1))
+% \to \cM(H/(H\cap G^0))$ and $\cC:\cM(H/(H\cap G^0))
+% \to Vect$ defined by $\cK(\rho):=\rho_{(H \cap G_0)/(H\cap
+% G^1)}$ and $\cC(\rho):=\rho_{H/(H\cap G^1)}$. Note that $\cE
+% = \cC \circ \cK$. To sum up, we have the following commutative diagram
+%
+% $$\xymatrix{\parbox{40pt}{$\cM(G)$}\ar@{->}^{\cG \quad \quad \quad \quad}[r] \ar@/^3pc/@{->}^{\cF}[rrr] &
+% \parbox{105pt}{$\cM(H/(H\cap G^1))$}\ar@/^2pc/@{->}^{\cE}[rr]\ar@{->}^{\cK}[r] &
+% \parbox{105pt}{$\cM(H/(H\cap G^0))$} \ar@{->}^{\quad \quad \quad \quad \cC}[r] &
+% \parbox{25pt}{$Vect$}}$$
+%
+%  Note that
+% $\cC$ is exact since the group $H/(H\cap G^1)$ is finite.
+% Hence
+% %by Lemma \ref{HomLeib}(iii),
+% $L^i\cE = \cC \circ L^i\cK$.
+%
+% Now we have %(e.g. by \cite[Lemma 2.4.7]{AAG}) %\ref{HomCoinv},
+% \begin{multline*}
+% \oH_i(H,\rho|_{H}\otimes \chi)=L^i\cF(\rho)=L^i\cE(\cG(\rho))=\\=
+% \cC(L^i\cK(\cG(\rho)))=\cC(\oH_i((H \cap G_0)/(H\cap
+% G^1),\cG(\rho))).
+% \end{multline*}
+%
+% % copy this lemma
+% Hence, by \cite[Lemma 2.4.6]{AAG}, if $\oH_0(H,\rho|_{H}\otimes \chi))$ is finite
+%dimensional then $\oH_1(H,\rho|_{H}\otimes \chi))$ is finite dimensional.
+%\end{proof}
+
+
+
+\begin{thebibliography}{AAAAAA}
+
+\bibitem[AAG12]{AAG}
+A. Aizenbud, N. Avni, D. Gourevitch:
+{\it Spherical pairs over close local fields,}
+Comment. Math. Helv. \textbf{87}, no. 4, 929-962 (2012).
+
+\bibitem[Aiz13]{Aiz}A. Aizenbud:
+{\it A partial analog of integrability theorem for distributions on p-adic spaces and applications,}
+Israel Journal of Mathematics
+(2013), \textbf{193}, Issue 1, pp 233-262. See also arXiv:0811.2768[math.RT].
+
+\bibitem[\href{http://projecteuclid.org/DPubS?service=UI&version=1.0&verb=Display&handle=euclid.dmj/1251120011}{AG09}]{AG_HC}
+Aizenbud, A.; Gourevitch, D.:{\it Generalized Harish-Chandra descent, Gelfand pairs and an
+Archimedean analog of Jacquet-Rallis' Theorem.} Duke Mathematical Journal, 149/3 (2009). See also arxiv:0812.5063[math.RT].
+
+
+
+\bibitem[AG]{AG_ZR} A. Aizenbud, D. Gourevitch:
+{\it Vanishing of certain equivariant distributions on spherical spaces,}
+arXiv:1311.6111.
+
+%\bibitem[AGb]{AG_Zdense} A. Aizenbud, D. Gourevitch:
+%{\it Density of $\fz$-eigen distributions on $p$-adic groups.,}
+%preprint.
+%available at \url{http://www.wisdom.weizmann.ac.il/~dimagur/Publication_list.html}.
+
+
+% \bibitem[AGc]{AG_OrbitDense} A. Aizenbud, D. Gourevitch:
+% {\it Density of regular orbital integrals and sets and sets neglected by distributions,}
+% preprint.
+%available at \url{http://www.wisdom.weizmann.ac.il/~dimagur/Publication_list.html}.
+
+
+
+
+\bibitem[AGK]{AGK}A. Aizenbud, D. Gourevitch, A. Kemarsky
+{\it Vanishing of certain equivariant distributions on $p$-adic spherical spaces, }
+preprint available at \url{http://www.wisdom.weizmann.ac.il/~dimagur/Publication_list.html}.
+
+\bibitem[AGM]{AGM}A. Aizenbud, D. Gourevitch, A. Minchenko
+{\it Holonomicity of spherical characters,} preprint.
+
+%\bibitem[\href{http://arxiv.org/abs/1001.2490}{AGb}]{AG_SM} A. Aizenbud, D. Gourevitch, {\it Smooth Transfer of Kloosterman Integrals (the Archimedean case)},
+%arxiv:1001.2490, to appear in the American Journal of Mathematics.
+
+\bibitem[Bar03]{Bar}E.M. Baruch, \textit{A proof of Kirillov's conjecture},
+Annals of Mathematics, \textbf{158}, 207-252 (2003).
+
+\bibitem[\href{http://www.math.tau.ac.il/~bernstei/Publication_list/publication_texts/Bern_Center.pdf}{BD84}]{BD}
+J.N. Bernstein, \emph{Le centre de Bernstein (edited by P.
+Deligne)} In: Representations des groupes reductifs sur un corps
+local, Paris, 1984, pp. 1-32.
+%
+% \bibitem[\href{http://www.math.tau.ac.il/~bernstei/Publication_list/publication_texts/B-Zel-RepsGL-Usp.pdf}{BZ76}]{BZ} J. Bernstein, A.V.
+% Zelevinsky, {\it Representations of the group $\mathrm{GL}(n, F)$,
+% where F is a local non-Archimedean field,} Uspekhi Mat. Nauk
+% \textbf{10}, No.3, 5-70 (1976).
+
+\bibitem[DKV84]{DKV}
+P. Deligne, D. Kazhdan, M.-F. Vigneras, \emph{Representations des algebres centrales simples $p$-adiques} In: Representations des groupes reductifs sur un corps
+local, Paris, 1984, pp. 33-117.
+
+\bibitem[\href{http://www.math.tau.ac.il/~bernstei/Publication_list/publication_texts/Bernstein-P-invar-SLN.pdf}{Ber84}]{BerP}
+J.N. Bernstein, \emph{P-invariant distributions on GL(N) and the classification of unitary representations of GL(N) (non-Archimedean case)}, Lie group representations, II (College Park, Md., 1982/1983), 50-102,
+Lecture Notes in Math., 1041, Springer, Berlin, (1984).
+
+\bibitem[\href{http://www.math.uchicago.edu/~mitya/langlands/Bernstein/Bernstein87.ps}{Ber87}]{BerSec}
+J.N. Bernstein, \emph{Second adjointness for representations of
+reductive p-adic groups}. Unpublished, available at
+\url{http://www.math.uchicago.edu/~mitya/langlands.html}.
+
+\bibitem[Bus01]{Bus} Colin J. Bushnell, \emph{Representations of Reductive p-Adic Groups: Localization of Hecke Algebras and Applications}. J. London Math. Soc. (2001) \textbf{63}: 364-386; doi:10.1017/S0024610700001885
+
+
+\bibitem[\href{http://www.ams.org/journals/tran/2010-362-02/home.html}{Del10}]{Del} P. Delorme, \emph{Constant term of smooth $H_\psi$-spherical
+functions on a reductive $p$-adic group}. Trans. Amer. Math. Soc. \textbf{362} 933-955, (2010).
+
+\bibitem[Dix57]{Dix}
+J. Dixmier: {\it
+Quelques proprietes des groupes abeliens localement compacts,}
+Bull. Sci. Math.  \textbf{81}  38-48 (1957).
+
+\bibitem[Dre00]{Dre}
+J.M.Drezet, {\it Luna's Slice Theorem And Applications}, 23d
+Autumn School in Algebraic Geometry "Algebraic group actions and
+quotients" Wykno (Poland), (2000).
+
+% \bibitem[Fli96]{Fli}
+% Y.Z. Flicker:{\it
+% Orbital integrals on symmetric spaces and spherical characters,}
+% J. Algebra \textbf{184} (1996), no. 2, 705-754.
+% %?? Need it? Cite it!
+
+
+
+\bibitem[HC63]{HCBul} Harish-Chandra: {\it
+Invariant eigendistributions on semisimple Lie groups,}
+Bull. Amer. Math. Soc. \textbf{69}, 117-123 (1963).
+
+\bibitem[HC65]{HCReg} Harish-Chandra: {\it
+Invariant eigendistributions on a semisimple Lie group},
+Trans. Amer. Math. Soc. \textbf{119} 457-508 (1965).
+
+\bibitem[HC78]{HCQ} Harish-Chandra {\it
+Admissible invariant distributions on reductive p-adic groups., Lie Theories and their
+Applications}, Queen’s Papers in Pure and Appl. Math., Queen’s University, Kingston,
+Ontario, 281-347 (1978).
+
+\bibitem[HC81]{HC_sub} Harish-Chandra {\it
+A submersion principle and its applications}, in {\it Geometry and analysis - papers dedicated to the memory of V. K. Patodi}, Springer-Verlag, 95-102
+(1981).
+
+
+
+
+\bibitem[HCDBS99]{HCDBS} Harish-Chandra {\it
+Admissible invariant distributions on reductive p-adic groups},
+Preface and notes by Stephen DeBacker and Paul J. Sally, Jr. University Lecture Series, \textbf{16}. American Mathematical Society, Providence, RI, (1999). xiv+97 pp.
+
+\bibitem[\href{http://projecteuclid.org/euclid.pjm/1102707065}{Hei85}]{Hef} D. B. Heifetz, {\it $p$-adic oscillatory integrals and wave front sets,} Pacific J. Math. {\bf 116/2}, 285-305, 1985.
+
+
+\bibitem[H\"or90]{Hor} L. H\"ormander, {\it The analysis of linear partial differential operators. I. Distribution theory and Fourier analysis.}
+Grundlehren der Mathematischen Wissenschaften {\bf 256}. Springer-Verlag, Berlin, 1990.
+
+\bibitem[How74]{H} R. Howe, {\it The Fourier Transform and Germs of Characters (Case of $GL_n$ over a $p$-Adic
+Field)}, Math. Ann. 208, 305-322 (1974).
+
+
+\bibitem[How77]{H2} R. Howe, {\it Some qualitative results on the representation theory of $\GL_n$ over a p-adic field}, Pacific J. Math. \textbf{73}, 479-538 (1977).
+
+\bibitem[JSZ11]{JSZ} D. Jiang, B. Sun, and C.-B. Zhu
+{\it Uniqueness of Ginzburg-Rallis models: the
+Archimedean case,} Transactions of the
+AMS, \textbf{363}, n. 5, (2011), 2763-2802.
+
+\bibitem[Kaz86]{Kaz} D. Kazhdan:
+{\it Cuspidal geometry of p-adic groups},
+J. Analyse Math. \textbf{47} (1986), 1-36.
+
+\bibitem[RR96]{RR} C. Rader, S. Rallis: {\it Spherical Characters on p-Adic Symmetric Spaces}, American Journal of Mathematics,  \textbf{118}, n. 1, 91-178 (1996).
+
+\bibitem[Say02]{S} E. Sayag: {\it A Generalization of Harish-Chandra Regularity Theorem}, Thesis submitted for
+the degree of "Doctor of Philosophy", Tel-Aviv University (2002).
+
+
+\bibitem[Ser64]{Ser}
+J.P. Serre: {\it Lie Algebras and Lie Groups}, Lecture Notes in Mathematics, \textbf{1500}, Springer-Verlag,
+New York (1964).
+
+\bibitem[SV]{SV} Y. Sakellaridis and A. Venkatesh, \emph{Periods and harmonic analysis on spherical
+varieties}. arXiv:1203.0039.
+
+\bibitem[Sha74]{Sha} J.A. Shalika, Multiplicity one theorem for GLn, Ann. Math. \textbf{100} (1974), 171-193.
+
+\bibitem[vD71]{HcHvDJ}
+G. van Dijk:
+{\it Some recent results of Harish-Chandra for $p$-adic groups,} Colloque sur les Fonctions Spheriques et la Theorie des Groupes (Univ. Nancy, Nancy, 1971), Exp. No. 2, 7 pp. Inst. Elie Cartan, Univ. Nancy, Nancy, 1971.
+
+
+\end{thebibliography}
+
+\end{document}
+
+

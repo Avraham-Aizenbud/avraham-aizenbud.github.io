@@ -1,0 +1,862 @@
+\documentclass{beamer}
+\usepackage{pdfpages}
+
+% $Header: /cvsroot/latex-beamer/latex-beamer/solutions/generic-talks/generic-ornate-15min-45min.en.tex,v 1.4 2004/10/07 20:53:08 tantau Exp $
+ %\texhash
+
+% This file is a solution template for:
+
+% - Giving a talk on some subject.
+% - The talk is between 15min and 45min long.
+% - Style is ornate.
+
+
+
+% Copyright 2004 by Till Tantau <tantau@users.sourceforge.net>.
+%
+% In principle, this file can be redistributed and/or modified under
+% the terms of the GNU Public License, version 2.
+%
+% However, this file is supposed to be a template to be modified
+% for your own needs. For this reason, if you use this file as a
+% template and not specifically distribute it as part of a another
+% package/program, I grant the extra permission to freely copy and
+% modify this file as you see fit and even to delete this copyright
+% notice.
+
+
+\mode<presentation>
+{
+  \usetheme{Warsaw}
+  %\usetheme{CambridgeUS}
+  % or ...
+  % or whatever (possibly just delete it)
+  %\setbeamercovered{invisible}
+}
+%\addtobeamertemplate{footline}{%
+%    \vskip1pt%
+%    \setbeamertemplate{footline}[page number]%
+%    \setbeamercolor{page number in head/foot}{use=headline,fg=headline.fg,bg=headline.bg}
+%    \usebeamertemplate{footline}%
+%}
+
+
+\expandafter\def\expandafter\insertshorttitle\expandafter{%
+  \insertshorttitle\hfill%
+  \insertframenumber\,/\,\inserttotalframenumber}
+
+
+%\addtobeamertemplate{footline}[frame number]
+%\usetheme{Boadilla}
+
+
+\usepackage[english]{babel}
+% or whatever
+
+\usepackage[latin1]{inputenc}
+% or whatever
+%\usepackage[all]{xy}
+\usepackage{xypic}
+\usepackage{times}
+\usepackage{ulem}
+\usepackage[T1]{fontenc}
+% Or whatever. Note that the encoding and the font should match. If T1
+% does not look nice, try deleting the line with the fontenc.
+%\newtheorem{theorem*}{Theorem}
+%\newtheorem*{lemma}{Lemma}
+\newtheorem*{proposition}{Proposition}
+\newtheorem*{keylemma}{Key Lemma}
+\newtheorem*{keylem}{Key Lemma}
+\newtheorem*{remark}{Remark}
+\newtheorem*{question}{Question}
+\newtheorem*{Task}{Task}
+\newtheorem*{cor}{Corollary}
+\newtheorem*{thm}{Theorem}
+
+
+%\newtheorem*{example}{Example}
+%\newtheorem*{theorem}{Theorem}
+%\newtheorem*{definition}{Definition}
+\newtheorem*{notation}{Notation}
+%\newtheorem*{result}{Result}
+%\newtheorem*{property}{}
+%\newtheorem*{corollary}{Corollary}
+%\newtheorem*{construction}{Construction}
+%\newtheorem*{case}{Case}
+\newtheorem*{conjecture}{Conjecture}
+\newtheorem*{setting}{Setting}
+\newtheorem*{flowchart}{Flowchart}
+
+\newcommand{\R}{{\mathbb R}}
+\newcommand{\F}{{\mathbb F}}
+\newcommand{\C}{{\mathbb C}}
+%\newcommand{\Dist}{{\mathcal{D}}}
+\newcommand{\Dist}{\Sc^*}
+
+\newcommand{\Q}{{\mathbb Q}}
+\newcommand{\Z}{{\mathbb Z}}
+\newcommand{\Sc}{{\mathcal S}}
+\newcommand{\Fre}{{Fr\'{e}chet \,}}
+\newcommand{\Fou}{\mathcal F}
+\newcommand{\cM}{{\mathcal M}}
+
+
+\newcommand{\Matrix}[4]{ \left( \begin{array}{cc}  #1 & #2 \\  #3 & #4 \\ \end{array} \right) }
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\abs}[1]{\left\vert#1\right\vert}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\Cat}[1]{ {\mathfrak #1} }
+\newcommand{\Lie}[1]{ {\mathfrak #1} }
+\newcommand{\filt}[1]{ {\mathcal #1} }
+\newcommand{\scheme}[1]{\underline{ \mathbf{#1}}}
+\newcommand{\alg}[1]{\mathbf{#1}}
+\newcommand{\mc}[1]{\mathcal #1}
+\newcommand{\Hom}{ {\mbox{Hom}} }
+\newcommand{\Ext}{ {\mbox{Ext}} }
+\newcommand{\Ind}{ {\mbox{Ind}} }
+% \newcommand{\proof}{ {\sc Proof:} }
+% \newcommand{\qed}{\begin{flushright}Q.E.D \end{flushright}}
+\newcommand{\nats}{\mathbb N}
+\newcommand{\ints}{\mathbb Z}
+\newcommand{\rats}{\mathbb Q}
+\newcommand{\reals}{\mathbb R}
+\newcommand{\complex}{\mathbb C}
+\newcommand{\quats}{\mathbb H}
+\newcommand{\octs}{\mathbb O}
+\newcommand{\hecke}{\mathcal H}
+\newcommand{\fourier}{\mathcal F}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Gp}{\mathbb G}
+\newcommand{\adeles}{\mathbb A}
+%\newcommand{\eps}{\varepsilon}
+\newcommand{\To}{\longrightarrow}
+\newcommand{\BX}{\mathbf{B}(X)}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\DOP}{\mathbb{D}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Schwarz}{\mathcal{S}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\ZU}{\mathcal{Z}}
+\newcommand{\e}{\textbf{e}}
+\newcommand{\Orb}{\mathcal{O}}
+\newcommand{\Period}{\mathcal{P}}
+\newcommand{\isom}{\cong}
+\newcommand{\gK}{( \Lie{g}_\complex, K)}
+\newcommand{\J}{\mathcal J}
+\newcommand{\g}{{\mathfrak{g}}}
+\newcommand{\N}{{\mathcal N}}
+\newcommand{\h}{{\mathfrak{h}}}
+
+
+
+
+\newcommand{\speh}{\operatorname{Speh}}
+\newcommand{\aaa}{\mathfrak{a}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\mix}{\mathcal{M}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\www}{\mathfrak{W}}
+\newcommand{\ob}{\operatorname{ ob}}
+\newcommand{\bes}{\mathfrak{B}}
+\newcommand{\eisen}{\mathcal{E}}
+\newcommand{\rest}{\lvert}
+\newcommand{\sg}{\mathfrak{S}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\disc}{\Delta}
+\newcommand{\modulus}{\delta}
+\newcommand{\I}{\mathbb{I}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Ht}{H}
+\newcommand{\diff}{\mathfrak{d}}
+\newcommand{\triv}{{\bf 1}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\inv}{\operatorname{inv}}
+%\newcommand{\Ind}{\operatorname{Ind}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\match}[1]{\mathop{\leftrightarrow}\limits^{#1}}
+\newcommand{\der}[1]{\mathfrak{D}^{(#1)}}
+%\newcommand{\abs}[1]{\left|{#1}\right|}
+%\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\sprod}[2]{\left\langle#1,#2\right\rangle}
+
+
+\newcommand{\ff}{\mathbb{F}}
+\newcommand{\bbc}{\mathbb{C}}
+\newcommand{\bc}{\operatorname{bc}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\uu}{\mathcal{U}}
+%\newcommand{\hecke}{\mathcal{H}}
+\newcommand{\pp}{\mathcal{P}}
+\newcommand{\oo}{\mathcal{O}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\sss}{\mathcal{S}}
+\newcommand{\ww}{\mathcal{W}}
+\newcommand{\bb}{\mathcal{B}}
+\newcommand{\ii}{\mathcal{I}}
+\newcommand{\ccc}{\mathcal{C}}
+\newcommand{\nm}{\operatorname{Nm}}
+\newcommand{\bs}{\backslash}
+%\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\kk}{\mathfrak{K}}
+\newcommand{\zz}{\mathbb{Z}}
+\newcommand{\nn}{\mathbb{N}}
+\newcommand{\cc}{\mathbb{C}}
+\newcommand{\qq}{\mathbb{Q}}
+\newcommand{\rr}{\mathbb{R}}
+\newcommand{\aut}{\mathcal{A}}
+\newcommand{\Supp}{\mathrm{Supp}}
+%\newcommand{\g}{{\mathfrak{g}}}
+\newcommand{\proofend}{\hfill$\Box$\smallskip}
+\definecolor{DarkGreen}{rgb}{0,0.5,0}
+\newcommand{\Rami}[1]{{\color{red}{#1}}}
+
+
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\p}{\mathfrak{p}}
+\newcommand{\fv}{\mathfrak{v}}
+%\newcommand{\u}{\mathfrak{u}}
+\newcommand{\fu}{\mathfrak{u}}
+\newcommand{\cV}{\mathcal{V}}
+
+%\newcommand{\A}{\mathbb{A}}
+%\title % (optional, use only with long paper titles)
+%{Fourier transform of algebraic measures}
+%
+%%\subtitle
+%%{$F$ a $p$-adic field} % (optional)
+%
+\author % (optional, use only with lots of authors)
+{A. Aizenbud}
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+
+%\institute[Massachusetts Institute of Technology] % (optional, but mostly needed)
+%{Massachusetts Institute of Technology}
+\institute[Weizmann Institute of Science]{Weizmann Institute of Science}
+% - Use the \inst command only if there are several affiliations.
+% - Keep it simple, no one is interested in your street address.
+
+\date[] % (optional)
+%{August 14, 2008}
+
+%\subject{}
+% This is only inserted into the PDF information catalog. Can be left
+% out.
+
+
+
+% If you have a file called "university-logo-filename.xxx", where xxx
+% is a graphic format that can be processed by latex or pdflatex,
+% resp., then you can add a logo as follows:
+%
+%\pgfdeclareimage[height=0.5cm]{fiatslug}{fiatslug}
+%\logo{\pgfuseimage{fiatslug}}
+
+
+
+% Delete this, if you do not want the table of contents to pop up at
+% the beginning of each subsection:
+%\AtBeginSubsection[]
+%{
+%  \begin{frame}<beamer>
+%    \frametitle{Outline}
+%    \tableofcontents[currentsection,currentsubsection]
+%  \end{frame}
+%}
+
+
+% If you wish to uncover everything in a step-wise fashion, uncomment
+% the following command:
+
+%\beamerdefaultoverlayspecification{<+->}
+
+
+
+
+%\newcommand{\myFT}[1]{\textbf{#1}\\}
+
+
+%\newcommand{\myF}[1]{\section{#1}\\}
+%\newcommand{\myF}[1]{\newpage \textbf{#1}\\}
+%\newcommand{\myP}{}
+%\newcommand{\myD}{\begin{document}}
+%\newcommand{\myED}{\end{document}}
+%\newcommand{\myTP}{\maketitle}
+
+
+%newcommand{\myF}[1]{\end{frame}\begin{frame} \frametitel{#1} }
+\newcommand{\myFT}[1]{ \frametitle{#1} }
+%\newcommand{\myD}{\begin{document} \begin{frame} }
+%\newcommand{\myED}{\end{frame}\end{document}}
+\newcommand{\myTP}{\titlepage}
+\newcommand{\myTPSE}{\thispagestyle{empty}}
+
+
+\newcommand{\myIt}{\myP \item}
+
+
+\newcommand{\FRS}{FRS }
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\deff}{\mathrm{Def}}
+\newcommand{\cha}{\mathrm{Char}}
+\newcommand{\Deff}{\mathrm{Def}}
+\newcommand{\Cha}{\mathrm{Char}}
+\newcommand{\irr}{\mathrm{irr}}
+\usepackage{graphicx}
+\renewcommand{\A}{\mathbb{A}}
+\renewcommand{\N}{\mathbb{N}}
+
+
+\newcommand{\myP}{\pause}
+\newcommand{\com}[1]{}
+\newcommand{\opt}[1]{{#1}}
+
+%\renewcommand{\myP}{}
+%\renewcommand{\com}[1]{\small{\color{red}{#1}}}
+%\renewcommand{\opt}[1]{}
+
+
+\title % (optional, use only with long paper titles)
+[Representation Count etc.]
+{Representation count, rational singularities of deformation varieties, and pushforward of smooth measures}
+%
+%%\subtitle
+%%{$F$ a $p$-adic field} % (optional)
+%
+\author % (optional, use only with lots of authors)
+{A. Aizenbud}
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+
+%\institute[Massachusetts Institute of Technology] % (optional, but mostly needed)
+%{Massachusetts Institute of Technology}
+
+%\myD
+\begin{document}
+
+
+\begin{frame}
+\myTP
+\center{Joint with: Nir Avni}
+
+$ $
+
+$ $
+
+\center{\url{http://math.mit.edu/~aizenr}}
+
+\end{frame}
+%\begin{frame}
+%
+%\myFT{Conventions}
+%$ $
+%\begin{itemize}
+%
+%\myIt
+%% $G$ -- reductive algebraic group. \myP Usualy
+% $G=SL_d.$ \myP The results are valid for classical groups with minor modifications \myP and for general semi-simple groups with more  modifications.
+%\myIt $F$ -- non-Archimedian local field of characteristic $0$ \myP (e.g. $F=\Q_p$).
+%\opt{\myP One can also take $F$ with large characteristic. \com{This is not always automatic}}
+%\myIt $O=O_F$ its ring of integers \myP (e.g. $O=\Z_p$)
+%%\myIt $k$ -- an arbitrary characteristic $0$ field
+%\end{itemize}
+%
+%\end{frame}
+\begin{frame}
+\myFT{Topics}
+%\thispagestyle{empty}
+\begin{enumerate}
+\myIt Representation count of pro-finite groups. \myP particularly of
+a semi-simple group $G$ over the ring of integers $O$ of a non-Archimedean local field $F$. \myP e.g.  $SL_d(\Z_p)$
+% the group $G=SL_d(\Z_p)$
+\myIt Pushforward of smooth measures on $p$-adic smooth algebraic varieties
+ \com{ When it is continuous}
+\myIt Singularities of the deformation variety of $G$-local systems on genus-$n$ surface
+%group inside $G$
+\myP
+    \begin{multline*}
+\Deff_{G,\Sigma_n}=\{(g_1,h_1,\dots g_n,h_n) \in G^{2n}|[g_1,h_1]\cdots [g_n,h_n] =1\}=\\=Hom(\pi_1(\Sigma_n),G),
+    \end{multline*}
+    \myP
+    and, more generally, the map $\Phi:=\Phi_G:G^{2n}\to G$ given by
+    $$(g_1,h_1,\dots g_n,h_n) \mapsto[g_1,h_1]\cdots [g_n,h_n].$$
+%?? What is the corret notation $\Deff_{G}(\Sigma)$ or $  \Deff_{\Sigma}(G)
+ %\com{ Not up to Iso.}
+\end{enumerate}
+%\begin{document}
+\end{frame}
+\begin{frame}
+\myFT{Representation count}
+\begin{theorem}[A.-Avni]
+%Let $G=SL_d(O_F)$, where $F$ is a non-Archemedian local field of characteristic
+% $0$
+$$\exists \text{ constant } d \text{ s.t. } \#\{\pi \in \irr G(O)|\dim \pi \leq N\} \leq c(G) N^{d}$$
+\end{theorem}
+ \com{For high characteristic it is not automatic.}
+\begin{itemize}
+\myIt This result with $d$ replaced by $d \cdot \dim G$ is due to Lubotzky--Martin.
+ \com{ our  bound is uniform, for other classical groups it slightly different. For exceptional groups it is very difernt so not so exciting}
+%\myIt We prove the same result for any $F$ of hige  characteristic
+\myIt We in fact prove that the Dirichlet series $$\zeta_{G}(2n)=\sum_{\pi\in \irr G} \dim \pi ^{-2n}$$ converges for all $n \geq d'$.
+%\opt{
+%\myIt We give a formula for this sum in terms of the symplectic volume of %the  variety of isomorphism classes of $G(O)$-bundles on  $\Sigma_{n+1}$
+%\myIt Such formula in the compact Lie group case is due to Witten
+% \com{However in his case the growth bound is easy. }
+%\myIt We have some results for other pro-finite groups
+%}
+\end{itemize}
+
+\end{frame}
+\begin{frame}
+\myFT{Continuity criterion for pushforward of
+%smooth
+measures}
+\myTPSE
+\myP
+\begin{theorem}[A.-Avni]
+%\begin{center}
+%\center
+{\centering $\overset{m}{X}\overset{\phi}{\to} Y$
+
+}
+%\endcenter
+%\left-align
+%\end{center}
+%{\center $\overset{m}{X}\overset{\phi}{\to} Y$}
+%????????????
+\begin{itemize}
+\myIt $\phi$ is a flat  morphism of smooth algebraic $F$-varieties, s.t. all its fibers are of rational singularities \myP (in what follows \FRS morphism).
+\myIt $m$ is a Schwartz (i.e. compactly supported locally Haar) measure on $X(F)$.
+\end{itemize}
+\myP
+Then $\phi_*(m)$ has continuous density.
+\end{theorem}
+%Let $\phi:X\to Y$ be a morphism of smooth algebraic varaeties over $F$. \myP Asume that it is flat and  all its fibers are of rational singularietis \myP (in what follows \FRS). \myP Let $m$ be a Schwartz (i.e. compactly supported localy haar) mager on $X$.
+\small{
+\begin{itemize}
+\myIt We also have a converse result.
+\myIt %If we replase the \FRS  condition by
+$\phi$ is submersive (a.k.a. smooth) $\Rightarrow$ \myP
+% then it is well
+% known that
+$\phi_*(m)$ is smooth
+\myIt $\phi$ is (locally)  dominant $\Rightarrow$ \myP
+$\phi_*(m)$ has $L^1$ density \myP (Radon--Nikodym)
+%If we replase the \FRS condition by openess (esentialy dominantnes) \myP % then Radon-Nicodim implase that $p_*(m)$ has $L^1$ density.
+%\opt{\myIt We provide a formula for this density in terms of an integral %of certain top differential form over the smooth locus of the fiber.}
+\end{itemize}
+}
+\end{frame}
+
+{
+\setbeamercolor{background canvas}{bg=}
+\includepdf[pages=-]{AV_3.pdf}
+}
+
+\begin{frame}
+\myFT{Rationality of the singularities of deformation varieties}
+\begin{theorem}[A.-Avni]
+%Let $G=SL_d$.
+Let $n \geq d''$.
+Then $\Phi$ is \FRS. In particular,
+the singularities of the deformation variety $\Deff_{G,\Sigma_n}$
+%$$\Deff_{G}=\{(g_1,h_1,\dots g_n,h_n) \in G^{2n}|[g_1,h_1]\cdots [g_1,h_1] %=1\}=Hom(\pi_1(\Sigma_n),G).$$
+are rational and complete intersection.
+\end{theorem}
+\begin{itemize}
+%\myIt Our mathod sute all the clasical groups, with posibaly diferent bound %on $n$
+%\myIt We can obtain similar result for the exaptioal groups based on Lubotzki-Martin
+% results about counting of representations.
+\myIt Complete intersection was essentially proved by J. Li
+in a different way, and then by Liebeck--Shalev for arbitrary characteristic, in another way.
+\myIt Similar result for the nilpotent cone is due to Kostant and Hesselink.
+\myIt In our case we do not have an explicit resolution of singularities, unlike other cases of proof of rationality of singularity of varieties from algebraic group theory.
+\end{itemize}
+\end{frame}
+
+
+
+\begin{frame}
+%\myFT{Frobenius Formula}
+%\thispagestyle{empty}
+\myP
+\begin{theorem}[Frobenius 1896]
+Let $H$ be a finite group. \myP Then %$\forall x\in H:$
+%$$\sum_{\pi \in irr G}\frac{\chi_\pi(g)}{\dim \pi^{?}}=\frac{\#\{(g_1,h_1,\dots %g_n,h_n) \in G^{2n}|[g_1,h_1]\cdots [g_1,h_1] =g\}}{\#G^n}$$
+\myP
+\begin{itemize}
+\myIt $\sum\limits_{\pi \in \irr H}{(\dim \pi)^{2}}=\# H$
+\myIt $\sum\limits_{\pi \in \irr H}{(\dim \pi)^{0}}=\# (H//H)$ \myP $ =\frac{\#
+\{(g,h) \in H^{2}|[g,h]=1\}}{\#H}$
+\myIt {$\dots$}
+\myIt $\sum \limits_{\pi \in \irr H}\frac{1}{\dim \pi^{2n-2}}=\frac{\#
+\{(g_1,h_1,\dots g_n,h_n) \in H^{2n}|[g_1,h_1]\cdots [g_n,h_n] =1\}}{\#H^{2n-1}}$
+\myIt {$\sum \limits_{\pi \in \irr H}\frac{\chi_\pi(1)}{\dim \pi^{2n-1}}=\frac{\#
+\{(g_1,h_1,\dots g_n,h_n) \in H^{2n}|[g_1,h_1]\cdots [g_n,h_n] =1\}}{\#H^{2n-1}}$}
+\myIt
+Let $x \in H$. Then
+$\sum_{\pi \in \irr H}\frac{\chi_\pi(x)}{\dim \pi^{2n-1}}=\frac{\#
+\{(g_1,h_1,\dots g_n,h_n) \in H^{2n}|[g_1,h_1]\cdots [g_n,h_n] =x\}}{\#H^{2n-1}}$
+\end{itemize}
+
+\end{theorem}
+
+%Rational singualrities
+%\begin{}
+
+%\end{}
+\end{frame}
+
+
+\begin{frame}
+\myFT{Frobenius Formula for pro-finite groups}
+%\thispagestyle{empty}
+%\myP
+\small{
+\begin{theorem}[Frobenius 1896]
+Let $H$ be a finite group. \myP Let $\mu$ be the (normalized) Haar measure on $H$. %\myP
+ Then $\forall x\in H:$
+%$$\sum_{\pi \in irr G}\frac{\chi_\pi(g)}{\dim \pi^{?}}=\frac{\#\{(g_1,h_1,\dots %g_n,h_n) \in G^{2n}|[g_1,h_1]\cdots [g_1,h_1] =g\}}{\#G^n}$$
+{$$\sum_{\pi \in \irr H}\frac{\chi_\pi(x)}{\dim \pi^{2n-1}}=\frac{\Phi_*(\mu^{2n})(\{ x\})}{\mu(\{x\})}$$}
+%$$\sum_{\pi \in irr \Gamma}\frac{\chi_\pi(g)}{\dim \pi^{?}}=\frac{\#
+%\{(g_1,h_1,\dots g_n,h_n) \in \Gamma^{2n}|[g_1,h_1]\cdots [g_n,h_n] =g\}}{\#\Gamma^n}$$
+\end{theorem}
+\myP
+\begin{cor}[A.-Avni]
+Let $H$ be a pro-finite group. \myP Let $\mu$ be the (normalized) Haar measure on $H$. \myP %Let
+%$\Phi:=\Phi_{\Gamma}:\Gamma^{2n} \to \Gamma$ \myP be given by $$(g_1,h_1,\dots
+% g_n,h_n) \mapsto [g_1,h_1]\cdots [g_n,h_n].$$ \myP Let $$f(g)=\sum_{\pi
+%  \in \irr \Gamma}\frac{\chi_\pi(g)}{\dim \pi^{?}}.$$
+%
+% $\Phi:=\Phi_{H}:H^{2n} \to H$ \myP be given by $$(g_1,h_1,\dots g_n,h_n) \mapsto [g_1,h_1]\cdots [g_n,h_n].$$ \myP
+ Let $$f(x)=\sum_{\pi \in \irr H}\frac{\chi_\pi(x)}{\dim \pi^{2n-1}}.$$
+ \myP
+Then, \myP $f(1)< \infty
+%\myP $f(g) < \infty$  $\Leftrightarrow$
+\Leftrightarrow
+ \myP  {\Phi_*(\mu^{2n})}$ {has  continuous density,}  \myP
+  and in this case we have $$f \cdot \mu = \Phi_*(\mu^{2n})$$
+\end{cor}
+}
+%Rational singualrities
+%\begin{}
+
+%\end{}
+\end{frame}
+
+
+\begin{frame}
+\myFT{Sum up}
+\myP
+$$\Phi \text{ is \FRS}$$
+\myP $$\text{continuity criterion }{\Downarrow} \text{\quad \quad\quad  \quad\quad\quad\quad \quad \quad}$$
+\myP  $$\Phi_*(\mu) \text{ has continuous density}$$
+\myP $${\text{Frobenius Formula }}{\Downarrow} \text{\quad \quad\quad  \quad\quad\quad\quad \quad \quad} $$
+\myP$$\zeta_G(2n) <\infty$$
+\end{frame}
+
+
+
+\begin{frame}
+\myFT{Rational singularities}% and conversion of integrals}
+\myTPSE
+%\thispagestyle{empty}
+ \myP
+\begin{definition}
+%Let $X$ be an algebraic varaety over $k$.  \myP  Let $\pi: \tilde X \to X$ be it resulution of singularities.
+Let $\tilde X \overset{\pi}{\to} X$ be a resolution of singularities of a $F$-algebraic variety.
+\myP  $X$ is said to be of rational singularities if the following equivalent conditions hold: \myP
+\begin{enumerate}
+\myIt $R \pi_*(O_{\tilde X})=O_{X}$  \com{original definition}
+\myIt $R\pi_*(\Omega_{\tilde X})=\Omega_{X}$ \myIt $X$ is Cohen-Macaulay and  \myP  $\pi_*(\Omega_{\tilde X})=\Omega_{X}$ \myIt $X$ is normal Cohen-Macaulay and \myP $\pi_*(\Omega_{\tilde X})=i_*(\Omega_{X^{reg}})$
+\com{Not standard}
+\end{enumerate}
+\end{definition}
+
+\end{frame}
+
+
+
+\begin{frame}
+\myFT{Rational singularities and conversion of integrals}
+%\myTPSE
+%\thispagestyle{empty}
+$$\xymatrix{
+ & \tilde X \ar@{->}^\pi[d]\\
+X^{reg} \ar@{->}^i[r] \ar@{->}[ru] &X
+}
+$$
+\myP
+\begin{proposition}
+Let
+\begin{itemize}
+\myIt
+$X$ be a variety of rational singularities defined over $F$.
+\myIt Let $\omega$ be a top differential form on its regular locus.
+\myIt Let
+$K \subset X(F)$ be an open compact subset.
+\end{itemize}
+ \myP  Then $$\int_{K \cap X^{reg}(F)} |\omega| < \infty$$
+\end{proposition}
+\myP Application: \myP Hinich Theorem $\Longrightarrow$ Deligne Ranga-Rao Theorem
+
+\end{frame}
+\begin{frame}
+\myFT{Elkik's theorem}
+\myTPSE
+ \myP
+\begin{theorem}[Elkik 1978]
+Let $\phi:X\to Y$ be a flat morphism. \myP Assume that $Y$ is smooth. \myP %  Let $x \in X$ be a rational singularity of $\phi^{-1}(\phi(x))$.
+  Then  the set $$\{x\in X|x \text{ is a rational singularity of }\phi^{-1}(\phi(x)) \}$$
+ is open  \myP and of rational singularities.
+%\begin{enumerate}
+%\myIt \label{El_1}  $x$ is a rational singularity of $X$.
+%\myIt there is a neighborhood $x \in U \subset X$ s.t. $\forall y \in U$, %$y$ is a rational singularity of $\phi^{-1}(\phi(y))$
+%\end{enumerate}
+\end{theorem}
+ \myP
+\begin{cor}
+Let
+$$\xymatrix{
+X \ar@{->}^\phi[rr] \ar@{->}_p[dr]&& Y \ar@{->}^q[dl]\\
+&S &
+}
+$$
+%Let $X \to Y \to Z$ be a comutative diagram s.t.
+ \myP
+with $p,q$ -- flat and $X,Y,S$  -- smooth.  \myP   Then $$\{x\in X|\phi_{p(x)}:X_{p(x)}\to Y_{p(x)} \text{ is \FRS  at } x\} \text{ is open.}$$
+\end{cor}
+\end{frame}
+
+\begin{frame}
+\myFT{How to prove rationality}
+ \myP
+\begin{cor}[Degeneration]
+$\gr\phi$ is \FRS $\Rightarrow$ $\phi$ is \FRS
+\end{cor}
+\com{Not explaend formaly}
+ \myP
+\begin{example}[Linearization -- microscope]
+ \myP
+Let
+%$$\overset{x}{\overset{\text{\rotatebox[origin=c]{270}{$\in$}}}{X}} \overset{\overset{\overset{\overset{\overset{\mapsto}{\,}}{}}{}}{\phi}}{\to} %\overset{y}{\overset{\text{\rotatebox[origin=c]{270}{$\in$}}}{Y}}
+%$$
+     $$\xymatrix{
+      x\ar@{}[r]|-*[@]_{\mapsto} \ar@{}[d]|-*[@]_{\text{\rotatebox[origin=c]{270}{$\in$}}} &y \ar@{}[d]|-*[@]_{\text{\rotatebox[origin=c]{270}{$\in$}}} \\
+      X\ar@{->}_\phi[r] &Y
+      }$$
+ \myP
+%$$\phi:\oveset{x}{X}\oveset{\mapsto}\to Y x\to y$$.
+Assume that $\phi^*(m_y) \subset m_x^{r}$.  \myP  Suppose that $\sigma_{r}\phi:T_x X \to T_y Y$ is \FRS at $0$.  \myP  Then $\phi$ is \FRS at $x$.
+\end{example}
+ \myP
+\begin{example}[Elimination -- Telescope]
+Let $\phi:F^I \to F^J$.  \myP  Let $w\in\N^I$.  \myP  Suppose that $\sigma_w \phi:F^I \to F^J$ is \FRS at $0$.  \myP  Then $\phi$ is \FRS at $0$.
+\end{example}
+
+\end{frame}
+
+\begin{frame}
+\myFT{Symplectic graph varieties}
+ \myP
+\begin{definition}
+Let $\Gamma:=(V,E)$ be a graph and $W$ be a symplectic space.  \myP  Denote
+\begin{itemize}
+\myIt
+ $\Psi_{\Gamma,W}:W^{V} \to F^{E}$ by $$(\Phi_{\Gamma,W})_{\{x,y\}\in E}(\{w_x\}_{x\in V})= \myP   \langle w_x, w_y\rangle$$
+\myIt $X_{\Gamma,W}:=\Psi_{\Gamma,W}^{-1}(0)$
+\end{itemize}
+\end{definition}
+\end{frame}
+
+\opt{
+\begin{frame}
+\myFT{Proof of Rationality}
+\begin{enumerate}
+\myIt Linearization  \myP  $\Psi:=\sigma_1 \Phi:\g^{2n}\to \g$
+\myIt Symplectic interpretation:  \myP  $\Psi: \g \otimes W \to \g$
+\myIt Choose  co-ordinates,  \myP  $\Psi:  W^I \to F^J$,  \myP  $$\Psi_j(\{w_i\}_{i \in I})=\sum_{i_1,i_2 \in I} \alpha^j_{i_1,i_2} \langle w_{i_1},w_{i_2} \rangle.$$
+\myIt Eliminate to a graph.  \myP  $\Psi_\Gamma=\sigma \Psi:  W^I \to F^J$,
+  \myP  $$(\Psi_\Gamma)_j(\{w_i\}_{i \in I})=\langle w_{i_1^j},w_{i_2^j}\rangle.$$
+ \com{Graph map and graph variety}
+%\myIt Level spliting. $\Psi_\Gamma:  \tilde W^{\tilde  I } \to k^J$, $(\Psi_\Gamma)_j(\{w^l_i\})=\sum_l %\langle w^l_{i_1^k},w^l_{i_2^k}\rangle$
+\myIt Level splitting.  \myP   $W=V\oplus V,$  \myP  $\Psi_\Gamma:  V^{I \sqcup I} \to F^J$,  \myP  $$(\Psi_\Gamma)_j(\{(w^1_i,w^2_i)\}_{i \in I})= \langle w^1_{i_1^j},w^1_{i_2^j}\rangle+ \langle w^2_{i_1^j},w^2_{i_2^j}\rangle$$
+\myIt Level splitting eliminate to a Forest.
+%$\Psi_T :  \tilde W^{\tilde  I} \to k^J$, $(\Psi_T)_j(\{w_\mu\})=<w_{i_{\mu_1^k}},w_{i_{\mu_2^k}}>.$
+\myIt Level splitting eliminate to an edge.  \myP  $\omega:W^2 \to F$.
+\myIt Explicit resolution.
+\end{enumerate}
+
+\end{frame}
+}
+{
+\setbeamercolor{background canvas}{bg=}
+\includepdf[pages=-]{graphs.pdf}
+}
+
+
+
+\begin{frame}
+\thispagestyle{empty}
+\myFT{The continuity criterion}
+$$\overset{m}{X}\overset{\phi}{\to} Y$$
+$X,Y -$ smooth, $\phi -$ \FRS, $m$ smooth measure. \myP Need to show -- $\phi_*(m)$
+have continuous density.  \myP
+%\com{Resenabl:  the integral coverges. Hard: no control on the convertions. %Can be thought of as quantitative vertion of Elkik}
+% \myP
+\begin{itemize}
+\myIt
+ Reasonable --   \myP  the density function of the push forward of a measure is given by integration along the fibers.   \myP  Since the singularity is rational those integrals converge.
+\myIt Problems --   \myP  There is no simultaneous resolution of singularities.  \myP  We have no control on the rate of convergence or the values.  \myP  Not obvious that it will be  continuous.  \myP  One can think of the essence of the result as a quantitative version of Elkik's theorem.
+
+\end{itemize}
+\end{frame}
+
+\opt{
+\begin{frame}
+\thispagestyle{empty}
+\myFT{Proof of the continuity criterion}
+ \myP
+%\cetnter{$\overset{m}{X}\overset{\phi}{\to} Y$}
+$$\overset{m}{X}\overset{\phi}{\to} Y$$
+%\com{Resenabl:  the integral coverges. Hard: no control on the convertions. %Can be thought of as quantitative vertion of Elkik}
+ \myP
+\begin{enumerate}
+\myIt Generalization to the case: $X$ has rational singularities,  \myP or equivalently (by Elkike)  $X$ is arbitrary.
+\myIt Reformulation in terms of integration by fibers.
+Chose invertible $\omega_X$ and $\omega_Y$. We get $$\frac{\phi_*(|\omega_X|f)}{|\omega_Y|}(y)=\int_{(\phi^{-1}(y))^{reg}}|\frac{\omega_X}{\phi^*(\omega_Y)}|f$$%\right{|}_{(\phi^{-1}(y))^{reg}}$$
+\com{The l.h.s. is $L^1,$ the r.h.s. is its representative.  Sards lemma}
+\myIt Reduction to the case $Y=\A^1$:% and $X$ has rational singularities:
+\myP
+%\begin{itemize}
+%\myIt
+Constructibility % $\Rightarrow$  enough to prove continuity on
+%regular
+% curves
+%\myIt Elkik Theorem  $\Rightarrow$ rational singularities
+%\myIt Resulution of singularities and Elkike theorem (1)
+%\end{itemize}
+\myIt Embedded resolution -- Local model: \myP $X=\A^n$, $\phi$ and $m$ are given by monomials
+\myIt Key lemma --  \myP conditions on the monomials: \myP  Homological algebra
+%
+%Reduction to the case $X=\A^n$,  \myP  $\phi$ is a monomial, and  \myP  $m$ is a Haar measure of a disk times absolute value of the monomial  \myP  %$\frac{\phi}{(x_1)^{i}}$ where $i=0,1$
+%$\frac{\phi}{x_1}$
+%\begin{itemize}
+%\myIt Embedded resolution
+%\myIt Key lemma ---  \myP  Sheaf theory \& Homological algebra
+%\end{itemize}
+\myIt Local computation.
+\end{enumerate}
+\end{frame}
+
+
+
+
+
+
+
+\begin{frame}
+\myFT{Key lemma}
+\begin{keylem}
+ \myP
+Let
+\begin{itemize}
+\myIt $f:X \to \A^1$ be an \FRS map and $\omega$ be a top form on $X$.
+\myIt $X_0:=f^{-1}(0)$.
+\myIt $\pi: \tilde X \to X$ be a resolution of singularities of $(X,X_0)$
+\myIt %$X_0:=f^{-1}(0)$,
+$\tilde X_0:=\pi^{-1}(X_0)$ and $X'_0$ be the strict transform.
+\myIt $\tilde f=\pi^*(f)$ and $\tilde \omega=\pi^*( \omega )$.
+\end{itemize}
+% $f:X \to \A^1$ be an \FRS map and $\omega$ be a top form on $X$.  \myP  Let $\pi: \tilde X \to X$ be a resuluuin of singularities of $X$ that resolve the zero divisor of $f$. \myP
+% Let $X_0:=f^{-1}(0)$,  $\tilde X_0:=\pi^{1}(X)$ and $X'_0$ be the srict transform. \myP  Let $\tilde f=\pi^*(f)$ and $\tilde \omega=\pi^*( \omega )$.
+  \myP  Then
+$$\tilde \omega/ \tilde f \text{ is regular outside } X'_0 \text{ and has a simple pole there.}$$
+\end{keylem}
+
+
+\end{frame}
+
+\begin{frame}
+\myFT{Proof of the key lemma}
+\myTPSE
+%\begin{proof}
+\small{
+\center{$\mu:= \tilde \omega/ \tilde f \text{ is regular outside } X'_0 \text{ and has a simple pole there.}$}
+\center{$ \Uparrow $}  \myP
+\center{$ \forall \mu \in  \Gamma(\Omega_{\tilde X}(\tilde  f)),    \mu \in    \Gamma(\Omega_ {\tilde X} ( X'_0 )) $}
+\center{$ \Uparrow $}  \myP
+ \center{$\Gamma(\Omega_{\tilde X}( \tilde f))=  \Gamma(\Omega_ {\tilde X} ( X'_0 )) $}
+\center{$ \Uparrow $}  \myP
+ \center{$\pi_*(\Omega_{\tilde X} (\tilde f))=   \pi_* (\Omega_{\tilde X} ( X'_0 ))$}
+\center{$ \Uparrow $}  \myP
+ \center{$\Omega_X(f)=   \pi_* (\Omega_ {\tilde X} ( X'_0 )) $}
+\center{$ \Uparrow $}  \myP
+ \center{$ \Omega_X(f)/\Omega_X=   \pi_* (\Omega_ {\tilde X} ( X'_0 ))/\Omega_X$}
+ \center{$ \Uparrow $}   \myP
+ \center{$%\begin{multline*}
+ \Omega_X(f)/\Omega_X= \myP  \Omega_{X_0}= \myP  \pi_* (\Omega_{X'_0})  = \myP  \pi_* (\Omega_X( X'_0 )/\Omega_{\tilde X})= \myP   \pi_* (\Omega_ {\tilde X} ( X'_0 ))/\pi_*{\Omega_{\tilde X}} =  \myP % \\=
+\pi_* (\Omega_X( X'_0 ))/\Omega_X
+%\end{multline*}
+$}
+}
+\end{frame}
+}
+\begin{frame}
+\myFT{Inverse arguments}
+ \myP
+\begin{theorem}[ess. J.Li -1993, Liebeck-Shalev 2005 for all char.]
+$\Phi$ is flat
+\end{theorem}
+ \myP
+\begin{proof}[Proof (Liebeck-Shalev's argument)]
+Enough to compute dimension of $\deff$.  \myP  For this enough to estimate $\#\deff(\F_p)$.  \myP  Follows from Deligne-Lusztig theory.
+%representation theory of finite groups of Lie type
+\end{proof}
+ \myP
+\begin{theorem}[A.-Avni]
+$\Phi$ is \FRS at 1 $\Leftrightarrow$ $\Phi$ is \FRS
+\end{theorem}
+ \myP
+\begin{proof}
+$\Phi$ is \FRS at 1 $\Rightarrow$  \myP  $\Phi$ is \FRS in a neighborhood $\Rightarrow$  \myP  Bound on representation growth of $K_n$ $\Rightarrow$  \myP
+Bound on representation growth of $K_0$ $\Rightarrow$  \myP  $\Phi$ is \FRS
+\end{proof}
+
+\end{frame}
+\begin{frame}
+\myFT{Symplectic form on $\cha_{G,\Sigma}:=\deff_{G,\Sigma}//G$}
+ \myP
+$$\xymatrix{
+ &          Ad(G) & \\
+G^{2n}  \ar@{}[r]|-*[@]_{\hookleftarrow}\ar@{->}_{\Phi}[d] & \Deff \ar@{->}[d] \ar@{}|-*[@]_{\curvearrowright}[u]   \ar@{->}^{\pi \quad \quad \quad}[r] &      \Cha:= \Deff//G \\
+   G        \ar@{}[r]|-*[@]{\ni}&  1 &
+}$$
+ \myP
+\begin{itemize}
+\myIt $T_\xi \Cha=H^1(\pi_1(\Sigma),\g)$
+\myIt \small{$\omega_{\cha}:H^1(\pi_1(\Sigma),\g)^{\otimes 2}  \myP  \overset{\smallsmile}{\to}H^2(\pi_1(\Sigma),\g^{\otimes 2})  \myP  \overset{\langle\rangle}{\to}H^2(\pi_1(\Sigma),F) \myP  \overset{\int}{\cong}F$}
+\myIt $\omega_G$ -- normalized double-invariant volume form on $G$
+\myIt $\omega_{\Deff}= \frac{\omega_{G^{2n}}}{\Phi^*(\omega_G)}|_{\Deff}$
+\end{itemize}
+ \myP
+\begin{theorem}[ess. Witten 1992]
+ $\omega_{\Deff}=\pi^*(\omega_{\cha}^{top})\otimes \omega_{G,rel}$
+\end{theorem}
+
+\end{frame}
+
+
+
+\end{document}
+%\myED
+
+

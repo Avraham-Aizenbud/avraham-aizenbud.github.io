@@ -1,0 +1,715 @@
+\documentclass{beamer}
+% $Header: /cvsroot/latex-beamer/latex-beamer/solutions/generic-talks/generic-ornate-15min-45min.en.tex,v 1.4 2004/10/07 20:53:08 tantau Exp $
+ %\texhash
+
+% This file is a solution template for:
+
+% - Giving a talk on some subject.
+% - The talk is between 15min and 45min long.
+% - Style is ornate.
+
+
+
+% Copyright 2004 by Till Tantau <tantau@users.sourceforge.net>.
+%
+% In principle, this file can be redistributed and/or modified under
+% the terms of the GNU Public License, version 2.
+%
+% However, this file is supposed to be a template to be modified
+% for your own needs. For this reason, if you use this file as a
+% template and not specifically distribute it as part of a another
+% package/program, I grant the extra permission to freely copy and
+% modify this file as you see fit and even to delete this copyright
+% notice.
+
+
+\mode<presentation>
+{
+  \usetheme{Warsaw}
+  %\usetheme{CambridgeUS}
+  % or ...
+  % or whatever (possibly just delete it)
+  %\setbeamercovered{invisible}
+}
+%\addtobeamertemplate{footline}{%
+%    \vskip1pt%
+%    \setbeamertemplate{footline}[page number]%
+%    \setbeamercolor{page number in head/foot}{use=headline,fg=headline.fg,bg=headline.bg}
+%    \usebeamertemplate{footline}%
+%}
+
+
+\expandafter\def\expandafter\insertshorttitle\expandafter{%
+  \insertshorttitle\hfill%
+  \insertframenumber\,/\,\inserttotalframenumber}
+
+
+%\addtobeamertemplate{footline}[frame number]
+%\usetheme{Boadilla}
+
+
+\usepackage[english]{babel}
+% or whatever
+
+\usepackage[latin1]{inputenc}
+% or whatever
+%\usepackage[all]{xy}
+\usepackage{xypic}
+\usepackage{times}
+\usepackage{ulem}
+\usepackage[T1]{fontenc}
+% Or whatever. Note that the encoding and the font should match. If T1
+% does not look nice, try deleting the line with the fontenc.
+%\newtheorem{theorem*}{Theorem}
+%\newtheorem*{lemma}{Lemma}
+\newtheorem*{proposition}{Proposition}
+\newtheorem*{keylemma}{Key Lemma}
+\newtheorem*{keylem}{Key Lemma}
+\newtheorem*{remark}{Remark}
+\newtheorem*{question}{Question}
+\newtheorem*{Task}{Task}
+\newtheorem*{cor}{Corollary}
+\newtheorem*{thm}{Theorem}
+
+
+%\newtheorem*{example}{Example}
+%\newtheorem*{theorem}{Theorem}
+%\newtheorem*{definition}{Definition}
+\newtheorem*{notation}{Notation}
+%\newtheorem*{result}{Result}
+%\newtheorem*{property}{}
+%\newtheorem*{corollary}{Corollary}
+%\newtheorem*{construction}{Construction}
+%\newtheorem*{case}{Case}
+\newtheorem*{conjecture}{Conjecture}
+\newtheorem*{setting}{Setting}
+\newtheorem*{flowchart}{Flowchart}
+
+\newcommand{\R}{{\mathbb R}}
+\newcommand{\F}{{\mathbb F}}
+\newcommand{\C}{{\mathbb C}}
+%\newcommand{\Dist}{{\mathcal{D}}}
+\newcommand{\Dist}{\Sc^*}
+
+\newcommand{\Q}{{\mathbb Q}}
+\newcommand{\Z}{{\mathbb Z}}
+\newcommand{\Sc}{{\mathcal S}}
+\newcommand{\Fre}{{Fr\'{e}chet \,}}
+\newcommand{\Fou}{\mathcal F}
+\newcommand{\cM}{{\mathcal M}}
+\newcommand{\fz}{{\mathfrak z}}
+
+
+\newcommand{\Matrix}[4]{ \left( \begin{array}{cc}  #1 & #2 \\  #3 & #4 \\ \end{array} \right) }
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\abs}[1]{\left\vert#1\right\vert}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\Cat}[1]{ {\mathfrak #1} }
+\newcommand{\Lie}[1]{ {\mathfrak #1} }
+\newcommand{\filt}[1]{ {\mathcal #1} }
+\newcommand{\scheme}[1]{\underline{ \mathbf{#1}}}
+\newcommand{\alg}[1]{\mathbf{#1}}
+\newcommand{\mc}[1]{\mathcal #1}
+\newcommand{\Hom}{ {\mbox{Hom}} }
+\newcommand{\Ext}{ {\mbox{Ext}} }
+\newcommand{\Ind}{ {\mbox{Ind}} }
+% \newcommand{\proof}{ {\sc Proof:} }
+% \newcommand{\qed}{\begin{flushright}Q.E.D \end{flushright}}
+\newcommand{\nats}{\mathbb N}
+\newcommand{\ints}{\mathbb Z}
+\newcommand{\rats}{\mathbb Q}
+\newcommand{\reals}{\mathbb R}
+\newcommand{\complex}{\mathbb C}
+\newcommand{\quats}{\mathbb H}
+\newcommand{\octs}{\mathbb O}
+\newcommand{\hecke}{\mathcal H}
+\newcommand{\fourier}{\mathcal F}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Gp}{\mathbb G}
+\newcommand{\adeles}{\mathbb A}
+%\newcommand{\eps}{\varepsilon}
+\newcommand{\To}{\longrightarrow}
+\newcommand{\BX}{\mathbf{B}(X)}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\DOP}{\mathbb{D}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Schwarz}{\mathcal{S}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\ZU}{\mathcal{Z}}
+\newcommand{\e}{\textbf{e}}
+\newcommand{\Orb}{\mathcal{O}}
+\newcommand{\Period}{\mathcal{P}}
+\newcommand{\isom}{\cong}
+\newcommand{\gK}{( \Lie{g}_\complex, K)}
+\newcommand{\J}{\mathcal J}
+\newcommand{\g}{{\mathfrak{g}}}
+\newcommand{\N}{{\mathcal N}}
+\newcommand{\h}{{\mathfrak{h}}}
+
+
+
+
+\newcommand{\speh}{\operatorname{Speh}}
+\newcommand{\aaa}{\mathfrak{a}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\mix}{\mathcal{M}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\www}{\mathfrak{W}}
+\newcommand{\ob}{\operatorname{ ob}}
+\newcommand{\bes}{\mathfrak{B}}
+\newcommand{\eisen}{\mathcal{E}}
+\newcommand{\rest}{\lvert}
+\newcommand{\sg}{\mathfrak{S}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\disc}{\Delta}
+\newcommand{\modulus}{\delta}
+\newcommand{\I}{\mathbb{I}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Ht}{H}
+\newcommand{\diff}{\mathfrak{d}}
+\newcommand{\triv}{{\bf 1}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\inv}{\operatorname{inv}}
+%\newcommand{\Ind}{\operatorname{Ind}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\match}[1]{\mathop{\leftrightarrow}\limits^{#1}}
+\newcommand{\der}[1]{\mathfrak{D}^{(#1)}}
+%\newcommand{\abs}[1]{\left|{#1}\right|}
+%\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\sprod}[2]{\left\langle#1,#2\right\rangle}
+
+
+\newcommand{\ff}{\mathbb{F}}
+\newcommand{\bbc}{\mathbb{C}}
+\newcommand{\bc}{\operatorname{bc}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\uu}{\mathcal{U}}
+%\newcommand{\hecke}{\mathcal{H}}
+\newcommand{\pp}{\mathcal{P}}
+\newcommand{\oo}{\mathcal{O}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\sss}{\mathcal{S}}
+\newcommand{\ww}{\mathcal{W}}
+\newcommand{\bb}{\mathcal{B}}
+\newcommand{\ii}{\mathcal{I}}
+\newcommand{\ccc}{\mathcal{C}}
+\newcommand{\nm}{\operatorname{Nm}}
+\newcommand{\bs}{\backslash}
+%\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\kk}{\mathfrak{K}}
+\newcommand{\zz}{\mathbb{Z}}
+\newcommand{\nn}{\mathbb{N}}
+\newcommand{\cc}{\mathbb{C}}
+\newcommand{\qq}{\mathbb{Q}}
+\newcommand{\rr}{\mathbb{R}}
+\newcommand{\aut}{\mathcal{A}}
+\newcommand{\Supp}{\mathrm{Supp}}
+%\newcommand{\g}{{\mathfrak{g}}}
+\newcommand{\proofend}{\hfill$\Box$\smallskip}
+\definecolor{DarkGreen}{rgb}{0,0.5,0}
+\newcommand{\Rami}[1]{{\color{red}{#1}}}
+
+
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\p}{\mathfrak{p}}
+\newcommand{\fv}{\mathfrak{v}}
+%\newcommand{\u}{\mathfrak{u}}
+\newcommand{\fu}{\mathfrak{u}}
+\newcommand{\cV}{\mathcal{V}}
+
+
+
+
+
+
+
+
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+%\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+%\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+%\newcommand{\cL}{\mathcal L}
+%\newcommand{\cL'}{\mathcal L}
+%\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+%\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+%\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+
+\newcommand{\tA}{\widetilde{A}}
+\newcommand{\tB}{\widetilde{B}}
+\newcommand{\tC}{\widetilde{C}}
+\newcommand{\tD}{\widetilde{D}}
+\newcommand{\tE}{\widetilde{E}}
+\newcommand{\tF}{\widetilde{F}}
+\newcommand{\tG}{\widetilde{G}}
+\newcommand{\tH}{\widetilde{H}}
+\newcommand{\tI}{\widetilde{I}}
+\newcommand{\tJ}{\widetilde{J}}
+\newcommand{\tK}{\widetilde{K}}
+\newcommand{\tL}{\widetilde{L}}
+\newcommand{\tM}{\widetilde{M}}
+\newcommand{\tN}{\widetilde{N}}
+\newcommand{\tO}{\widetilde{O}}
+\newcommand{\tP}{\widetilde{P}}
+\newcommand{\tQ}{\widetilde{Q}}
+\newcommand{\tR}{\widetilde{R}}
+\newcommand{\tS}{\widetilde{S}}
+\newcommand{\tT}{\widetilde{T}}
+\newcommand{\tU}{\widetilde{U}}
+\newcommand{\tV}{\widetilde{V}}
+\newcommand{\tW}{\widetilde{W}}
+\newcommand{\tX}{\widetilde{X}}
+\newcommand{\tY}{\widetilde{Y}}
+\newcommand{\tZ}{\widetilde{Z}}
+
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bB}{\mathbb B}
+\newcommand{\bC}{\mathbb C}
+\newcommand{\bD}{\mathbb D}
+\newcommand{\bE}{\mathbb E}
+\newcommand{\bF}{\mathbb F}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\bH}{\mathbb H}
+\newcommand{\bI}{\mathbb I}
+\newcommand{\bJ}{\mathbb J}
+\newcommand{\bK}{\mathbb K}
+\newcommand{\bL}{\mathbb L}
+\newcommand{\bM}{\mathbb M}
+\newcommand{\bN}{\mathbb N}
+\newcommand{\bO}{\mathbb O}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bQ}{\mathbb Q}
+\newcommand{\bR}{\mathbb R}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bT}{\mathbb T}
+\newcommand{\bU}{\mathbb U}
+\newcommand{\bV}{\mathbb V}
+\newcommand{\bW}{\mathbb W}
+\newcommand{\bX}{\mathbb X}
+\newcommand{\bY}{\mathbb Y}
+\newcommand{\bZ}{\mathbb Z}
+
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\fb}{\mathfrak b}
+\newcommand{\fc}{\mathfrak c}
+\newcommand{\fd}{\mathfrak d}
+\newcommand{\fe}{\mathfrak e}
+%\newcommand{\ff}{\mathfrak f}
+\newcommand{\fg}{\mathfrak g}
+\newcommand{\fh}{\mathfrak h}
+%\newcommand{\fi}{\mathfrak i} \fi already defined
+\newcommand{\fj}{\mathfrak j}
+\newcommand{\fk}{\mathfrak k}
+\newcommand{\fl}{\mathfrak l}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\fn}{\mathfrak n}
+\newcommand{\fo}{\mathfrak o}
+%\newcommand{\fp}{\mathfrak p}
+\newcommand{\fq}{\mathfrak q}
+\newcommand{\fr}{\mathfrak r}
+\newcommand{\fs}{\mathfrak s}
+\newcommand{\ft}{\mathfrak t}
+%\newcommand{\fu}{\mathfrak u}
+%\newcommand{\fv}{\mathfrak v}
+\newcommand{\fw}{\mathfrak w}
+\newcommand{\fx}{\mathfrak x}
+\newcommand{\fy}{\mathfrak y}
+%\newcommand{\fz}{\mathfrak z}
+
+\newcommand{\fA}{\mathfrak A}
+\newcommand{\fB}{\mathfrak B}
+\newcommand{\fC}{\mathfrak C}
+\newcommand{\fD}{\mathfrak D}
+\newcommand{\fE}{\mathfrak E}
+\newcommand{\fF}{\mathfrak F}
+\newcommand{\fG}{\mathfrak G}
+\newcommand{\fH}{\mathfrak H}
+\newcommand{\fI}{\mathfrak I}
+\newcommand{\fJ}{\mathfrak J}
+\newcommand{\fK}{\mathfrak K}
+\newcommand{\fL}{\mathfrak L}
+\newcommand{\fM}{\mathfrak M}
+\newcommand{\fN}{\mathfrak N}
+\newcommand{\fO}{\mathfrak O}
+\newcommand{\fP}{\mathfrak P}
+\newcommand{\fQ}{\mathfrak Q}
+\newcommand{\fR}{\mathfrak R}
+\newcommand{\fS}{\mathfrak S}
+\newcommand{\fT}{\mathfrak T}
+\newcommand{\fU}{\mathfrak U}
+\newcommand{\fV}{\mathfrak V}
+\newcommand{\fW}{\mathfrak W}
+\newcommand{\fX}{\mathfrak X}
+\newcommand{\fY}{\mathfrak Y}
+\newcommand{\fZ}{\mathfrak Z}
+
+\newcommand{\sA}{\mathscr A}
+\newcommand{\sB}{\mathscr B}
+\newcommand{\sC}{\mathscr C}
+\newcommand{\sD}{\mathscr D}
+\newcommand{\sE}{\mathscr E}
+\newcommand{\sF}{\mathscr F}
+\newcommand{\sG}{\mathscr G}
+\newcommand{\sH}{\mathscr H}
+\newcommand{\sI}{\mathscr I}
+\newcommand{\sJ}{\mathscr J}
+\newcommand{\sK}{\mathscr K}
+\newcommand{\sL}{\mathscr L}
+\newcommand{\sM}{\mathscr M}
+\newcommand{\sN}{\mathscr N}
+\newcommand{\sO}{\mathscr O}
+\newcommand{\sP}{\mathscr P}
+\newcommand{\sQ}{\mathscr Q}
+\newcommand{\sR}{\mathscr R}
+\newcommand{\sS}{\mathscr S}
+\newcommand{\sT}{\mathscr T}
+\newcommand{\sU}{\mathscr U}
+\newcommand{\sV}{\mathscr V}
+\newcommand{\sW}{\mathscr W}
+\newcommand{\sX}{\mathscr X}
+\newcommand{\sY}{\mathscr Y}
+\newcommand{\sZ}{\mathscr Z}
+
+\newcommand{\uG}{\underline{G}}
+\newcommand{\uH}{\underline{H}}
+\newcommand{\uT}{\underline{T}}
+
+\newcommand{\BB}{\cB}
+
+
+%\newcommand{\C}{\mathbb C}
+%\newcommand{\cc}{\mathbb C}
+%\newcommand{\g}{\fg}
+\newcommand{\rk}{\mathrm{rk}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\NC}{\mathrm{NC}}
+
+
+%\newcommand{\A}{\mathbb{A}}
+%\title % (optional, use only with long paper titles)
+%{Fourier transform of algebraic measures}
+%
+%%\subtitle
+%%{$F$ a $p$-adic field} % (optional)
+%
+\author % (optional, use only with lots of authors)
+{A. Aizenbud}
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+
+\institute[Weizmann Institute of Science] % (optional, but mostly needed)
+{Weizmann Institute of Science}
+% - Use the \inst command only if there are several affiliations.
+% - Keep it simple, no one is interested in your street address.
+
+\date[] % (optional)
+%{August 14, 2008}
+
+%\subject{}
+% This is only inserted into the PDF information catalog. Can be left
+% out.
+
+
+
+% If you have a file called "university-logo-filename.xxx", where xxx
+% is a graphic format that can be processed by latex or pdflatex,
+% resp., then you can add a logo as follows:
+%
+%\pgfdeclareimage[height=0.5cm]{fiatslug}{fiatslug}
+%\logo{\pgfuseimage{fiatslug}}
+
+
+
+% Delete this, if you do not want the table of contents to pop up at
+% the beginning of each subsection:
+%\AtBeginSubsection[]
+%{
+%  \begin{frame}<beamer>
+%    \frametitle{Outline}
+%    \tableofcontents[currentsection,currentsubsection]
+%  \end{frame}
+%}
+
+
+% If you wish to uncover everything in a step-wise fashion, uncomment
+% the following command:
+
+%\beamerdefaultoverlayspecification{<+->}
+
+
+
+
+%\newcommand{\myFT}[1]{\textbf{#1}\\}
+
+
+%\newcommand{\myF}[1]{\section{#1}\\}
+%\newcommand{\myF}[1]{\newpage \textbf{#1}\\}
+%\newcommand{\myP}{}
+%\newcommand{\myD}{\begin{document}}
+%\newcommand{\myED}{\end{document}}
+%\newcommand{\myTP}{\maketitle}
+
+
+%newcommand{\myF}[1]{\end{frame}\begin{frame} \frametitel{#1} }
+\newcommand{\myFT}[1]{ \frametitle{#1} }
+%\newcommand{\myD}{\begin{document} \begin{frame} }
+%\newcommand{\myED}{\end{frame}\end{document}}
+\newcommand{\myTP}{\titlepage}
+\newcommand{\myTPSE}{\thispagestyle{empty}}
+
+
+\newcommand{\myIt}{\myP \item}
+
+
+\newcommand{\FRS}{FRS }
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\deff}{\mathrm{Def}}
+\newcommand{\cha}{\mathrm{Char}}
+\newcommand{\Deff}{\mathrm{Def}}
+\newcommand{\Cha}{\mathrm{Char}}
+\newcommand{\irr}{\mathrm{irr}}
+\usepackage{graphicx}
+\renewcommand{\A}{\mathbb{A}}
+\renewcommand{\N}{\mathbb{N}}
+
+
+\newcommand{\myP}{\pause}
+\newcommand{\com}[1]{}
+\newcommand{\opt}[1]{{#1}}
+
+%\renewcommand{\myP}{}
+%\renewcommand{\com}[1]{\small{\color{red}{#1}}}
+%\renewcommand{\opt}[1]{}
+
+
+\title % (optional, use only with long paper titles)
+[Holonomicity of spherical characters]
+{Holonomicity of spherical characters and applications to multiplicity bounds}
+%
+%%\subtitle
+%%{$F$ a $p$-adic field} % (optional)
+%
+\author % (optional, use only with lots of authors)
+{A. Aizenbud}
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+
+%\institute[Massachusetts Institute of Technology] % (optional, but mostly needed)
+%{Massachusetts Institute of Technology}
+
+%\myD
+\begin{document}
+
+
+\begin{frame}
+\myTP
+\center{Joint with: Dmitry Gourevitch and Andrey Minchenko}
+
+$ $
+
+$ $
+
+\center{\url{http://www.wisdom.weizmann.ac.il/~aizenr/}}
+
+\end{frame}
+\begin{frame}
+\myFT{Holonomic D-modules and distributions}
+\thispagestyle{empty}
+ \myP
+%\begin{definition}
+A $D$-module over a smooth affine algebraic variety $X$ is a module over the ring of differential operators $D(X)$ on $X$. \myP
+%\end{definition}
+A $D$-module $M$ given by generators and relations can be thought of as a system of PDE. \myP A solution of  $M$ is a $D$-modules  homomorphism of $M$ to an appropriate space of functions.\myP
+\begin{definition}
+Let $M$ be a $D$-module over  $X$ with generators $m_{1}\dots m_k$. \myP Define $F_i(D(X))$ to be the space of differential operators of degree $i$ and $F_i(M):=F_i(D(X))(m_{1}\dots m_k)$. \myP Define $$SS(M)=supp(gr_F(M)) \subset T^*(X)$$
+\end{definition}
+\myP
+For a distribution $\xi$ on $X(\R)$ define $$SS(\xi)=SS(D(X)\xi)\myP=\bigcap_{d\xi=0} Zeros(symbol(d))$$\myP
+A distribution (or a $D$-module) $\xi$ is called holonomic if $$\dim(SS(\xi))=\dim X$$
+\end{frame}
+
+\begin{frame}
+%\thispagestyle{empty}
+\myFT{Main results}
+\myP
+\begin{thm}[A., Gourevitch,  Minchenko 2015]
+Let $G$ be an  algebraic reductive group $H_i\subset G$ be spherical subgroups (i.e. $H_i B$ is open). The following system of equations on a distribution $\xi$ on $G$ is holonomic:
+\begin{itemize}
+\myIt $\xi$ is left $H_1$ invariant
+\myIt $\xi$ is right $H_2$ invariant
+\myIt $\xi$ is eigen w.r.t. the center $\fz(u(\g))$ of the universal enveloping algebra of the Lie algebra of $G$.
+\end{itemize}
+
+\end{thm}
+\myP
+\begin{cor}
+ Let $(\pi,V)$ be an admissible representation of $G(\R)$ and  $v_1\in (V^*)^{H_1}$, $v_2\in (\tilde V^*)^{H_2}$. Let $\xi$ be the corresponding spherical character: $$\langle \xi,f \rangle:=\langle\pi^*(f)v_1,v_2\rangle.$$
+Then $\xi$ is a holonomic distribution.
+\end{cor}
+\end{frame}
+
+
+\begin{frame}
+\myFT{applications to the spherical character}
+\myP
+\begin{cor}[A., Gourevitch,  Minchenko, Sayag]
+Let $F$ be a local field. Then the wave front set of the spherical character of  an admissible representation of $G(F)$ is included in a conic  Lagrangian subvariety.
+\end{cor}
+\myP
+\begin{cor}
+The spherical character of  an admissible representation of $G(F)$ is smooth in a (Zariski) open dens set.
+\end{cor}
+
+\end{frame}
+
+
+\begin{frame}
+\thispagestyle{empty}
+\myFT{Bernstein-Kashiwara theorem}
+{\small{
+\begin{thm}[Bernstein, Kashiwara $\sim$1974]
+Let $X$ be a  real algebraic manifold. Let $M$ be a holonomic right $D$-module. Then $\dim \Hom(M,\Sc^*(X)) < \infty$.
+\end{thm}
+
+\myP
+\begin{thm}[Bernstein, Kashiwara, A., Gourevitch,  Minchenko]
+Let $X,Y$ be smooth algebraic varieties and $\cM$  be a family of $D_X$-modules parameterized by $Y$. Suppose that $\cM_y$ is holonomic. Then $\dim \Hom(\cM_y,\Sc^*(X))   $ is bounded when $y$ ranges over $Y$.
+\end{thm}
+
+\myP
+\begin{cor}[A., Gourevitch,  Minchenko]
+Let a real algebraic group $G$ act on a real algebraic manifold $X$ with finitely many orbits. Let $\cE$ be an algebraic $G$-equivariant bundle on  $X$.  Then,   $$\dim  \Sc^*(X,\cE)^{\g,\chi}< \infty.$$
+Moreover, it is bounded when we tensor  $\cE$ with a representation of $\g$ of a  fixed dimension.
+\end{cor}
+}}
+\end{frame}
+
+\begin{frame}
+\myFT{Applications to multiplicities}
+We reprove the following theorem
+\myP
+\begin{thm}[Kobayashi, Kr\"otz, Oshima, Schlichtkrull 2013]
+ $G$ be a  real reductive group, {$H$ be a Zariski closed subgroup, and $\fh$ be the Lie algebra of $H$}.
+\begin{enumerate}
+\myIt  If $H$ is a spherical subgroup then
+%Let $\lambda$ be a character of $\fz(\cU(\fg))$.
+there exists $C \in  \mathbb{N}$ such that $\dim (\pi^*)^{\fh,\chi} \leq C$ for any $\pi\in Irr(G)$ {and any character $\chi$ of $\fh$}.
+\myIt If $H$ is a real spherical subgroup then, {for every
+%irreducible smooth admissible \Fre  representation of moderate growth
+irreducible  admissible   representation
+ $\pi\in Irr(G)$, and natural number $n\in \N$ there exists $C_n \in  \mathbb{N}$ such that} for every $n$-dimensional representation $\tau$ of $\fh$ we have  $$\dim \Hom_{\fh}(\pi,\tau) \leq C_n.$$
+\end{enumerate}
+
+
+
+\end{thm}
+\end{frame}
+
+
+\begin{frame}
+\myFT{Geometric formulation}
+\begin{thm}[A., Gourevitch,  Minchenko 2015]
+Let
+\begin{multline*}S=\{g\in G,x \in \g^*|x\in \h_1^\bot, ad(g)(x)\in \h_2^\bot,x \text{ is nilpotent}\}=\\=G \times \cN \cap \bigcup_{g\in G} CN_{H_1gH_2,g}^G\end{multline*}
+Then
+$$\dim S = \dim G$$
+\end{thm}
+\end{frame}
+\begin{frame}
+\myFT{The group case}
+Assume $H_1=H_2=H$, diagonally embedded in  $G=H \times H$. \myP Translating the problem to $H=G/H$ we obtain:
+$$S'=\{g\in H,x \in \h^*|Ad(g)(x)=x, x \in \cN_H\}=H  \times \cN_H \cap \bigcup_{g\in H} CN_{ad(G)g,g}^H$$
+\myP
+passing to the Lie algebra
+$$S'=\{g\in \h,x \in \h|[x,g]=0, x \text{ is nilpotent}\}$$
+\myP
+So
+$$S' \subset \bigcup_{x\in \cN_H} CN_{ad(G)x,x}^\h$$
+\end{frame}
+\begin{frame}
+\myFT{Springer resolution and Steinberg theorem}
+Let $\cB$ be the flag variety. \myP
+$T^*\cB\cong \{B\in\cB,x\in \fb^\bot\}$.
+\myP We have a natural map $\mu:T^*\cB \to \cN$.  It is called the Springer resolution.
+\myP
+\begin{theorem}[Steinberg 1976]
+$$
+\dim G_\eta-2\dim\mu^{-1}(\eta)=\rk G.
+$$
+\end{theorem}
+
+
+\end{frame}
+
+\begin{frame}
+\myFT{Idea of the proof}
+\thispagestyle{empty}
+\small{
+\myP
+$$\xymatrixcolsep{5pc}
+\xymatrix{
+ T^*\BB \times T^*\BB \ar@{->>}[rd]^{\mu \times \mu}  &  & G\times \cN\ar[ld]_{(g,x) \mapsto (x,\Ad^*(g^{-1})x) \quad \quad } \\
+  & \cN \times \cN  \ar[d]^{res} & \\
+  & \fh_1^* \times \fh_2^* &
+ %  &  &
+}
+$$
+
+\myP
+Passing to the fiber of $0\in \fh_1^* \times \fh_2^*$ we get:
+\myP
+$$
+\xymatrixcolsep{5pc}
+\xymatrix{
+ L_1 \times L_2 \ar@{->>}[rd]  &  & S\ar[ld]\\
+  & \cN_{\fh_1} \times \cN_{\fh_2}  &
+ }
+$$
+
+%\begin{equation}\label{eq:fiberdiag}
+%\xymatrixcolsep{5pc}
+%\xymatrix{
+% L_1 \times L_2 \ar@{->>}[rd]^{\mu'}  &  \\
+%  & \cN_{\fh_1} \times \cN_{\fh_2}  \\
+% S\ar[ru]^{\alpha'}  &
+%}
+%\end{equation}
+Where ${\cN}_{\fh_i}:=\cN \cap \fh_i^{\bot} \text{ and } L_i:=\{ (B,X) \in T^*\BB \, \vert \, X \in \fh_i^{\bot} \} \myP= \bigcup_{x\in \cB} CN_{H_i x,x}^\cB $.
+%\begin{itemize}
+%\myIt ${\cN}_{\fh_i}:=\cN \cap \fh_i^{\bot}$
+% \myIt $L_i:=\{ (B,X) \in T^*\BB \, \vert \, X \in \fh_i^{\bot} \} \myP= \bigcup_{x\in \cB} CN_{H_i x,x}^\cB $.% is the union of the conormal bundles to the orbits of $H_i$ in $\BB$.
+%\end{itemize}
+
+\myP
+The estimate on $\dim S$ follows from the Stenberg theorem and:
+$$\dim L_i=\dim \cB$$}
+\end{frame}
+
+
+\end{document}
+

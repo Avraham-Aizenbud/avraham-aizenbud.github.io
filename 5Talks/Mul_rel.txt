@@ -1,0 +1,6 @@
+Title: Multiplicities in relative representation theory
+
+Abstract:
+The study of multiplicities is a central question in abstract harmonic analysis. I will present this
+question in various settings, and introduce a central conjecture about the boundedness of
+multiplicities. If time allows, I will present several recent results regarding this conjecture

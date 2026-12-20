@@ -1,0 +1,555 @@
+%
+% Beamer presentation based on:
+% "Push-Forward of Smooth Measures and Strong Thom Stratifications"
+%
+
+\documentclass{beamer}
+
+
+% ==== STYLE & PACKAGES (mirroring your example) ====
+
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{wrapfig}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{tikz-cd}
+\usetikzlibrary{arrows,arrows.meta}
+\usepackage[all]{xy}
+\usepackage{times}
+\usepackage{ulem}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{subcaption}
+
+\mode<presentation>
+{
+  \usetheme{Warsaw}
+  
+}
+\setbeamertemplate{headline}{}
+
+\setbeamertemplate{navigation symbols}{}
+
+% Frame numbers in the footer, like your template trick
+\expandafter\def\expandafter\insertshorttitle\expandafter{%
+  \insertshorttitle\hfill%
+  \insertframenumber\,/\,\inserttotalframenumber}
+
+% ==== THEOREM-LIKE ENVIRONMENTS WITH COLORS (copied style) ====
+
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{proposition}{Proposition}
+\newtheorem*{defn}{Definition}
+\newtheorem*{observation}{Observation}
+\newtheorem*{remark}{Remark}
+\newtheorem*{question}{Question}
+\newtheorem*{goal}{Goal}
+\newtheorem*{cor}{Corollary}
+%\newtheorem*{example}{Example} % needed for \begin{example} ... \end{example}
+
+% Definition block: violet
+\AtBeginEnvironment{defn}{%
+  \setbeamercolor{block title}{use=example text,fg=white,bg=violet!75!black}
+  \setbeamercolor{block body}{parent=normal text,use=block title example,bg=violet!10}
+}
+
+% Observation / Question: yellow
+\AtBeginEnvironment{observation}{%
+  \setbeamercolor{block title}{use=example text,fg=black,bg=yellow}
+  \setbeamercolor{block body}{parent=normal text,use=block title example,bg=yellow!10}
+}
+\AtBeginEnvironment{question}{%
+  \setbeamercolor{block title}{use=example text,fg=black,bg=yellow}
+  \setbeamercolor{block body}{parent=normal text,use=block title example,bg=yellow!10}
+}
+
+% Goal: red
+\AtBeginEnvironment{goal}{%
+  \setbeamercolor{block title}{use=example text,fg=white,bg=red!75!black}
+  \setbeamercolor{block body}{parent=normal text,use=block title example,bg=red!10}
+}
+
+% Proof: orange
+\AtBeginEnvironment{proof}{%
+  \setbeamercolor{block title}{use=example text,fg=white,bg=orange!75!black}
+  \setbeamercolor{block body}{parent=normal text,use=block title example,bg=orange!10}
+}
+
+% ==== SHORTCUTS (from your style) ====
+
+\newcommand{\myFT}[1]{\frametitle{#1}}
+\newcommand{\myTP}{\titlepage}
+\newcommand{\myTPSE}{\thispagestyle{empty}}
+\newcommand{\myP}{\pause}
+%\newcommand{\myP}{}
+\newcommand{\myIt}{\myP \item}
+
+% Some standard macros (similar to your example)
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+
+\newcommand{\im}{\mathrm{Im}}
+\newcommand{\Spec}{\mathrm{Spec}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Mc}{\mathcal M_c}
+\newcommand{\Mcinf}{\mathcal M_c^\infty}
+\newcommand{\Bphi}{\mathfrak B_\varphi}
+\newcommand{\TstarX}{T^{*}X}
+\newcommand{\TxX}{T_x X}
+\newcommand{\cM}{\mathcal M}
+
+
+% ==== TITLE INFO ====
+
+\title[Push-Forward of Measures]{Push-Forward of Smooth Measures\\ and Strong Thom Stratifications}
+\author[Aizenbud--Avni--Carmeli]{Joint work of\\ A.\ Aizenbud, N.\ Avni, and S.\ Carmeli}
+\institute{}
+\date{}
+
+% =====================================================
+\begin{document}
+
+% ---- Title frame ----
+\begin{frame}
+  \myTP
+\end{frame}
+
+% ---- Outline ----
+%\begin{frame}
+  %\myFT{Outline}
+  %\tableofcontents
+%\end{frame}
+
+% =====================================================
+\section{Motivation and Setup}
+
+% ---- Setup: push-forward of measures ----
+\begin{frame}
+  \myFT{Setup: Push-Forward of Smooth Measures}
+
+  Let $F$ be a $p$-adic field.
+
+  \begin{itemize}
+    \myIt $X, Y$ smooth algebraic varieties over $F$.
+    \myIt A morphism $\varphi : X \to Y$.
+    \myIt On $X(F)$ we consider compactly supported {smooth} measures:
+      \[
+        \Mcinf(X(F)) \subset \Mc(X(F)).
+      \]
+    \myIt Push-forward gives a map
+      \[
+        \varphi_* : \Mcinf(X(F)) \to \Mc(Y(F)).
+      \]
+    \myIt The image $\varphi_*(\Mcinf(X(F)))$ is a module over
+      $C_c^\infty(Y(F))$
+      \myIt By [BZ] we can consider it as a sheaf over $Y(F)$
+      \myIt
+      We can look at its stalk $\varphi_*(\Mcinf(X(F)))_y$ at $y \in Y(F)$.
+  \end{itemize}
+
+\end{frame}
+
+% ---- Main question ----
+\begin{frame}
+  \myFT{Questions}
+\begin{question}
+What is the relation between 
+  $\varphi_*(\Mcinf(X(F)))$
+  and the algebro-geometric properties of $\varphi$?
+\end{question}
+\myP
+This question has 2 aspects:
+\begin{enumerate}
+    \myIt the (worst) individual elements of $\varphi_*(\Mcinf(X(F)))$
+    \myIt the collective behavior of $\varphi_*(\Mcinf(X(F)))$
+\end{enumerate}
+\myP We will concentrate on the second one:
+  \begin{question}
+    When are the stalks
+    \[
+      \big(\varphi_*\Mcinf(X(F))\big)_y
+    \]
+    finite-dimensional (over $\C$) for all $y \in Y(F)$?
+  \end{question}
+
+\end{frame}
+
+% ---- Example: Shalika germs ----
+\begin{frame}
+  \myFT{Example: Shalika Germs}
+
+  \begin{example}
+      
+    Let $G$ be a reductive algebraic group over $F$, with Lie algebra $\mathfrak{g}$.
+    Consider the quotient map
+    \[
+      p : \mathfrak{g} \longrightarrow \mathfrak{g} // G.
+    \]
+  \end{example}
+
+  \begin{itemize}
+    \myIt The theory of Shalika germs implies:
+      the stalk of $p_*(\Mc^\infty(\mathfrak{g}(F)))$ at $0$ is finite-dimensional.
+    \myIt A similar phenomenon holds for $\varphi : X \to X//G$ when $G$ has
+      finitely many orbits on each fiber.
+      \myIt We will generalize this phenomenon to the infinitesimal setting.
+  \end{itemize}
+
+\end{frame}
+
+% =====================================================
+\section{The Geometric Criterion via $B_\varphi$ and quasitransitivity}
+
+% ---- Definition of B_\varphi ----
+\begin{frame}
+  \myFT{The Scheme $\Bphi$ and Quasitransitivity}
+\myTPSE
+  \begin{defn}[The scheme $\Bphi$]
+    Let $\varphi : X \to Y$ be as above. Let
+    \[
+      D\varphi : \mathcal T_X \to \varphi^{*}(\mathcal T_Y)
+    \]
+    be the differential, and let $\im(D\varphi)$ be its image sheaf.
+    Define
+    \[
+      \Bphi := \Spec_X\big(\Sym(\im(D\varphi))\big).
+    \]
+  \end{defn}
+
+  \begin{itemize}
+    \myIt There is a canonical embedding $\Bphi \hookrightarrow \TstarX$.
+    \myIt Let $\Pi_{\Bphi} : \Bphi \to X$ be the structure map.
+    %\myIt Intuitively, $\Bphi$ encodes covectors “coming from” the
+    %  image of $D\varphi$.
+  \end{itemize}
+  \myP
+  \begin{defn}[Quasi-transitive morphism]
+    A morphism $\varphi : X \to Y$ of smooth varieties is
+    \emph{quasi-transitive} if, for every $y \in Y$,
+    \[
+      \dim \big( (\varphi \circ \Pi_{\Bphi})^{-1}(y) \big)
+      \;\le\; \dim X,
+    \]
+    \myP
+  for each component.
+  \end{defn}
+
+\end{frame}
+
+
+
+\begin{frame}
+  \myFT{First main result}
+%\myTPSE
+  \begin{theorem*}[A., Avni, Carmeli]
+    Let $\varphi : X \to Y$ be a quasi-transitive morphism of smooth
+    algebraic varieties over a $p$-adic field $F$. Then there exists
+    an integer $N(\varphi)$ such that for every $y \in Y(F)$,
+    \[
+      \dim \big(\varphi_*\Mcinf(X(F))\big)_y < N(\varphi).
+    \]
+    In particular, every stalk is finite-dimensional.
+  \end{theorem*}
+\myP
+\begin{proof}[Wrong idea of proof]
+\begin{enumerate}
+    \myIt Quasitransitivity $\Rightarrow$ many vector fields in $\ker(D\varphi)$
+    
+    \myIt exponentiate the fields to get local automorphisms
+    \myIt Use Shalika-like argument
+\end{enumerate}   
+\end{proof}
+\myP 
+Step 3 does not work. Non-archimedean exponentiation is too local.
+\end{frame}
+
+%\section{Open Questions and Further Directions}
+
+% ---- M-finite morphisms ----
+
+
+% ---- Vertically extendable vectors & B_phi ----
+\begin{frame}
+  \myFT{Vertically Extendable Vectors and $\Bphi$}
+
+  \begin{defn}
+  \begin{itemize}
+      \myIt $\mathcal T_\varphi:=\ker(D\varphi)$ -- vertical vector fields
+        \myIt         
+    $v \in T_x X$ is \emph{vertically extendable} if
+    there is an open neighborhood $U$ of $x$ and a vector field
+    $\xi \in \mathcal T_\varphi(U)$ such that $\xi(x) = v$.
+    \end{itemize}
+  \end{defn}
+\myP
+  \begin{proposition}
+    For each $x \in X$, the fiber $\Bphi|_x \subset T_x^{*}X$ is the
+    annihilator of the space of vertically extendable vectors at $x$.
+  \end{proposition}
+  \myP
+      “many” vertically extendable vectors $\Longleftrightarrow$
+      quasi-transitivity
+  
+\end{frame}
+
+
+% ---- Strong Thom stratifications (informal) ----
+\begin{frame}
+  \myFT{The Second main result}  
+  \myTPSE
+  \begin{defn}[strong Thom stratification]
+    A \emph{strong Thom stratification} of $\varphi$ is a stratification of $X$ and $Y$ by smooth strata s.t.:
+    \begin{itemize}
+      \myIt For each stratum $S \subset X$, the image $\varphi(S)$ is a stratum
+        and $\varphi|_S : S \to \varphi(S)$ is smooth.
+      \myIt For any 
+      \begin{itemize}
+          \myIt stratum $S\subset X$
+          \myIt point $x\in S$
+          \myIt vector $v\in Ker D_x(\varphi|_S)$ 
+      \end{itemize}
+      \myP
+      There exists (locally) a vector field $\xi \in \mathcal T_\varphi$ tangent to all the strata that extends $v$.
+    \end{itemize}
+  \end{defn}
+  \myP
+\begin{theorem*}[A., Avni, Carmeli]
+    Let $\varphi : X \to Y$ be a morphism of smooth varieties over a
+    field of characteristic $0$. Then TFAE:
+    \begin{itemize}
+        \myIt $\varphi$ { is quasi-transitive}
+        \myIt $\varphi$  { admits a strong Thom stratification.}
+    \end{itemize}
+
+  \end{theorem*}
+
+
+\end{frame}
+
+
+\begin{frame}
+  \myFT{$\mathcal M$-Finite Morphisms}
+\myTPSE
+\myP
+  \begin{defn}[$\mathcal M$-finite]
+    Let $K$ be a finitely generated field of characteristic $0$, and
+    $\varphi : X \to Y$ a morphism of smooth $K$-varieties.
+    We say $\varphi$ is \emph{$\mathcal M$-finite} if for every embedding
+    $K \hookrightarrow F$ into a $p$-adic and every
+    $y \in Y(F)$, the stalk $\big(\varphi_*\Mcinf(X(F))\big)_y$ is
+    finite-dimensional.
+  \end{defn}
+  \myP
+quasi-transitive $\Rightarrow$ $\mathcal M$-finite $\Rightarrow$ flat. \myP but not vice versa.
+  \myP
+  \begin{question}
+    Is $\mathcal M$-finiteness a thing (from algebraic geometry)?
+    \begin{itemize}
+        \myIt Do we really have to range over all embeddings into local fields, or just a sequence of embeddings covering $\bar K$?
+        \myIt Is the $\cM$-finite locus of a (flat) family of morphisms constructible?
+    \end{itemize}
+  \end{question}
+  \myP
+\begin{remark}
+    Quasi-transitivity is not stable under flat deformations of morphisms.
+\end{remark}
+\end{frame}
+
+% ---- Questions 1.5, 1.6, 1.7 ----
+\begin{frame}
+  \myFT{More Questions}
+\myTPSE
+  \begin{question}  Is $\cM$-finiteness stable under smooth deformations of morphisms?
+  \end{question}
+    \myP
+
+\begin{remark}
+\begin{itemize}
+    \item 
+Iterated self convolution does not make a morphism $\cM$-finite nor quasi-transitive.
+\item High strength morphism does not have to be $\cM$-finite or quasi-transitive in contrast to the Ananyan--Hochster principle.
+\end{itemize}
+\end{remark}
+  \myP
+
+  \begin{question}
+  \begin{itemize}
+      \myIt 
+    Is $\cM$-finiteness equivalent to the existence of a stratification
+    satisfying Thom’s condition $A_\varphi$?
+\myIt
+Is $\cM$-finiteness equivalent to having a theory of nearby cycles?
+  \end{itemize}
+  \end{question}
+
+\end{frame}
+
+
+\section{Constructing Strong Thom Stratifications}
+
+% ---- Vertically extendable & coarse stratifications ----
+\begin{frame}
+  \myFT{Vertically Extendable and Coarse Stratifications}
+
+  
+  \begin{defn}
+    A stratification is 
+    \begin{itemize}
+        \myIt
+    \emph{vertically extendable} if every 
+     vector tangent to the fiber and the stratum is
+    vertically extendable.
+        \myIt
+  
+    A stratification is \emph{coarse} if every  vector field in $\mathcal T_\varphi$  is
+     tangent to all strata.
+    \end{itemize}
+  \end{defn}
+\begin{itemize}
+    \myIt If a stratification is both vertically extendable and coarse, then
+    it is a strong Thom stratification.
+\myIt
+A stratification is vertically extendable iff
+\begin{equation*}\label{eq:intro.inc_2}
+\Bphi\subset\bigcup_{y\in Y}\bigcup_{i} CN^X_{X_i \cap \varphi^{-1}(y)},  
+\end{equation*}
+
+\myIt
+A stratification is coarse iff:
+\begin{equation*}\label{eq:intro.inc_1}
+\Bphi\supset\bigcup_{y\in Y}\bigcup_{i} CN^X_{X_i \cap \varphi^{-1}(y)}.
+\end{equation*}
+
+\end{itemize}
+
+\end{frame}
+
+% ---- Using B_\varphi to control stratifications ----
+\begin{frame}
+  \myFT{From quasitransitivity to Strong Thom Stratifications}
+
+  \begin{itemize}
+    \myIt We construct ``functorial'' stratification s.t.
+\begin{itemize}
+        \myIt $\varphi$ restricts to a smooth map on each stratum.
+        \myIt The sheaf $\im(D\varphi)$ has constant rank along strata.
+      \end{itemize}
+
+
+        \myIt We deduce from the functoriality that the stratification is coarse.
+    \myIt If $\varphi$ is quasi-transitive, dimension counts imply that
+      this stratification is also vertically extendable.  
+      \myIt We deduce the strong Thom condition.
+      \end{itemize}
+
+\end{frame}
+
+% =====================================================
+\section{Local Structure Theorem (Theorem C)}
+
+% ---- Local structure theorem statement ----
+\begin{frame}
+  \myFT{Local Structure of Strongly Thom-Stratified Maps}
+  \myP
+
+  \begin{theorem*}[A., Avni, Carmeli]
+    Let $\varphi : X \to Y$ be strongly Thom-stratified, and let
+    $S \subset X$ be a closed stratum with
+    \[
+      \dim\big(\varphi^{-1}(\varphi(x)) \cap S\big) > 0
+    \]
+    for some $x \in S$.\myP
+    
+    Then there exists a Nisnevich neighborhood $\tilde X$ of $x$ and a
+    factorization
+    \[
+      \varphi|_{\tilde X} : \tilde X
+        \xrightarrow{\;\pi\;} Z
+        \xrightarrow{\;\tilde \varphi\;} Y
+    \]
+    such that:
+    \begin{itemize}
+      \myIt $\pi$ is a surjective submersion.
+      \myIt $\dim Z < \dim X$.
+      \myIt $\tilde \varphi$ is quasi-transitive.
+    \end{itemize}
+  \end{theorem*}
+
+\end{frame}
+
+% ---- Idea of the proof of Theorem C ----
+\begin{frame}
+  \myFT{Idea of the proof of local structure theorem}
+  \begin{proof}[Formal version]
+  \begin{itemize}
+    \myIt Find a transversal $Z$ to $S \cap \varphi^{-1}(\varphi(x))$.
+    \myIt Lift $T_x(S \cap \varphi^{-1}(\varphi(x)))$ to (local) vector fields in $\mathcal T_\varphi$ tangent to the strata.
+    \myIt Exponentiate it to a formal action of $S\cap \varphi^{-1}(\varphi(x))$ on $X$. 
+    \myIt This gives a formal identification of $Z\times S \cap \varphi^{-1}(\varphi(x))$ with $X$.
+    \myIt This gives a formal solution $
+      \varphi|_{\hat X_x} : \hat X_x
+        \xrightarrow{\;\pi\;} Z
+        \xrightarrow{\;\tilde \varphi\;} Y    $
+  \end{itemize}
+\end{proof}
+\myP
+  \begin{proof}[Nisnevich version]
+  \begin{itemize}
+    \myIt Reformulate the statement as existence of a section 
+    $\tilde X\to X\times_Y Z$
+    \myIt Use Artin approximation theorem to reduce it to existence of a section $\hat X_x\to X\times_Y Z$
+    
+  \end{itemize}
+
+
+\end{proof}
+
+
+
+\end{frame}
+
+
+% ---- Sketch of the proof of Theorem 5.2 ----
+\begin{frame}
+  \myFT{Proof of the finiteness}
+
+  \begin{itemize}
+    \myIt Fix a strong Thom stratification of $\varphi$.
+    \myIt Induct on:
+      \begin{itemize}
+        \myIt the dimension of $X$,
+        \myIt the number of strata.
+      \end{itemize}
+    \myIt Case 1: There is a stratum $S$ where the fibers
+      $\varphi^{-1}(\varphi(x)) \cap S$ are $0$-dimensional.
+    \myIt Case 2: For a closed stratum $S$ we have
+      $\dim(\varphi|_S) > 0$.
+  \end{itemize}
+
+\end{frame}
+
+
+% ---- End / summary ----
+\begin{frame}
+  \myFT{Summary}
+
+  \begin{itemize}
+    \myIt $\Bphi$ controls vertically extendable vectors
+    \myIt quasi-transitivity implies that the greedy stratification is strong Thom.
+    \myIt Slice to a stratum in a fiber of a strong Thom stratification admits a Nisnevich-local projection to it.
+    \myIt This enables dimension reduction.
+  \end{itemize}
+
+  \myP
+  \begin{center}
+    \Large Thank you very much!
+  \end{center}
+
+\end{frame}
+
+\end{document}

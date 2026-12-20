@@ -1,0 +1,4 @@
+title: Bounds on multiplicities of symmetric pairs of (pro-) finite groups 
+
+Abstract: 
+I'll talk about a recent result, joint with Nir Avni, about uniform bounds on multiplicities of irreducible representations inside symmetric spaces like GL_n(\Z_p)/O_n(\Z_p). The bound that we obtain is uniform in p.

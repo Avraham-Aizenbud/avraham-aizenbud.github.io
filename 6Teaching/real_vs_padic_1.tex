@@ -1,0 +1,513 @@
+\documentclass{beamer}
+% $Header: /cvsroot/latex-beamer/latex-beamer/solutions/generic-talks/generic-ornate-15min-45min.en.tex,v 1.4 2004/10/07 20:53:08 tantau Exp $
+ %\texhash
+
+% This file is a solution template for:
+
+% - Giving a talk on some subject.
+% - The talk is between 15min and 45min long.
+% - Style is ornate.
+
+
+
+% Copyright 2004 by Till Tantau <tantau@users.sourceforge.net>.
+%
+% In principle, this file can be redistributed and/or modified under
+% the terms of the GNU Public License, version 2.
+%
+% However, this file is supposed to be a template to be modified
+% for your own needs. For this reason, if you use this file as a
+% template and not specifically distribute it as part of a another
+% package/program, I grant the extra permission to freely copy and
+% modify this file as you see fit and even to delete this copyright
+% notice.
+
+
+\mode<presentation>
+{
+  \usetheme{Warsaw}
+  %\usetheme{CambridgeUS}
+  % or ...
+  % or whatever (possibly just delete it)
+  %\setbeamercovered{invisible}
+}
+%\addtobeamertemplate{footline}{%
+%    \vskip1pt%
+%    \setbeamertemplate{footline}[page number]%
+%    \setbeamercolor{page number in head/foot}{use=headline,fg=headline.fg,bg=headline.bg}
+%    \usebeamertemplate{footline}%
+%}
+
+
+\expandafter\def\expandafter\insertshorttitle\expandafter{%
+  \insertshorttitle\hfill%
+  \insertframenumber\,/\,\inserttotalframenumber}
+
+
+%\addtobeamertemplate{footline}[frame number]
+%\usetheme{Boadilla}
+
+
+\usepackage[english]{babel}
+\usepackage[final]{pdfpages}
+
+% or whatever
+
+\usepackage[latin1]{inputenc}
+% or whatever
+%\usepackage[all]{xy}
+\usepackage{xypic}
+\usepackage{times}
+\usepackage{ulem}
+\usepackage[T1]{fontenc}
+% Or whatever. Note that the encoding and the font should match. If T1
+% does not look nice, try deleting the line with the fontenc.
+%\newtheorem{theorem*}{Theorem}
+%\newtheorem*{lemma}{Lemma}
+%\newtheorem{theoremn}[section]{Theorem}
+\newtheorem*{proposition}{Proposition}
+\newtheorem*{keylemma}{Key Lemma}
+\newtheorem*{keylem}{Key Lemma}
+\newtheorem*{remark}{Remark}
+\newtheorem*{question}{Question}
+\newtheorem*{Task}{Task}
+\newtheorem*{cor}{Corollary}
+\newtheorem*{thm}{Theorem}
+
+
+%\newtheorem*{example}{Example}
+\newtheorem*{exercise}{Exercise}
+%\newtheorem*{theorem}{Theorem}
+%\newtheorem*{definition}{Definition}
+\newtheorem*{notation}{Notation}
+%\newtheorem*{result}{Result}
+%\newtheorem*{property}{}
+%\newtheorem*{corollary}{Corollary}
+%\newtheorem*{construction}{Construction}
+%\newtheorem*{case}{Case}
+\newtheorem*{conjecture}{Conjecture}
+\newtheorem*{setting}{Setting}
+\newtheorem*{flowchart}{Flowchart}
+
+\newcommand{\R}{{\mathbb R}}
+\newcommand{\F}{{\mathbb F}}
+\newcommand{\C}{{\mathbb C}}
+%\newcommand{\Dist}{{\mathcal{D}}}
+\newcommand{\Dist}{\Sc^*}
+
+\newcommand{\Q}{{\mathbb Q}}
+\newcommand{\Z}{{\mathbb Z}}
+\newcommand{\Sc}{{\mathcal S}}
+\newcommand{\Fre}{{Fr\'{e}chet \,}}
+\newcommand{\Fou}{\mathcal F}
+\newcommand{\cM}{{\mathcal M}}
+
+
+\newcommand{\Matrix}[4]{ \left( \begin{array}{cc}  #1 & #2 \\  #3 & #4 \\ \end{array} \right) }
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\abs}[1]{\left\vert#1\right\vert}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\Cat}[1]{ {\mathfrak #1} }
+\newcommand{\Lie}[1]{ {\mathfrak #1} }
+\newcommand{\filt}[1]{ {\mathcal #1} }
+\newcommand{\scheme}[1]{\underline{ \mathbf{#1}}}
+\newcommand{\alg}[1]{\mathbf{#1}}
+\newcommand{\mc}[1]{\mathcal #1}
+\newcommand{\Hom}{ {\mbox{Hom}} }
+\newcommand{\Ext}{ {\mbox{Ext}} }
+\newcommand{\Ind}{ {\mbox{Ind}} }
+% \newcommand{\proof}{ {\sc Proof:} }
+% \newcommand{\qed}{\begin{flushright}Q.E.D \end{flushright}}
+\newcommand{\nats}{\mathbb N}
+\newcommand{\ints}{\mathbb Z}
+\newcommand{\rats}{\mathbb Q}
+\newcommand{\reals}{\mathbb R}
+\newcommand{\complex}{\mathbb C}
+\newcommand{\quats}{\mathbb H}
+\newcommand{\octs}{\mathbb O}
+\newcommand{\hecke}{\mathcal H}
+\newcommand{\fourier}{\mathcal F}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Gp}{\mathbb G}
+\newcommand{\adeles}{\mathbb A}
+%\newcommand{\eps}{\varepsilon}
+\newcommand{\To}{\longrightarrow}
+\newcommand{\BX}{\mathbf{B}(X)}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\DOP}{\mathbb{D}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Schwarz}{\mathcal{S}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\ZU}{\mathcal{Z}}
+\newcommand{\e}{\textbf{e}}
+\newcommand{\Orb}{\mathcal{O}}
+\newcommand{\Period}{\mathcal{P}}
+\newcommand{\isom}{\cong}
+\newcommand{\gK}{( \Lie{g}_\complex, K)}
+\newcommand{\J}{\mathcal J}
+\newcommand{\g}{{\mathfrak{g}}}
+\newcommand{\N}{{\mathcal N}}
+\newcommand{\h}{{\mathfrak{h}}}
+
+
+
+
+\newcommand{\speh}{\operatorname{Speh}}
+\newcommand{\aaa}{\mathfrak{a}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\mix}{\mathcal{M}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\www}{\mathfrak{W}}
+\newcommand{\ob}{\operatorname{ ob}}
+\newcommand{\bes}{\mathfrak{B}}
+\newcommand{\eisen}{\mathcal{E}}
+\newcommand{\rest}{\lvert}
+\newcommand{\sg}{\mathfrak{S}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\disc}{\Delta}
+\newcommand{\modulus}{\delta}
+\newcommand{\I}{\mathbb{I}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Ht}{H}
+\newcommand{\diff}{\mathfrak{d}}
+\newcommand{\triv}{{\bf 1}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\inv}{\operatorname{inv}}
+%\newcommand{\Ind}{\operatorname{Ind}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\match}[1]{\mathop{\leftrightarrow}\limits^{#1}}
+\newcommand{\der}[1]{\mathfrak{D}^{(#1)}}
+%\newcommand{\abs}[1]{\left|{#1}\right|}
+%\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\sprod}[2]{\left\langle#1,#2\right\rangle}
+
+
+\newcommand{\ff}{\mathbb{F}}
+\newcommand{\bbc}{\mathbb{C}}
+\newcommand{\bc}{\operatorname{bc}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\uu}{\mathcal{U}}
+%\newcommand{\hecke}{\mathcal{H}}
+\newcommand{\pp}{\mathcal{P}}
+\newcommand{\oo}{\mathcal{O}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\sss}{\mathcal{S}}
+\newcommand{\ww}{\mathcal{W}}
+\newcommand{\bb}{\mathcal{B}}
+\newcommand{\ii}{\mathcal{I}}
+\newcommand{\ccc}{\mathcal{C}}
+\newcommand{\nm}{\operatorname{Nm}}
+\newcommand{\bs}{\backslash}
+%\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\kk}{\mathfrak{K}}
+\newcommand{\zz}{\mathbb{Z}}
+\newcommand{\nn}{\mathbb{N}}
+\newcommand{\cc}{\mathbb{C}}
+\newcommand{\qq}{\mathbb{Q}}
+\newcommand{\rr}{\mathbb{R}}
+\newcommand{\aut}{\mathcal{A}}
+\newcommand{\Supp}{\mathrm{Supp}}
+%\newcommand{\g}{{\mathfrak{g}}}
+\newcommand{\proofend}{\hfill$\Box$\smallskip}
+\definecolor{DarkGreen}{rgb}{0,0.5,0}
+\newcommand{\Rami}[1]{{\color{red}{#1}}}
+
+
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\p}{\mathfrak{p}}
+\newcommand{\fv}{\mathfrak{v}}
+%\newcommand{\u}{\mathfrak{u}}
+\newcommand{\fu}{\mathfrak{u}}
+\newcommand{\cV}{\mathcal{V}}
+
+%\newcommand{\A}{\mathbb{A}}
+%\title % (optional, use only with long paper titles)
+%{Fourier transform of algebraic measures}
+%
+%%\subtitle
+%%{$F$ a $p$-adic field} % (optional)
+%
+\author % (optional, use only with lots of authors)
+{A. Aizenbud}
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+
+\institute[Weizmann Institute of Science] % (optional, but mostly needed)
+{Weizmann Institute of Science}
+% - Use the \inst command only if there are several affiliations.
+% - Keep it simple, no one is interested in your street address.
+
+\date[] % (optional%{August 14, 2008}
+
+%\subject{}
+% This is only inserted into the PDF information catalog. Can be left
+% out.
+
+
+
+% If you have a file called "university-logo-filename.xxx", where xxx
+% is a graphic format that can be processed by latex or pdflatex,
+% resp., then you can add a logo as follows:
+%
+%\pgfdeclareimage[height=0.5cm]{fiatslug}{fiatslug}
+%\logo{\pgfuseimage{fiatslug}}
+
+
+
+% Delete this, if you do not want the table of contents to pop up at
+% the beginning of each subsection:
+%\AtBeginSubsection[]
+%{
+%  \begin{frame}<beamer>
+%    \frametitle{Outline}
+%    \tableofcontents[currentsection,currentsubsection]
+%  \end{frame}
+%}
+
+
+% If you wish to uncover everything in a step-wise fashion, uncomment
+% the following command:
+
+%\beamerdefaultoverlayspecification{<+->}
+
+
+
+
+%\newcommand{\myFT}[1]{\textbf{#1}\\}
+
+
+%\newcommand{\myF}[1]{\section{#1}\\}
+%\newcommand{\myF}[1]{\newpage \textbf{#1}\\}
+%\newcommand{\myP}{}
+%\newcommand{\myD}{\begin{document}}
+%\newcommand{\myED}{\end{document}}
+%\newcommand{\myTP}{\maketitle}
+
+
+%newcommand{\myF}[1]{\end{frame}\begin{frame} \frametitel{#1} }
+\newcommand{\myFT}[1]{ \frametitle{#1} }
+%\newcommand{\myD}{\begin{document} \begin{frame} }
+%\newcommand{\myED}{\end{frame}\end{document}}
+\newcommand{\myTP}{\titlepage}
+\newcommand{\myTPSE}{\thispagestyle{empty}}
+
+
+\newcommand{\myIt}{\myP \item}
+
+
+\newcommand{\FRS}{FRS }
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\deff}{\mathrm{Def}}
+\newcommand{\cha}{\mathrm{Char}}
+\newcommand{\Deff}{\mathrm{Def}}
+\newcommand{\Cha}{\mathrm{Char}}
+\newcommand{\irr}{\mathrm{irr}}
+\usepackage{graphicx}
+\renewcommand{\A}{\mathbb{A}}
+\renewcommand{\N}{\mathbb{N}}
+\newcommand{\fz}{\mathfrak{z}}
+
+
+\newcommand{\myP}{\pause}
+\newcommand{\com}[1]{}
+\newcommand{\opt}[1]{{#1}}
+
+%\renewcommand{\myP}{}
+%\renewcommand{\com}[1]{\small{\color{red}{#1}}}
+%\renewcommand{\opt}[1]{}
+
+
+\title % (optional, use only with long paper titles)
+[Decimal representation, Cantor set and p-adic numbers.]
+{Decimal representation, Cantor set, p-adic numbers and Ostrowski Theorem.}
+%
+%%\subtitle
+%%{$F$ a $p$-adic field} % (optional)
+%
+%\author % (optional, use only with lots of authors)
+%{A. Aizenbud}
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+
+%\institute[Massachusetts Institute of Technology] % (optional, but mostly needed)
+%{Massachusetts Institute of Technology}
+
+%\myD
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\begin{document}
+
+
+\begin{frame}
+\myTP
+%\center{Joint with: Dmitry Gourevitch}
+
+$ $
+
+$ $
+
+\center{\url{http://www.wisdom.weizmann.ac.il/~aizenr}}
+
+\end{frame}
+\begin{frame}
+\myFT{Approaches to the real numbers}
+%\myP
+\begin{itemize}
+\myIt axiomatic approach
+\myIt Cauchy sequences
+\myIt Dedekind sections
+\myIt decimal representations
+\end{itemize}
+\myP
+The last is the most elementary but have some problems:
+\begin{itemize}
+\myIt Hard to perform simple operations: \myP
+$$0.666\cdots+0.33\cdots33233\cdots=0.\cdots$$
+\myP
+\begin{center}
+but
+\end{center}
+$$0.666\cdots+0.33\cdots33433\cdots=1.\cdots$$
+\myIt Multiple representation:\myP
+$$0.9999\cdots=1.000\cdots$$
+
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\myFT{Decimal representation}
+\myP
+Decimal representation can be viewed as  a map
+$$D:\{0,\dots,9\}^\N \to [0,1].$$ \myP
+This map is
+\begin{itemize}
+\myIt Onto
+\myIt Continuous
+\myIt A topological quotient
+\end{itemize}
+\myP
+\begin{center}
+\color{red}{BUT NOT 1-1}
+\end{center}
+\myP
+{\color{blue}
+If it would be 1-1 it would be an homeomorphism.}
+\end{frame}
+
+\begin{frame}
+\myFT{The Cantor set}
+\myP
+\begin{exercise}
+$\{0,\dots,9\}^\N \cong \myP \{0,\dots,n\}^\N \cong\myP \prod F_i \cong \myP \{(0.a_1\cdots)_3|a_i\in\{0,1\}\} \myP \cong   \text{ Cantor set }$
+\end{exercise}
+%\includegraphics{729px-Cantor_set_in_seven_iterations.svg}
+\myP
+\includegraphics[width=10cm]{Cantor_set_constr.png}
+\end{frame}
+
+\begin{frame}
+\myFT{p-adic numbers}
+\myP
+\begin{definition}
+$$\Q_p=\{(\cdots a_0.a_1\cdots a_n )|a_{i}\in\{0,\dots,p-1\}\}$$
+\begin{itemize}
+\myIt $+,-,\cdot$ are  easy to define
+\end{itemize}
+\end{definition}
+\myP
+\begin{exercise}
+One can define ``$:$'' iff $p$ is prime.
+\end{exercise}
+\myP
+\begin{definition}[p-adic absolute value]
+$|p^n \cdot \frac{a}{b}|_{p}:=p^{-n}$, where $(a,p)=(b,p)=1$
+\end{definition}
+\myP
+\begin{exercise}
+Equivalent definition of $\Q_p$: Completion of $\Q$ w.r.t. $|\cdot|_p$
+\end{exercise}
+\end{frame}
+\begin{frame}
+\myFT{Absolute Value}
+\myP
+\begin{definition}[absolute value]
+\begin{itemize}
+\item absolute value on a field $F$ is a map $|\cdot|: F \to \R_{\geq 0}$ s.t.
+\begin{itemize}
+\myIt $|a|=0$ iff a=0,
+\myIt $|ab|=|a||b|$,
+\myIt $|a+b|\leq |a|+|b|$.
+\end{itemize}
+\myIt $|\cdot|_\alpha$ and
+ $|\cdot|_\beta$ are equivalent iff they define the same topology (i.e. the same notion of convergence)
+\end{itemize}
+\end{definition}
+\myP
+\begin{exercise}
+\begin{itemize}
+\myIt  $|\cdot|_\alpha$ and
+ $|\cdot|_\beta$ are equivalent iff $|\cdot|_\alpha^a=|\cdot|_\beta$
+\myIt  We have the following dichotomy
+\begin{itemize}
+\myIt Either $|\cdot|$ is Archimedean, i.e. $|\Z|$ is unbounded
+\myIt Or $|\cdot|$ is non-Archimedean, i.e. $|a+b|\leq \max(|a|,|b|)$.
+\end{itemize}
+\myIt Show that if $|\cdot|$  is non-Archimedean then $|\cdot|^a$ is also a (non-Archimedean) absolute value
+\end{itemize}
+\end{exercise}
+\end{frame}
+
+
+\begin{frame}
+\myFT{Ostrowski Theorem}
+\myP
+\begin{theorem}[Ostrowski]
+the possible (up to equivalence) absolute values on $\Q$ are:
+\begin{itemize}
+\myIt Archimedean: the usual one -- $|\cdot|_\infty$.
+\myIt non-Archimedean: the p-adic ones -- $|\cdot|_p$.
+\end{itemize}
+\end{theorem}
+\myP
+\begin{exercise}
+What powers of $|\cdot|_\infty$ are  absolute value
+\end{exercise}
+\end{frame}
+
+
+\begin{frame}
+\myFT{Local Fields}
+\myP
+\begin{definition}[Local Field]
+A local field is a locally compact non-discrete topological field.
+\end{definition}
+\myP
+\begin{theorem}[Classification of Local Fields]
+The possible local fields are:
+\begin{itemize}
+\myIt positive Characteristic: $\F_q((t))$
+\myIt zero Characteristic:
+\begin{itemize}
+\myIt non-Archimedean: finite extortions of $\Q_p$
+\myIt Archimedean:
+\begin{itemize}
+\myIt $\R$
+\myIt $\C$
+\end{itemize}
+\end{itemize}
+\end{itemize}
+\end{theorem}
+\end{frame}
+\end{document}
+%\myED
+
+

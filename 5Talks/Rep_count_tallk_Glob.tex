@@ -1,0 +1,953 @@
+%
+\documentclass{beamer}
+\usepackage{pdfpages}
+% $Header: /cvsroot/latex-beamer/latex-beamer/solutions/generic-talks/generic-ornate-15min-45min.en.tex,v 1.4 2004/10/07 20:53:08 tantau Exp $
+ %\texhash
+
+% This file is a solution template for:
+
+% - Giving a talk on some subject.
+% - The talk is between 15min and 45min long.
+% - Style is ornate.
+
+
+
+% Copyright 2004 by Till Tantau <tantau@users.sourceforge.net>.
+%
+% In principle, this file can be redistributed and/or modified under
+% the terms of the GNU Public License, version 2.
+%
+% However, this file is supposed to be a template to be modified
+% for your own needs. For this reason, if you use this file as a
+% template and not specifically distribute it as part of a another
+% package/program, I grant the extra permission to freely copy and
+% modify this file as you see fit and even to delete this copyright
+% notice.
+
+
+\mode<presentation>
+{
+  \usetheme{Warsaw}
+  %\usetheme{CambridgeUS}
+  % or ...
+  % or whatever (possibly just delete it)
+  %\setbeamercovered{invisible}
+}
+%\addtobeamertemplate{footline}{%
+%    \vskip1pt%
+%    \setbeamertemplate{footline}[page number]%
+%    \setbeamercolor{page number in head/foot}{use=headline,fg=headline.fg,bg=headline.bg}
+%    \usebeamertemplate{footline}%
+%}
+
+
+\expandafter\def\expandafter\insertshorttitle\expandafter{%
+  \insertshorttitle\hfill%
+  \insertframenumber\,/\,\inserttotalframenumber}
+
+
+%\addtobeamertemplate{footline}[frame number]
+%\usetheme{Boadilla}
+
+
+\usepackage[english]{babel}
+% or whatever
+
+\usepackage[latin1]{inputenc}
+% or whatever
+%\usepackage[all]{xy}
+\usepackage{xypic}
+\usepackage{times}
+\usepackage{ulem}
+\usepackage[T1]{fontenc}
+% Or whatever. Note that the encoding and the font should match. If T1
+% does not look nice, try deleting the line with the fontenc.
+%\newtheorem{theorem*}{Theorem}
+%\newtheorem*{lemma}{Lemma}
+\newtheorem*{proposition}{Proposition}
+\newtheorem*{keylemma}{Key Lemma}
+\newtheorem*{keylem}{Key Lemma}
+\newtheorem*{remark}{Remark}
+\newtheorem*{question}{Question}
+\newtheorem*{Task}{Task}
+\newtheorem*{cor}{Corollary}
+\newtheorem*{thm}{Theorem}
+
+
+%\newtheorem*{example}{Example}
+%\newtheorem*{theorem}{Theorem}
+%\newtheorem*{definition}{Definition}
+\newtheorem*{notation}{Notation}
+%\newtheorem*{result}{Result}
+%\newtheorem*{property}{}
+%\newtheorem*{corollary}{Corollary}
+%\newtheorem*{construction}{Construction}
+%\newtheorem*{case}{Case}
+\newtheorem*{conjecture}{Conjecture}
+\newtheorem*{setting}{Setting}
+\newtheorem*{flowchart}{Flowchart}
+
+\newcommand{\R}{{\mathbb R}}
+\newcommand{\F}{{\mathbb F}}
+\newcommand{\C}{{\mathbb C}}
+%\newcommand{\Dist}{{\mathcal{D}}}
+\newcommand{\Dist}{\Sc^*}
+
+\newcommand{\Q}{{\mathbb Q}}
+\newcommand{\Z}{{\mathbb Z}}
+\newcommand{\Sc}{{\mathcal S}}
+\newcommand{\Fre}{{Fr\'{e}chet \,}}
+\newcommand{\Fou}{\mathcal F}
+\newcommand{\cM}{{\mathcal M}}
+
+
+\newcommand{\Matrix}[4]{ \left( \begin{array}{cc}  #1 & #2 \\  #3 & #4 \\ \end{array} \right) }
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\abs}[1]{\left\vert#1\right\vert}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\Cat}[1]{ {\mathfrak #1} }
+\newcommand{\Lie}[1]{ {\mathfrak #1} }
+\newcommand{\filt}[1]{ {\mathcal #1} }
+\newcommand{\scheme}[1]{\underline{ \mathbf{#1}}}
+\newcommand{\alg}[1]{\mathbf{#1}}
+\newcommand{\mc}[1]{\mathcal #1}
+\newcommand{\Hom}{ {\mbox{Hom}} }
+\newcommand{\Ext}{ {\mbox{Ext}} }
+\newcommand{\Ind}{ {\mbox{Ind}} }
+% \newcommand{\proof}{ {\sc Proof:} }
+% \newcommand{\qed}{\begin{flushright}Q.E.D \end{flushright}}
+\newcommand{\nats}{\mathbb N}
+\newcommand{\ints}{\mathbb Z}
+\newcommand{\rats}{\mathbb Q}
+\newcommand{\reals}{\mathbb R}
+\newcommand{\complex}{\mathbb C}
+\newcommand{\quats}{\mathbb H}
+\newcommand{\octs}{\mathbb O}
+\newcommand{\hecke}{\mathcal H}
+\newcommand{\fourier}{\mathcal F}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Gp}{\mathbb G}
+\newcommand{\adeles}{\mathbb A}
+%\newcommand{\eps}{\varepsilon}
+\newcommand{\To}{\longrightarrow}
+\newcommand{\BX}{\mathbf{B}(X)}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\DOP}{\mathbb{D}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Schwarz}{\mathcal{S}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\ZU}{\mathcal{Z}}
+\newcommand{\e}{\textbf{e}}
+\newcommand{\Orb}{\mathcal{O}}
+\newcommand{\Period}{\mathcal{P}}
+\newcommand{\isom}{\cong}
+\newcommand{\gK}{( \Lie{g}_\complex, K)}
+\newcommand{\J}{\mathcal J}
+\newcommand{\g}{{\mathfrak{g}}}
+\newcommand{\N}{{\mathcal N}}
+\newcommand{\h}{{\mathfrak{h}}}
+
+
+
+
+\newcommand{\speh}{\operatorname{Speh}}
+\newcommand{\aaa}{\mathfrak{a}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\mix}{\mathcal{M}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\www}{\mathfrak{W}}
+\newcommand{\ob}{\operatorname{ ob}}
+\newcommand{\bes}{\mathfrak{B}}
+\newcommand{\eisen}{\mathcal{E}}
+\newcommand{\rest}{\lvert}
+\newcommand{\sg}{\mathfrak{S}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\disc}{\Delta}
+\newcommand{\modulus}{\delta}
+\newcommand{\I}{\mathbb{I}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Ht}{H}
+\newcommand{\diff}{\mathfrak{d}}
+\newcommand{\triv}{{\bf 1}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\inv}{\operatorname{inv}}
+%\newcommand{\Ind}{\operatorname{Ind}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\match}[1]{\mathop{\leftrightarrow}\limits^{#1}}
+\newcommand{\der}[1]{\mathfrak{D}^{(#1)}}
+%\newcommand{\abs}[1]{\left|{#1}\right|}
+%\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\sprod}[2]{\left\langle#1,#2\right\rangle}
+
+
+\newcommand{\ff}{\mathbb{F}}
+\newcommand{\bbc}{\mathbb{C}}
+\newcommand{\bc}{\operatorname{bc}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\uu}{\mathcal{U}}
+%\newcommand{\hecke}{\mathcal{H}}
+\newcommand{\pp}{\mathcal{P}}
+\newcommand{\oo}{\mathcal{O}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\sss}{\mathcal{S}}
+\newcommand{\ww}{\mathcal{W}}
+\newcommand{\bb}{\mathcal{B}}
+\newcommand{\ii}{\mathcal{I}}
+\newcommand{\ccc}{\mathcal{C}}
+\newcommand{\nm}{\operatorname{Nm}}
+\newcommand{\bs}{\backslash}
+%\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\kk}{\mathfrak{K}}
+\newcommand{\zz}{\mathbb{Z}}
+\newcommand{\nn}{\mathbb{N}}
+\newcommand{\cc}{\mathbb{C}}
+\newcommand{\qq}{\mathbb{Q}}
+\newcommand{\rr}{\mathbb{R}}
+\newcommand{\aut}{\mathcal{A}}
+\newcommand{\Supp}{\mathrm{Supp}}
+%\newcommand{\g}{{\mathfrak{g}}}
+\newcommand{\proofend}{\hfill$\Box$\smallskip}
+\definecolor{DarkGreen}{rgb}{0,0.5,0}
+\newcommand{\Rami}[1]{{\color{red}{#1}}}
+
+
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\p}{\mathfrak{p}}
+\newcommand{\fv}{\mathfrak{v}}
+%\newcommand{\u}{\mathfrak{u}}
+\newcommand{\fu}{\mathfrak{u}}
+\newcommand{\cV}{\mathcal{V}}
+
+%\newcommand{\A}{\mathbb{A}}
+%\title % (optional, use only with long paper titles)
+%{Fourier transform of algebraic measures}
+%
+%%\subtitle
+%%{$F$ a $p$-adic field} % (optional)
+%
+\author % (optional, use only with lots of authors)
+{A. Aizenbud}
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+
+\institute[Weizmann Institute of Science] % (optional, but mostly needed)
+{Weizmann Institute of Science}
+% - Use the \inst command only if there are several affiliations.
+% - Keep it simple, no one is interested in your street address.
+
+\date[] % (optional)
+%{August 14, 2008}
+
+%\subject{}
+% This is only inserted into the PDF information catalog. Can be left
+% out.
+
+
+
+% If you have a file called "university-logo-filename.xxx", where xxx
+% is a graphic format that can be processed by latex or pdflatex,
+% resp., then you can add a logo as follows:
+%
+%\pgfdeclareimage[height=0.5cm]{fiatslug}{fiatslug}
+%\logo{\pgfuseimage{fiatslug}}
+
+
+
+% Delete this, if you do not want the table of contents to pop up at
+% the beginning of each subsection:
+%\AtBeginSubsection[]
+%{
+%  \begin{frame}<beamer>
+%    \frametitle{Outline}
+%    \tableofcontents[currentsection,currentsubsection]
+%  \end{frame}
+%}
+
+
+% If you wish to uncover everything in a step-wise fashion, uncomment
+% the following command:
+
+%\beamerdefaultoverlayspecification{<+->}
+
+
+
+
+%\newcommand{\myFT}[1]{\textbf{#1}\\}
+
+
+%\newcommand{\myF}[1]{\section{#1}\\}
+%\newcommand{\myF}[1]{\newpage \textbf{#1}\\}
+%\newcommand{\myP}{}
+%\newcommand{\myD}{\begin{document}}
+%\newcommand{\myED}{\end{document}}
+%\newcommand{\myTP}{\maketitle}
+
+
+%newcommand{\myF}[1]{\end{frame}\begin{frame} \frametitel{#1} }
+\newcommand{\myFT}[1]{ \frametitle{#1} }
+%\newcommand{\myD}{\begin{document} \begin{frame} }
+%\newcommand{\myED}{\end{frame}\end{document}}
+\newcommand{\myTP}{\titlepage}
+\newcommand{\myTPSE}{\thispagestyle{empty}}
+
+
+\newcommand{\myIt}{\myP \item}
+
+
+\newcommand{\FRS}{FRS }
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\deff}{\mathrm{Def}}
+\newcommand{\cha}{\mathrm{Char}}
+\newcommand{\Deff}{\mathrm{Def}}
+\newcommand{\Cha}{\mathrm{Char}}
+\newcommand{\irr}{\mathrm{irr}}
+\usepackage{graphicx}
+\renewcommand{\A}{\mathbb{A}}
+\renewcommand{\N}{\mathbb{N}}
+
+
+\newcommand{\myP}{\pause}
+\newcommand{\com}[1]{}
+\newcommand{\opt}[1]{{#1}}
+
+%\renewcommand{\myP}{}
+%\renewcommand{\com}[1]{\small{\color{red}{#1}}}
+%\renewcommand{\opt}[1]{}
+
+
+\title % (optional, use only with long paper titles)
+[Representation Count etc.]
+{Representation count of arithmetic groups, moduli spaces of local systems, and pushforward of smooth measures}
+%
+%%\subtitle
+%%{$F$ a $p$-adic field} % (optional)
+%
+\author % (optional, use only with lots of authors)
+{A. Aizenbud}
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+
+%\institute[Massachusetts Institute of Technology] % (optional, but mostly needed)
+%{Massachusetts Institute of Technology}
+
+%\myD
+\begin{document}
+
+
+\begin{frame}
+\myTP
+\center{Joint with: Nir Avni}
+
+$ $
+
+$ $
+
+\center{\url{http://www.wisdom.weizmann.ac.il/~aizenr/}}
+
+\end{frame}
+\begin{frame}
+
+\myFT{Question}
+How many irreducible representations of dimension $n$ does $SL_d(\Z)$ have?
+\myP
+\begin{definition}
+$$\zeta_{G}(s)=\sum_{\pi\in \irr G} \dim \pi ^{-s}$$
+\end{definition}
+\myP
+
+When does $\zeta_{G}(s)$ converge?
+\myP
+\begin{theorem}[A.-Avni 2014]
+%Let $G=SL_d(O_F)$, where $F$ is a non-Archimedean local field of characteristic
+% $0$
+Let $G$ be a semi-simple group defined over $\Z$ whose $\Q$-split rank is $>1$. \myP
+Then, $\zeta_{G(\Z)}(1000)$ converges.
+\end{theorem}
+
+
+
+\end{frame}
+\begin{frame}
+\thispagestyle{empty}
+%\myFT{Local to Global}
+\begin{theorem}[Bass-Milnor-Serre 1967]
+Let $d>2$
+Any irreducible representation $\pi$ of $SL_d(\Z)$ can be written as $$\pi=\pi_{fin}\otimes \pi_{alg},$$ where $\pi_{fin}$ factors through $SL_d(\Z|_n)$ and $\pi_{alg}$ extends to an algebraic representation of $SL_d(\C)$
+\end{theorem}
+\myP
+\begin{corollary}
+$\zeta_{SL_d(\Z)}=\zeta_{SL_d(\C)}\prod_p \zeta_{SL_d(\Z_p)} $
+\end{corollary}
+\myP
+\begin{corollary}
+To show that $\zeta_{G(\Z)}(s)$ converges, \myP
+enough to show that
+$\zeta_{G(\Z_p)}(s)$ converges, \myP $\zeta_{G(\C)}(s)$ and  \myP $\zeta_{G(\Z_p)}(s) \underset{p\to \infty}{\longrightarrow} 1$ fast enough.
+\end{corollary}
+\myP
+%\begin{corollary}
+For this it is enough to show that
+$\zeta_{G(\Z/p^n\Z)}(s) \underset{p\to \infty}{\longrightarrow} 1$ fast enough (uniformly on $n$).
+\myP
+
+Equivalently that
+$\zeta_{G(\Z/k\Z)}(s)$  is bounded.
+%\end{corollary}
+
+\end{frame}
+
+
+\begin{frame}
+\myFT{Frobenius Formula}
+%\thispagestyle{empty}
+\myP
+\begin{theorem}[Frobenius 1896]
+Let $H$ be a finite group. \myP Then %$\forall x\in H:$
+%$$\sum_{\pi \in irr G}\frac{\chi_\pi(g)}{\dim \pi^{?}}=\frac{\#\{(g_1,h_1,\dots %g_n,h_n) \in G^{2n}|[g_1,h_1]\cdots [g_1,h_1] =g\}}{\#G^n}$$
+\myP
+\begin{itemize}
+\myIt  $\zeta_H(2)= \sum\limits_{\pi \in \irr H}{(\dim \pi)^{2}}=\# H$
+\myIt $\zeta_H(0)=\sum\limits_{\pi \in \irr H}{(\dim \pi)^{0}}=\# (H//H)$ \myP $ =\frac{\#
+\{(g,h) \in H^{2}|[g,h]=1\}}{\#H}$
+\myIt {$\dots$}
+\myIt $\zeta_H(2n-2)=\frac{\#
+\{(g_1,h_1,\dots g_n,h_n) \in H^{2n}|[g_1,h_1]\cdots [g_n,h_n] =1\}}{\#H^{2n-1}}$
+%\myIt {$\sum \limits_{\pi \in \irr H}\frac{\chi_\pi(1)}{\dim \pi^{2n-1}}=\frac{\#
+%\{(g_1,h_1,\dots g_n,h_n) \in H^{2n}|[g_1,h_1]\cdots [g_n,h_n] =1\}}{\#H^{2n-1}}$}
+%\myIt
+%Let $x \in H$. Then
+%$\sum_{\pi \in \irr H}\frac{\chi_\pi(x)}{\dim \pi^{2n-1}}=\frac{\#
+%\{(g_1,h_1,\dots g_n,h_n) \in H^{2n}|[g_1,h_1]\cdots [g_n,h_n] =x\}}{\#H^{2n-1}}$
+\end{itemize}
+
+\end{theorem}
+\end{frame}
+\begin{frame}
+
+\myFT{Product of  commutators of random elements}
+\myP
+The convergence of $\zeta_{G(\Z)}(1000)$ is equivalent to:
+\myP
+\begin{theorem}[A.-Avni 2014]
+Let $n>500$. Then there exists a constant $c$ s.t. for any integer $k$ and $A \subset G$:
+  $$ \mathrm{Prob}([g_1,h_1]\cdots [g_n,h_n] \in A)<c \cdot \mathrm{Prob}(g \in A),$$
+for random elements $g, g_1 \dots g_n \in G(\Z|_k)$
+\end{theorem}
+
+\end{frame}
+\begin{frame}
+
+\myFT{Pushforward of smooth measures}
+\myP
+Let $\Phi_{G,n}:G^{2n} \to G$ be defined by:
+$$\Phi_{G,n}(g_1,h_1,\dots,g_n,h_n):=[g_1,h_1]\cdots [g_n,h_n].$$
+\myP
+Let $\mu$ be the Haar measure on $G(\Z_p)$.
+\myP
+The convergence of $\zeta_{G(\Z_p)}(2n-2)$ is equivalent to the the fact that $\Phi(\mu)=f\cdot \mu$ for a continuous function $f$.
+\myP
+\begin{theorem}[A.-Avni, 2013]
+%\begin{center}
+%\center
+%\endcenter
+%\left-align
+%\end{center}
+%{\center $\overset{m}{X}\overset{\phi}{\to} Y$}
+%????????????
+
+Let:
+
+{\centering $\overset{m}{X}\overset{\phi}{\to} Y$
+
+}
+s.t.
+\begin{itemize}
+\myIt $\phi$ is a flat morphism of smooth algebraic varieties over a local filed $F$, s.t. all its fibers are of rational singularities \myP (in what follows: \FRS morphism).
+\myIt $m$ is a Schwartz (i.e. compactly supported locally Haar) measure on $X(F)$.
+\end{itemize}
+\myP
+Then $\phi_*(m)$ has continuous density.
+\end{theorem}
+
+
+\end{frame}
+
+{
+\setbeamercolor{background canvas}{bg=}
+\includepdf[pages=-]{AV_3.pdf}
+}
+
+
+\begin{frame}
+\myFT{Rationality of the singularities of moduli spaces}
+\begin{theorem}[A.-Avni 2013]
+%Let $G=SL_d$.
+Let $n > 500$.
+Then $\Phi_{G, n}$ is \FRS.
+In particular, the singularities of the deformation variety $\Deff_{G,\Sigma_n}:=\Phi_{G, n}^{-1}$
+%$$\Deff_{G}=\{(g_1,h_1,\dots g_n,h_n) \in G^{2n}|[g_1,h_1]\cdots [g_1,h_1] %=1\}=Hom(\pi_1(\Sigma_n),G).$$
+are rational (and complete intersection).
+\end{theorem}
+\myP
+\begin{corollary}[A.-Avni 2013]
+The moduli spaces of $G$ local systems on a genus $n$ surface have rational singularities.
+\end{corollary}
+
+\end{frame}
+
+\begin{frame}
+%\thispagestyle{empty}
+
+\myFT{Jet schemes and rational singularities}
+\myP
+\begin{definition}
+For a scheme $X$ defined over $k$, the jet scheme $jet_n(X) $ is the natural scheme defined over $k$ s.t. $X(k[t]/t^n) \cong jet_n(X)(k)$.
+\end{definition}
+\myP
+\begin{theorem}[Mustata 2001]
+Assume that $X$ is a local complete intersection connected variety. TFAE:
+\begin{itemize}
+ \myIt $X$ is  irreducible and has rational singularities.
+ \myIt The jet schemes of $X$ are irreducible.
+\end{itemize}
+\end{theorem}
+%\begin{theorem}[A.-Avni 2014]
+%Let $X$ be as above. \myP
+%Let $n_X(p,k)=\frac{\#X(\Z/p^k\Z)}{p^{k\dim X}}$ and $m_X(p,k)=\frac{\#X(\F_{p}[t]/t^{k})}{p^{k\dim X}}$.
+%TAE:
+%\begin{itemize}
+% \myIt $X$ has rational singularities.
+% \myIt For any $k$: $\lim_{p\to \infty} n_X(p,k)=1$.
+% \myIt For any $k$: $\lim_{p\to \infty} m_X(p,k)=1$.
+%\myIt For any $p$: $n_X(p,k)$ bounded.
+%\myIt For any $p$: $m_X(p,k)$ bounded.
+%\myIt  $n_X(p,k) - 1 =O(\sqrt{p})$.  %uniformly on $k$
+%\myIt  $m_X(p,k) - 1 =O(\sqrt{p})$.  %uniformly on $k$
+%\end{itemize}
+%\end{theorem}
+
+\end{frame}
+
+\begin{frame}
+%\thispagestyle{empty}
+
+\myFT{Uniform bounds}
+\begin{theorem}[A.-Avni 2014]
+Let $X$ be a local complete intersection scheme of finite type. \myP
+Let $n_X(p,k)=\frac{\#X(\Z/p^k\Z)}{p^{k\dim X}}$ and $m_X(p,k)=\frac{\#X(\F_{p}[t]/t^{k})}{p^{k\dim X}}$.
+TFAE:
+\begin{itemize}
+ \myIt $X$ is irreducible and has rational singularities.
+ \myIt For any $k$:  $\lim_{p\to \infty} m_X(p,k)=1$.
+ \myIt For any $k$: $\lim_{p\to \infty} n_X(p,k)=1$.
+\myIt  $n_X(p,k) - 1 =O(\frac{1}{\sqrt{p}})$,  For  almost all $p$.
+\myIt  $m_X(p,k) - 1 =O(\frac{1}{\sqrt{p}})$. For  almost all $p$.
+\end{itemize}
+%
+%$ $
+%
+%$ $
+%
+%$ $
+%
+%$ $
+\end{theorem}
+
+\end{frame}
+
+%\begin{frame}[noframenumbering]
+%%\thispagestyle{empty}
+%
+%\myFT{Uniform bounds}
+%\begin{conjecture}
+%Let $X$ be a local complete intersection scheme of finit type.
+%Let $n_X(p,k)=\frac{\#X(\Z/p^k\Z)}{p^{k\dim X}}$ and $m_X(p,k)=\frac{\#X(\F_{p}[t]/t^{k})}{p^{k\dim X}}$.
+%TAE:
+%\begin{itemize}
+% \item $X$ is irreducible and has rational singularities.
+% \item For any $k$:  $\lim_{p\to \infty} m_X(p,k)=1$.
+%\item For any $k$: $\lim_{p\to \infty} n_X(p,k)=1$.
+%\item $n_X(p,k) - 1 =O(\sqrt{p})$,  For  almost all $p$.
+%\item  $m_X(p,k) - 1 =O(\sqrt{p})$. For  almost all $p$.
+%\item $X_{\bar\Q}$ is connected and, for any $p$:  $n_X(p,k)$ bounded.
+%\item  $X_{\bar\Q}$ is connected and, for almost any $p$:  $n_X(p,k)$ bounded.
+%\item  $X_{\bar\Q}$ is connected and, for almost any $p$: $m_X(p,k)$ bounded.
+%\end{itemize}
+%\end{conjecture}
+%
+%\end{frame}
+
+
+
+\begin{frame}
+\myFT{Conclusion}
+We conclude from the above results:
+ \myP
+\begin{theorem}[A.-Avni 2014]
+We have the following implications:
+\begin{itemize}
+\myIt  $\zeta_{G(\Z)}(2n-2)<\infty$.
+\item[$\Downarrow$]
+\myIt  $\zeta_{G(\Z_p)}(2n-2)<\infty$ for any $p$.
+\item[$\Updownarrow$]
+\myIt  $Def_{G,n}:=\Phi_{G,n}^{-1}(1)$ has rational singularities.
+\item[$\Downarrow$]
+\myIt  $\zeta_{G(\Z)}(2n-2+\eps)<\infty$.
+\end{itemize}
+\end{theorem}
+\myP
+All of the above happens for $n>500$.
+\end{frame}
+%
+%\begin{frame}
+%\myFT{Flowchart}
+%{\small $$  \xymatrixcolsep{0.1pc}\xymatrix{\Phi_{G,n} \text{ is FRS at } 1 & &\quad \quad \quad  \quad  \quad \quad \quad  \quad  \quad  \\
+%&  &  \\
+% & \quad \quad \quad  \quad  \quad \quad \quad  \quad  \quad \ \   &
+%  }$$}
+%\end{frame}
+%
+%\begin{frame}[noframenumbering]
+%\myFT{Flowchart}
+%{\small $$  \xymatrixcolsep{0.1pc}\xymatrix{\Phi_{G,n} \text{ is FRS at } 1\ar@{=>}[rr]^{\color{red}{\text{continuity criterion}}} & & \frac{(\Phi_{G,n})_*(\mu_{K_l^{2n}})}{\mu_{K_l}} \text{ is cont.} &  \\
+%&  &  \\
+% & \quad \quad \quad  \quad  \quad \quad \quad  \quad  \quad \ \   &
+%  }$$}
+%\end{frame}
+%
+%
+%
+%
+%\begin{frame}[noframenumbering]
+%\myFT{Flowchart}
+%{\small $$  \xymatrixcolsep{0.1pc}\xymatrix{\Phi_{G,n} \text{ is FRS at } 1\ar@{=>}[rr]^{\color{red}{\text{continuity criterion}}}_{\underset{\text{motivic int., Hironaka thm., Elkik thm., Grothendieck duality,  G-R thm. }}{\text{Uses:}}} & & \frac{(\Phi_{G,n})_*(\mu_{K_l^{2n}})}{\mu_{K_l}} \text{ is cont.} &  \\
+%&  &  \\
+% & \quad \quad \quad  \quad  \quad \quad \quad  \quad  \quad \ \   &
+%  }$$}
+%\end{frame}
+%
+%
+%\begin{frame}[noframenumbering]
+%\myFT{Flowchart}
+%{\small $$  \xymatrixcolsep{0.1pc}\xymatrix{\Phi_{G,n} \text{ is FRS at } 1\ar@{=>}[rr]^{\color{red}{\text{continuity criterion}}}_{\underset{\text{motivic int., Hironaka thm., Elkik thm., Grothendieck duality,  G-R thm. }}{\text{Uses:}}} & & \frac{(\Phi_{G,n})_*(\mu_{K_l^{2n}})}{\mu_{K_l}} \text{ is cont.} \ar@{=>}[d]^{\text{Frobenius formula}}&  \\
+%&  & \zeta_{K_l}(2n-2)<\infty \\
+% & \quad \quad \quad  \quad  \quad \quad \quad  \quad  \quad \ \   &
+%  }$$}
+%\end{frame}
+%
+%\begin{frame}[noframenumbering]
+%\myFT{Flowchart}
+%{\small $$  \xymatrixcolsep{0.1pc}\xymatrix{\Phi_{G,n} \text{ is FRS at } 1\ar@{=>}[rr]^{\color{red}{\text{continuity criterion}}}_{\underset{\text{motivic int., Hironaka thm., Elkik thm., Grothendieck duality,  G-R thm. }}{\text{Uses:}}} & & \frac{(\Phi_{G,n})_*(\mu_{K_l^{2n}})}{\mu_{K_l}} \text{ is cont.} \ar@{=>}[d]^{\text{Frobenius formula}}&  \\
+%& \zeta_{G(\Z_p)}(2n-2)<\infty & \zeta_{K_l}(2n-2)<\infty\ar@{=>}[l] \\
+% & \quad \quad \quad  \quad  \quad \quad \quad  \quad  \quad \ \   &
+%  }$$}
+%\end{frame}
+%
+%
+%
+%
+%
+%
+%\begin{frame}[noframenumbering]
+%\myFT{Flowchart}
+%{\small $$  \xymatrixcolsep{0.1pc}\xymatrix{\Phi_{G,n} \text{ is FRS at } 1\ar@{=>}[rr]^{\color{red}{\text{continuity criterion}}}_{\underset{\text{motivic int., Hironaka thm., Elkik thm., Grothendieck duality,  G-R thm. }}{\text{Uses:}}} & & \frac{(\Phi_{G,n})_*(\mu_{K_l^{2n}})}{\mu_{K_l}} \text{ is cont.} \ar@{=>}[d]^{\text{Frobenius formula}}&  \\
+%    \sup\limits_k\zeta_{G(\Z/p^k\Z)}(2n-2)<\infty & \zeta_{G(\Z_p)}(2n-2)<\infty\ar@{=>}[l] & \zeta_{K_l}(2n-2)<\infty\ar@{=>}[l] \\
+% & \quad \quad \quad  \quad  \quad \quad \quad  \quad  \quad \ \   &
+%  }$$}
+%\end{frame}
+%\begin{frame}[noframenumbering]
+%\myFT{Flowchart}
+%{\small $$  \xymatrixcolsep{0.1pc}\xymatrix{\Phi_{G,n} \text{ is FRS at } 1\ar@{=>}[rr]^{\color{red}{\text{continuity criterion}}}_{\underset{\text{motivic int., Hironaka thm., Elkik thm., Grothendieck duality,  G-R thm. }}{\text{Uses:}}} & & \frac{(\Phi_{G,n})_*(\mu_{K_l^{2n}})}{\mu_{K_l}} \text{ is cont.} \ar@{=>}[d]^{\text{Frobenius formula}}&  \\
+%    \sup\limits_k\zeta_{G(\Z/p^k\Z)}(2n-2)<\infty\ar@{=>}[d] & \zeta_{G(\Z_p)}(2n-2)<\infty\ar@{=>}[l] & \zeta_{K_l}(2n-2)<\infty\ar@{=>}[l] \\
+%  \sup\limits_k \frac{\#\Phi_{G(\Z/p^k\Z),n}^{-1}(1)}{\#G(\Z/p^k\Z)^{2n-2}} < \infty & \quad \quad \quad  \quad  \quad \quad \quad  \quad  \quad \ \   &
+%  }$$}
+%\end{frame}
+%
+%\begin{frame}[noframenumbering]
+%\myFT{Flowchart}
+%{\small $$  \xymatrixcolsep{0.1pc}\xymatrix{\Phi_{G,n} \text{ is FRS at } 1\ar@{=>}[rr]^{\color{red}{\text{continuity criterion}}}_{\underset{\text{motivic int., Hironaka thm., Elkik thm., Grothendieck duality,  G-R thm. }}{\text{Uses:}}} & & \frac{(\Phi_{G,n})_*(\mu_{K_l^{2n}})}{\mu_{K_l}} \text{ is cont.} \ar@{=>}[d]^{\text{Frobenius formula}}&  \\
+%    \sup\limits_k\zeta_{G(\Z/p^k\Z)}(2n-2)<\infty\ar@{=>}[d] & \zeta_{G(\Z_p)}(2n-2)<\infty\ar@{=>}[l] & \zeta_{K_l}(2n-2)<\infty\ar@{=>}[l] \\
+%  \sup\limits_k \frac{\#\Phi_{G(\Z/p^k\Z),n}^{-1}(1)}{\#G(\Z/p^k\Z)^{2n-2}} < \infty\ar@{=>}[r] & \frac{(\Phi_{G,n})_*(\mu_{G(\Z_p)^{2n}})}{\mu_{G(\Z_p)}}  \text{ is cont.}&
+%  }$$}
+%\end{frame}
+%
+%\begin{frame}[noframenumbering]
+%\myFT{Flowchart}
+%{\small $$  \xymatrixcolsep{0.1pc}\xymatrix{\Phi_{G,n} \text{ is FRS at } 1\ar@{=>}[rr]^{\color{red}{\text{continuity criterion}}}_{\underset{\text{motivic int., Hironaka thm., Elkik thm., Grothendieck duality,  G-R thm. }}{\text{Uses:}}} & & \frac{(\Phi_{G,n})_*(\mu_{K_l^{2n}})}{\mu_{K_l}} \text{ is cont.} \ar@{=>}[d]^{\text{Frobenius formula}}&  \\
+%    \sup\limits_k\zeta_{G(\Z/p^k\Z)}(2n-2)<\infty\ar@{=>}[d] & \zeta_{G(\Z_p)}(2n-2)<\infty\ar@{=>}[l] & \zeta_{K_l}(2n-2)<\infty\ar@{=>}[l] \\
+%  \sup\limits_k \frac{\#\Phi_{G(\Z/p^k\Z),n}^{-1}(1)}{\#G(\Z/p^k\Z)^{2n-2}} < \infty\ar@{=>}[r] & \frac{(\Phi_{G,n})_*(\mu_{G(\Z_p)^{2n}})}{\mu_{G(\Z_p)}}  \text{ is cont.}\ar@{=>}[r]
+% & \Phi_{G,n}\text{ is FRS}
+%  }$$}
+%\end{frame}
+%
+%\begin{frame}
+%\myFT{Flowchart}
+%
+%  \xymatrix{Def_{G,n}:= \Phi_{G,n}^{-1}(1) \text{ has rational singularities}\\
+%\quad\\
+% \quad \\   \quad}
+%\end{frame}
+%
+%\begin{frame}[noframenumbering]
+%
+%\myFT{Flowchart}
+%  \xymatrix{Def_{G,n}:= \Phi_{G,n}^{-1}(1) \text{ has rational singularities}\ar@{=>}[d]^{\text{Mustata Theorem}}\\
+%  jet_k(Def_{G,n}) \text{ is irreducible}\\
+% \quad \\   \quad}
+%\end{frame}
+%
+%\begin{frame}[noframenumbering]
+%\myFT{Flowchart}
+%
+%  \xymatrix{Def_{G,n}:= \Phi_{G,n}^{-1}(1) \text{ has rational singularities}\ar@{=>}[d]^{\text{Mustata Theorem}}\\
+%  jet_k(Def_{G,n}) \text{ is irreducible}\ar@{=>}[d]^{\text{Lang-Weil bounds}}\\
+% \frac{\#Def_{G,n}(\F_p[t]/t^k)}{\#G(\F_p[t]/t^k)^{2n-2}}\underset{\underset{k \text{ fixed }}{p\to \infty}}{\longrightarrow} 1 \\   \quad}
+%\end{frame}
+%
+%\begin{frame}[noframenumbering]
+%
+%\myFT{Flowchart}
+%  \xymatrix{Def_{G,n}:= \Phi_{G,n}^{-1}(1) \text{ has rational singularities}\ar@{=>}[d]^{\text{Mustata Theorem}}\\
+%  jet_k(Def_{G,n}) \text{ is irreducible}\ar@{=>}[d]^{\text{Lang-Weil bounds}}\\
+% \frac{\#Def_{G,n}(\F_p[t]/t^k)}{\#G(\F_p[t]/t^k)^{2n-2}}\underset{\underset{k \text{ fixed }}{p\to \infty}}{\longrightarrow} 1\ar@{=>}[d]^{\text{model theory}}  \\   n_{2n-2}(p,k):=\frac{\#Def_{G,n}(\Z/p^k\Z)}{\#G(\Z/p^k\Z)^{2n-2}}\underset{\underset{k \text{ fixed }}{p\to \infty}}{\longrightarrow} 1}
+%\end{frame}
+%
+%
+%\begin{frame}
+%\myFT{Flowchart}
+%  {\small \xymatrixcolsep{0.1pc}\xymatrix{n_{2m}(p,k) \underset{\underset{k \text{ fixed }}{p\to \infty}}{\longrightarrow} 1 & \quad \quad \quad \quad \quad  \quad  \quad  \quad \  &  \quad \\
+%    \sup\limits_k n_{2m}(p,k) < \infty & \quad \quad \quad \quad \quad \quad \quad  \quad  \quad \quad \  & \quad
+%    \\ &  &\quad
+%    \\ &  \quad\\
+%    & & \quad }}
+%\end{frame}
+%
+%
+%\begin{frame}[noframenumbering]
+%\myFT{Flowchart}
+%  {\small \xymatrixcolsep{0.1pc}\xymatrix{n_{2m}(p,k) \underset{\underset{k \text{ fixed }}{p\to \infty}}{\longrightarrow} 1 \ar@{=>}[rr]^{\text{motivic int. } \quad}_{\text{L-W bounds } \quad}& \quad \quad \quad \quad \quad  \quad  \quad  \quad \  &  \quad \\
+%    \sup\limits_k n_{2m}(p,k) < \infty \ar@{=>}[rru]^{ \text{Chebotaryov thm. }\quad \quad }& \quad \quad \quad \quad \quad \quad \quad  \quad  \quad \quad \  & \quad
+%    \\ &  &\quad
+%    \\ &  \quad\\
+%    & & \quad }}
+%\end{frame}
+%
+%
+%\begin{frame}[noframenumbering]
+%\myFT{Flowchart}
+%  {\small \xymatrixcolsep{0.1pc}\xymatrix{n_{2m}(p,k) \underset{\underset{k \text{ fixed }}{p\to \infty}}{\longrightarrow} 1 \ar@{=>}[rr]^{\text{motivic int. } \quad}_{\text{L-W bounds } \quad}& \quad \quad \quad \quad \quad \quad \quad  \quad  \quad  \quad \  &  n_{2m}(p,k)=1+O(\frac{1}{\sqrt{p}}) \\
+%    \sup\limits_k n_{2m}(p,k) < \infty \ar@{=>}[rru]^{ \text{Chebotaryov thm. }\quad \quad }& \quad \quad \quad \quad \quad  \quad  \quad \quad \  & \quad
+%    \\ &  &\quad
+%    \\ &  \quad\\
+%    & & \quad }}
+%\end{frame}
+%
+%\begin{frame}[noframenumbering]
+%\myFT{Flowchart}
+%  {\small \xymatrixcolsep{0.1pc}\xymatrix{n_{2m}(p,k) \underset{\underset{k \text{ fixed }}{p\to \infty}}{\longrightarrow} 1 \ar@{=>}[rr]^{\text{motivic int. } \quad}_{\text{L-W bounds } \quad}& \quad \quad \quad \quad \quad  \quad  \quad  \quad \  &  n_{2m}(p,k)=1+O(\frac{1}{\sqrt{p}})\ar@{=>}[d]^{\text{Frobenius formula}} \\
+%    \sup\limits_k n_{2m}(p,k) < \infty \ar@{=>}[rru]^{ \text{Chebotaryov thm. }\quad \quad }& \quad \quad \quad \quad \quad  \quad  \quad \quad \  & \zeta_{G(\Z_p)}(2m)= 1+O(\frac{1}{\sqrt{p}})
+%    \\ &  &\quad
+%    \\ &  \quad\\
+%    & & \quad }}
+%\end{frame}
+%
+%
+%\begin{frame}[noframenumbering]
+%\myFT{Flowchart}
+%  {\small \xymatrixcolsep{0.1pc}\xymatrix{n_{2m}(p,k) \underset{\underset{k \text{ fixed }}{p\to \infty}}{\longrightarrow} 1 \ar@{=>}[rr]^{\text{motivic int. } \quad}_{\text{L-W bounds } \quad}& \quad \quad \quad \quad \quad  \quad  \quad  \quad \  &  n_{2m}(p,k)=1+O(\frac{1}{\sqrt{p}})\ar@{=>}[d]^{\text{Frobenius formula}} \\
+%    \sup\limits_k n_{2m}(p,k) < \infty \ar@{=>}[rru]^{ \text{Chebotaryov thm. }\quad \quad }& \quad \quad \quad \quad \quad  \quad  \quad \quad \  & \zeta_{G(\Z_p)}(2m)= 1+O(\frac{1}{\sqrt{p}})\ar@{=>}[d]^{\text{motivic integration, ...}}_{\text{Avni-Klopsch-Onn-Voll}}
+%    \\ &  &\zeta_{G(\Z_p)}(2m)= 1+O(\frac{1}{p})
+%    \\ &  \quad\\
+%    & & \quad }}
+%\end{frame}
+%
+%
+%
+%\begin{frame}[noframenumbering]
+%\myFT{Flowchart}
+%  {\small \xymatrixcolsep{0.1pc}\xymatrix{n_{2m}(p,k) \underset{\underset{k \text{ fixed }}{p\to \infty}}{\longrightarrow} 1 \ar@{=>}[rr]^{\text{motivic int. } \quad}_{\text{L-W bounds } \quad}& \quad \quad \quad \quad \quad  \quad  \quad  \quad \  &  n_{2m}(p,k)=1+O(\frac{1}{\sqrt{p}})\ar@{=>}[d]^{\text{Frobenius formula}} \\
+%    \sup\limits_k n_{2m}(p,k) < \infty \ar@{=>}[rru]^{ \text{Chebotaryov thm. }\quad \quad }& \quad \quad \quad \quad \quad  \quad  \quad \quad \  & \zeta_{G(\Z_p)}(2m)= 1+O(\frac{1}{\sqrt{p}})\ar@{=>}[d]^{\text{motivic integration, ...}}_{\text{Avni-Klopsch-Onn-Voll}}
+%    \\ &  &\zeta_{G(\Z_p)}(2m)= 1+O(\frac{1}{p})\ar@{=>}[d]
+%    \\ &  &\prod\limits_p \zeta_{G(\Z_p)}(2m+\eps)< \infty
+%    \\ \quad  & &  \quad \quad \quad
+%     }}
+%\end{frame}
+%
+%\begin{frame}[noframenumbering]
+%\myFT{Flowchart}
+%  {\small \xymatrixcolsep{0.1pc}\xymatrix{n_{2m}(p,k) \underset{\underset{k \text{ fixed }}{p\to \infty}}{\longrightarrow} 1 \ar@{=>}[rr]^{\text{motivic int. } \quad}_{\text{L-W bounds } \quad}& \quad \quad \quad \quad \quad  \quad  \quad  \quad \  &  n_{2m}(p,k)=1+O(\frac{1}{\sqrt{p}})\ar@{=>}[d]^{\text{Frobenius formula}} \\
+%    \sup\limits_k n_{2m}(p,k) < \infty \ar@{=>}[rru]^{ \text{Chebotaryov thm. }\quad \quad }& \quad \quad \quad \quad \quad  \quad  \quad \quad \  & \zeta_{G(\Z_p)}(2m)= 1+O(\frac{1}{\sqrt{p}})\ar@{=>}[d]^{\text{motivic integration, ...}}_{\text{Avni-Klopsch-Onn-Voll}}
+%    \\ &  &\zeta_{G(\Z_p)}(2m)= 1+O(\frac{1}{p})\ar@{=>}[d]
+%    \\ &  &\prod\limits_p \zeta_{G(\Z_p)}(2m+\eps)< \infty \ar@{=>}[d]^{\text{Weyl character formula}}
+%    \\ \quad  & &  \left(\zeta_{G(\C)}\prod\limits_p \zeta_{G(\Z_p)}\right)(2m+\eps)< \infty
+%     }}
+%\end{frame}
+%
+%\begin{frame}[noframenumbering]
+%\myFT{Flowchart}
+%  {\small \xymatrixcolsep{0.1pc}\xymatrix{n_{2m}(p,k) \underset{\underset{k \text{ fixed }}{p\to \infty}}{\longrightarrow} 1 \ar@{=>}[rr]^{\text{motivic int. } \quad}_{\text{L-W bounds } \quad}& \quad \quad \quad \quad \quad  \quad  \quad  \quad \  &  n_{2m}(p,k)=1+O(\frac{1}{\sqrt{p}})\ar@{=>}[d]^{\text{Frobenius formula}} \\
+%    \sup\limits_k n_{2m}(p,k) < \infty \ar@{=>}[rru]^{ \text{Chebotaryov thm. }\quad \quad }& \quad \quad \quad \quad \quad  \quad  \quad \quad \  & \zeta_{G(\Z_p)}(2m)= 1+O(\frac{1}{\sqrt{p}})\ar@{=>}[d]^{\text{motivic integration, ...}}_{\text{Avni-Klopsch-Onn-Voll}}
+%    \\ &  &\zeta_{G(\Z_p)}(2m)= 1+O(\frac{1}{p})\ar@{=>}[d]
+%    \\ &  &\prod\limits_p \zeta_{G(\Z_p)}(2m+\eps)< \infty \ar@{=>}[d]^{\text{Weyl character formula}}
+%    \\ \zeta_{G(\Z)}(2m+\eps)< \infty  & &  \left(\zeta_{G(\C)}\prod\limits_p \zeta_{G(\Z_p)}\right)(2m+\eps)< \infty\ar@{=>}[ll]^{\text{Margulis, Raghunathan} \quad  \quad  \quad}
+%     }}
+%\end{frame}
+%
+
+\begin{frame}
+\myFT{Summary}
+{\small \xymatrixcolsep{0.1pc}\xymatrix{& Def_{G,n+1} \text{ has rat. sing.}&\\ \quad\quad\quad\quad\quad\quad \quad \quad \quad&  & \quad  \quad
+   \\
+ &
+ %\underset{\underset{}{p\to \infty}}
+ % {\longrightarrow} 1
+&
+    \\ &   &\\
+     &  &}}
+\end{frame}
+
+\begin{frame}[noframenumbering]
+\myFT{Summary}
+{\small \xymatrixcolsep{0.1pc}\xymatrix{& Def_{G,n+1} \text{ has rat. sing.}  \ar@{=>}[ld]_{\color{red}{\text{continuity criterion}} \quad \quad}^{\quad \quad \quad \quad \quad \quad\text{Frobenius formula}}&\\
+\sup\limits_k \zeta_{G(\Z/p^k\Z)}(2n) < \infty &  & \quad  \quad
+   \\
+ &
+ %\underset{\underset{}{p\to \infty}}
+ % {\longrightarrow} 1
+&
+    \\ &   &\\
+     &  &}}
+\end{frame}
+
+\begin{frame}[noframenumbering]
+\myFT{Summary}
+{\small \xymatrixcolsep{0.1pc}\xymatrix{& Def_{G,n+1} \text{ has rat. sing.} \ar@{=>}[rd]^{\quad \quad  \quad \text{Mustata Theorem}} \ar@{=>}[ld]_{\color{red}{\text{continuity criterion}} \quad \quad}^{\quad \quad \quad \quad \quad \quad\text{Frobenius formula}}&\\
+\sup\limits_k \zeta_{G(\Z/p^k\Z)}(2n) < \infty &  & \quad  \quad \zeta_{G(\Z/p^k\Z)}(2n) \underset{\underset{k \text{ fixed }}{p\to \infty}}{\longrightarrow} 1
+   \\
+ &
+ %\underset{\underset{}{p\to \infty}}
+ % {\longrightarrow} 1
+&
+    \\ &   &\\
+     &  &}}
+\end{frame}
+
+
+\begin{frame}[noframenumbering]
+\myFT{Summary}
+{\small \xymatrixcolsep{0.1pc}\xymatrix{& Def_{G,n+1} \text{ has rat. sing.} \ar@{=>}[rd]^{\quad \quad  \quad \text{Mustata Theorem}} \ar@{=>}[ld]_{\color{red}{\text{continuity criterion}} \quad \quad}^{\quad \quad \quad \quad \quad \quad\text{Frobenius formula}}&\\
+\sup\limits_k \zeta_{G(\Z/p^k\Z)}(2n) < \infty  \ar@{=>}@/_1pc/[rd]^{\quad \quad \quad \quad \quad \text{motivic int., L-W bounds, Chebotaryov thm.}}&  & \quad  \quad \zeta_{G(\Z/p^k\Z)}(2n) \underset{\underset{k \text{ fixed }}{p\to \infty}}{\longrightarrow} 1 \ar@{=>}@/^2pc/[ld]
+   \\
+ & \quad  \quad \quad  \quad \quad  \quad \quad  \quad \quad  \quad
+ %\underset{\underset{}{p\to \infty}}
+ % {\longrightarrow} 1
+&
+    \\ &   &\\
+     &  &}}
+\end{frame}
+
+\begin{frame}[noframenumbering]
+\myFT{Summary}
+{\small \xymatrixcolsep{0.1pc}\xymatrix{& Def_{G,n+1} \text{ has rat. sing.} \ar@{=>}[rd]^{\quad \quad  \quad \text{Mustata Theorem}} \ar@{=>}[ld]_{\color{red}{\text{continuity criterion}} \quad \quad}^{\quad \quad \quad \quad \quad \quad\text{Frobenius formula}}&\\
+\sup\limits_k \zeta_{G(\Z/p^k\Z)}(2n) < \infty  \ar@{=>}@/_1pc/[rd]^{\quad \quad \quad \quad \quad \text{motivic int., L-W bounds, Chebotaryov thm.}}&  & \quad  \quad \zeta_{G(\Z/p^k\Z)}(2n) \underset{\underset{k \text{ fixed }}{p\to \infty}}{\longrightarrow} 1 \ar@{=>}@/^2pc/[ld]
+   \\
+ & \zeta_{G(\Z_{p})}(2n) = 1+O(\frac{1}{\sqrt{p}})
+ %\underset{\underset{}{p\to \infty}}
+ % {\longrightarrow} 1
+&
+    \\ &   &\\
+     &  &}}
+\end{frame}
+\begin{frame}[noframenumbering]
+\myFT{Summary}
+{\small \xymatrixcolsep{0.1pc}\xymatrix{& Def_{G,n+1} \text{ has rat. sing.} \ar@{=>}[rd]^{\quad \quad  \quad \text{Mustata Theorem}} \ar@{=>}[ld]_{\color{red}{\text{continuity criterion}} \quad \quad}^{\quad \quad \quad \quad \quad \quad\text{Frobenius formula}}&\\
+\sup\limits_k \zeta_{G(\Z/p^k\Z)}(2n) < \infty  \ar@{=>}@/_1pc/[rd]^{\quad \quad \quad \quad \quad \text{motivic int., L-W bounds, Chebotaryov thm.}}&  & \quad  \quad \zeta_{G(\Z/p^k\Z)}(2n) \underset{\underset{k \text{ fixed }}{p\to \infty}}{\longrightarrow} 1 \ar@{=>}@/^2pc/[ld]
+   \\
+ & \zeta_{G(\Z_{p})}(2n) = 1+O(\frac{1}{\sqrt{p}})
+ %\underset{\underset{}{p\to \infty}}
+ % {\longrightarrow} 1
+ \ar@{=>}[d]_{\text{motivic integration, etc}}^{\text{Avni-Klopsch-Onn-Voll}}&
+    \\ &  \zeta_{G(\Z_p)}(2n)= 1+O(\frac{1}{p}) &\\
+     &  &}}
+\end{frame}
+
+\begin{frame}[noframenumbering]
+\myFT{Summary}
+{\small \xymatrixcolsep{0.1pc}\xymatrix{& Def_{G,n+1} \text{ has rat. sing.} \ar@{=>}[rd]^{\quad \quad  \quad \text{Mustata Theorem}} \ar@{=>}[ld]_{\color{red}{\text{continuity criterion}} \quad \quad}^{\quad \quad \quad \quad \quad \quad\text{Frobenius formula}}&\\
+\sup\limits_k \zeta_{G(\Z/p^k\Z)}(2n) < \infty  \ar@{=>}@/_1pc/[rd]^{\quad \quad \quad \quad \quad \text{motivic int., L-W bounds, Chebotaryov thm.}}&  & \quad  \quad \zeta_{G(\Z/p^k\Z)}(2n) \underset{\underset{k \text{ fixed }}{p\to \infty}}{\longrightarrow} 1 \ar@{=>}@/^2pc/[ld]
+   \\
+ & \zeta_{G(\Z_{p})}(2n) = 1+O(\frac{1}{\sqrt{p}})
+ %\underset{\underset{}{p\to \infty}}
+ % {\longrightarrow} 1
+ \ar@{=>}[d]_{\text{motivic integration, etc}}^{\text{Avni-Klopsch-Onn-Voll}}&
+    \\ &  \zeta_{G(\Z_p)}(2n)= 1+O(\frac{1}{p})\ar@{=>}[d]^{\text{Margulis, Raghunathan, Weyl character formula}} &\\
+     & \zeta_{G(\Z)}(2n+\eps)< \infty &}}
+\end{frame}
+
+\end{document}
+
+
+\begin{frame}
+   \frametitle{flowchart}
+Elkik Theorem, $\Phi_{G,n}$ is FRS at 1,    $(\Phi_{G,n})*(\mu_{K_l})$ has continuous density, $\zeta_{K_l}(2m)<\infty$, $\zeta_{G(\Z_p)}(2n-2)<\infty$, $(\Phi_{G,n})*(\mu_{G(\Z_p)})$,
+ $\sup_k \frac{\#\Phi_{G(\Z/p^k\Z),n}^{-1}(1)}{\#G(\Z/p^k\Z)^{2n-2}} \infty$ ,
+ $\Phi_{G,n}$ is FRS,
+$jet_k(\Phi_{G,n}^{-1})$ is irreducible,  for fixed $k$: $\frac{\#\Phi_{G(\F_p(t)/t^k),n}^{-1}(1)}{\#G(\F_p(t)/t^k)^{2n-2}}\longrightarrow_{p\to \infty} 1$, for fixed $k$: $\frac{\#\Phi_{G(\Z/p^k\Z),n}^{-1}(1)}{\#G(\Z/p^k\Z)^{2n-2}}\longrightarrow_{p\to \infty} 1$,  $\frac{\#\Phi_{G(\Z/p^k\Z),n}^{-1}(1)}{\#G(\Z/p^k\Z)^{2n-2}}= 1+O(\frac{1}{\sqrt{p}})$,
+$\zeta_{G(\Z/p^k\Z)}(2n-2)= 1+O(\frac{1}{\sqrt{p}})$, $\zeta_{G(\Z_p)}(2n-2)= 1+O(\frac{1}{\sqrt{p}})$,
+ $\zeta_{G(\Z_p)}(2n-2)= 1+O(\frac{1}{p})< \infty$ , $\zeta_{G(\C)}(2n-2+\eps)\prod_p \zeta_{G(\Z_p)}(2n-2+\eps)< \infty$, $\zeta_{G(\Z)}(2n-2+\eps)< \infty$
+\xymatrix{
+
+}
+
+
+
+\xymatrix{
+\parbox{1pt}{}
+&\parbox{1pt}{}
+&\parbox{78pt}{$ $}
+&\parbox{1pt}{}\\
+%
+ \parbox{70pt}{$sl(V) \times V \times V^*$}\ar@{->}[r]^{\small \textcolor{magenta}{\quad \quad \quad  H.Ch.}}_{\small \textcolor{magenta}{\quad
+\quad \quad descent}}
+ & \parbox{8pt}{$S$}\ar@{->}[r]_{\small \textcolor{magenta}{homogeneity \, theorem}}^{\small \textcolor{magenta}{Fourier \, transform \, and}} & \parbox{10pt}
+ {$S'$}\ar@{->}[r]_{\small \textcolor{magenta}{integrability \, theorem}}^{\small \textcolor{magenta}{Fourier \, transform \, and}}
+ & \parbox{8pt}{\textcolor{blue}{$T'$}}\ar@{->}[dd]\\
+%
+\parbox{1pt}{}
+&\parbox{1pt}{}
+&\parbox{1pt}{}
+&\parbox{1pt}{}\\
+%
+%
+%
+\parbox{8pt}{\textcolor{blue}{$\emptyset$}}&
+\parbox{33pt}{\textcolor{blue}{$L_{ii} \cap R_A$}}\ar@{->}[l]_{\textcolor{magenta}{f(R_A \cap L_{ii}) = 0}}&
+\parbox{15pt}{\textcolor{blue}{$R_A$}}\ar@{->}[l]_{\textcolor{magenta}{\quad R_A \subset \bigcup L_{ij}}}&
+\parbox{35pt}{\textcolor{blue}{$T'-T''$}}\ar@{->}[l]_{\textcolor{magenta}{restriction}}\\
+%
+\parbox{1pt}{}
+&\parbox{1pt}{}
+&\parbox{1pt}{}
+&\parbox{1pt}{}
+%
+}
+
+\end{frame}
+
+
+%\myED
+
+
+
+ needed)
+
+
+

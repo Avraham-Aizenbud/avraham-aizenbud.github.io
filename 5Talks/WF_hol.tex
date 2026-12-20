@@ -1,0 +1,775 @@
+%
+\documentclass{beamer}
+\usepackage{pdfpages}
+\usepackage{MnSymbol,wasysym}
+\usepackage{xcolor}
+\usepackage{csquotes}
+
+\newcommand{\quotebox}[1]{\begin{center}\fcolorbox{white}{blue!15!gray!15}{\begin{minipage}{0.9\linewidth}\vspace{10pt}\center\begin{minipage}{0.8\linewidth}{\space\Huge``}{#1}{\hspace{1.5em}\break\null\Huge\hfill''}\end{minipage}\smallbreak\end{minipage}}\end{center}}
+
+
+
+%\usepackage[utf8]{inputenc}
+%\usepackage{dirtytalk}
+
+%\usepackage{graphicx}
+%\usepackage[export]{adjustbox}
+
+%\usepackage[latin1]{inputenc}
+%\usepackage{tikz}
+%\usetikzlibrary{shapes,arrows}
+%\usetikzlibrary{arrows.meta}
+%\usetikzlibrary{positioning}
+
+
+% % Define block styles
+% \tikzstyle{decision} = [diamond, draw, fill=blue!20,
+% text width=4.5em, text badly centered, node distance=3cm, inner sep=0pt]
+% \tikzstyle{block} = [rectangle, draw, fill=blue!20,
+% text width=5em, text centered, rounded corners, minimum height=4em]
+% \tikzstyle{bblock} = [rectangle, draw, fill=blue!20,
+% text width=8em, text centered, rounded corners, minimum height=4em]
+% \tikzstyle{line} = [draw, -latex']
+% \tikzstyle{bbblock} = [rectangle, draw, fill=blue!20,
+% text width=10em, text centered, rounded corners, minimum height=4em]
+% \tikzstyle{line} = [draw, -latex']
+%
+%
+% $Header: /cvsroot/latex-beamer/latex-beamer/solutions/generic-talks/generic-ornate-15min-45min.en.tex,v 1.4 2004/10/07 20:53:08 tantau Exp $
+ %\texhash
+
+% This file is a solution template for:
+
+% - Giving a talk on some subject.
+% - The talk is between 15min and 45min long.
+% - Style is ornate.
+
+
+
+% Copyright 2004 by Till Tantau <tantau@users.sourceforge.net>.
+%
+% In principle, this file can be redistributed and/or modified under
+% the terms of the GNU Public License, version 2.
+%
+% However, this file is supposed to be a template to be modified
+% for your own needs. For this reason, if you use this file as a
+% template and not specifically distribute it as part of a another
+% package/program, I grant the extra permission to freely copy and
+% modify this file as you see fit and even to delete this copyright
+% notice.
+
+
+\mode<presentation>
+{
+  \usetheme{Warsaw}
+  %\usetheme{CambridgeUS}
+  % or ...
+  % or whatever (possibly just delete it)
+  %\setbeamercovered{invisible}
+}
+%\addtobeamertemplate{footline}{%
+%    \vskip1pt%
+%    \setbeamertemplate{footline}[page number]%
+%    \setbeamercolor{page number in head/foot}{use=headline,fg=headline.fg,bg=headline.bg}
+%    \usebeamertemplate{footline}%
+%}
+
+
+\expandafter\def\expandafter\insertshorttitle\expandafter{%
+  \insertshorttitle\hfill%
+  \insertframenumber\,/\,\inserttotalframenumber}
+
+
+%\addtobeamertemplate{footline}[frame number]
+%\usetheme{Boadilla}
+
+
+\usepackage[english]{babel}
+% or whatever
+
+\usepackage[latin1]{inputenc}
+% or whatever
+%\usepackage[all]{xy}
+%\usepackage{xypic}
+\usepackage{times}
+\usepackage{ulem}
+\usepackage[T1]{fontenc}
+% Or whatever. Note that the encoding and the font should match. If T1
+% does not look nice, try deleting the line with the fontenc.
+%\newtheorem{theorem*}{Theorem}
+%\newtheorem*{lemma}{Lemma}
+\newtheorem*{proposition}{Proposition}
+\newtheorem*{defn}{Definition}
+
+\AtBeginEnvironment{defn}{%
+%  \setbeamercolor{block title}{use=example text,fg=black,bg=red!75!black}
+  \setbeamercolor{block title}{use=example text,fg=white,bg=red!75!black}
+%  \setbeamercolor{block title}{use=example text,fg=black,bg=red}
+  \setbeamercolor{block body}{parent=normal text,use=block title example,bg=red!10}
+}
+
+\newtheorem*{observation}{Observation}
+\AtBeginEnvironment{observation}{%
+%  \setbeamercolor{block title}{use=example text,fg=black,bg=yellow!75!black}
+  \setbeamercolor{block title}{use=example text,fg=black,bg=yellow}
+  \setbeamercolor{block body}{parent=normal text,use=block title example,bg=yellow!10}
+}
+
+
+\AtBeginEnvironment{proof}{%
+%  \setbeamercolor{block title}{use=example text,fg=black,bg=red!75!black}
+  \setbeamercolor{block title}{use=example text,fg=white,bg=violet!75!black}
+%  \setbeamercolor{block title}{use=example text,fg=black,bg=red}
+  \setbeamercolor{block body}{parent=normal text,use=block title example,bg=violet!10}
+}
+
+\newtheorem*{keylemma}{Key Lemma}
+\newtheorem*{keylem}{Key Lemma}
+\newtheorem*{remark}{Remark}
+\newtheorem*{question}{Question}
+\newtheorem*{questions}{Questions}
+\newtheorem*{Task}{Task}
+\newtheorem*{cor}{Corollary}
+\newtheorem*{thm}{Theorem}
+
+
+%\newtheorem*{examples}{Examples}
+%\AtBeginEnvironment{examples}{%
+%  \setbeamercolor{block title}{use=example text,fg=white,bg=example text.fg!75!black}
+%  \setbeamercolor{block body}{parent=normal text,use=block title example,bg=block title example.bg!10!bg}
+%}
+
+%\newtheorem*{theorem}{Theorem}
+%\newtheorem*{definition}{Definition}
+\newtheorem*{notation}{Notation}
+%\newtheorem*{result}{Result}
+%\newtheorem*{property}{}
+%\newtheorem*{corollary}{Corollary}
+%\newtheorem*{construction}{Construction}
+%\newtheorem*{case}{Case}
+\newtheorem*{conjecture}{Conjecture}
+\newtheorem*{setting}{Setting}
+\newtheorem*{flowchart}{Flowchart}
+\newtheorem*{addef}{"Definition"}
+\newtheorem*{adthm}{"Theorem"}
+\newtheorem*{adpf}{"Proof"}
+
+\newtheorem*{construction}{Construction}
+
+
+
+\newcommand{\R}{{\mathbb R}}
+\newcommand{\F}{{\mathbb F}}
+\newcommand{\C}{{\mathbb C}}
+%\newcommand{\Dist}{{\mathcal{D}}}
+\newcommand{\Dist}{\Sc^*}
+
+\newcommand{\Q}{{\mathbb Q}}
+\newcommand{\Z}{{\mathbb Z}}
+\newcommand{\Sc}{{\mathcal S}}
+\newcommand{\Fre}{{Fr\'{e}chet \,}}
+\newcommand{\Fou}{\mathcal F}
+\newcommand{\cM}{{\mathcal M}}
+
+
+\newcommand{\Matrix}[4]{ \left( \begin{array}{cc}  #1 & #2 \\  #3 & #4 \\ \end{array} \right) }
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\abs}[1]{\left\vert#1\right\vert}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\Cat}[1]{ {\mathfrak #1} }
+\newcommand{\Lie}[1]{ {\mathfrak #1} }
+\newcommand{\filt}[1]{ {\mathcal #1} }
+\newcommand{\scheme}[1]{\underline{ \mathbf{#1}}}
+\newcommand{\alg}[1]{\mathbf{#1}}
+\newcommand{\mc}[1]{\mathcal #1}
+\newcommand{\Hom}{ {\mbox{Hom}} }
+\newcommand{\Ext}{ {\mbox{Ext}} }
+\newcommand{\Ind}{ {\mbox{Ind}} }
+% \newcommand{\proof}{ {\sc Proof:} }
+% \newcommand{\qed}{\begin{flushright}Q.E.D \end{flushright}}
+\newcommand{\nats}{\mathbb N}
+\newcommand{\ints}{\mathbb Z}
+\newcommand{\rats}{\mathbb Q}
+\newcommand{\reals}{\mathbb R}
+\newcommand{\complex}{\mathbb C}
+\newcommand{\quats}{\mathbb H}
+\newcommand{\octs}{\mathbb O}
+\newcommand{\hecke}{\mathcal H}
+\newcommand{\fourier}{\mathcal F}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Gp}{\mathbb G}
+\newcommand{\adeles}{\mathbb A}
+%\newcommand{\eps}{\varepsilon}
+\newcommand{\To}{\longrightarrow}
+\newcommand{\BX}{\mathbf{B}(X)}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\DOP}{\mathbb{D}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Schwarz}{\mathcal{S}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\ZU}{\mathcal{Z}}
+\newcommand{\e}{\textbf{e}}
+\newcommand{\Orb}{\mathcal{O}}
+\newcommand{\Period}{\mathcal{P}}
+\newcommand{\isom}{\cong}
+\newcommand{\gK}{( \Lie{g}_\complex, K)}
+\newcommand{\J}{\mathcal J}
+\newcommand{\g}{{\mathfrak{g}}}
+\newcommand{\N}{{\mathcal N}}
+\newcommand{\h}{{\mathfrak{h}}}
+
+
+
+
+\newcommand{\speh}{\operatorname{Speh}}
+\newcommand{\aaa}{\mathfrak{a}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\mix}{\mathcal{M}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\www}{\mathfrak{W}}
+\newcommand{\ob}{\operatorname{ ob}}
+\newcommand{\bes}{\mathfrak{B}}
+\newcommand{\eisen}{\mathcal{E}}
+\newcommand{\rest}{\lvert}
+\newcommand{\sg}{\mathfrak{S}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\disc}{\Delta}
+\newcommand{\modulus}{\delta}
+\newcommand{\I}{\mathbb{I}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Ht}{H}
+\newcommand{\diff}{\mathfrak{d}}
+\newcommand{\triv}{{\bf 1}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\inv}{\operatorname{inv}}
+%\newcommand{\Ind}{\operatorname{Ind}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\match}[1]{\mathop{\leftrightarrow}\limits^{#1}}
+\newcommand{\der}[1]{\mathfrak{D}^{(#1)}}
+%\newcommand{\abs}[1]{\left|{#1}\right|}
+%\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\sprod}[2]{\left\langle#1,#2\right\rangle}
+
+
+\newcommand{\ff}{\mathbb{F}}
+\newcommand{\bbc}{\mathbb{C}}
+\newcommand{\bc}{\operatorname{bc}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\uu}{\mathcal{U}}
+%\newcommand{\hecke}{\mathcal{H}}
+\newcommand{\pp}{\mathcal{P}}
+\newcommand{\oo}{\mathcal{O}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\sss}{\mathcal{S}}
+\newcommand{\ww}{\mathcal{W}}
+\newcommand{\bb}{\mathcal{B}}
+\newcommand{\ii}{\mathcal{I}}
+\newcommand{\ccc}{\mathcal{C}}
+\newcommand{\nm}{\operatorname{Nm}}
+\newcommand{\bs}{\backslash}
+%\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\kk}{\mathfrak{K}}
+\newcommand{\zz}{\mathbb{Z}}
+\newcommand{\nn}{\mathbb{N}}
+\newcommand{\cc}{\mathbb{C}}
+\newcommand{\qq}{\mathbb{Q}}
+\newcommand{\rr}{\mathbb{R}}
+\newcommand{\aut}{\mathcal{A}}
+\newcommand{\Supp}{\mathrm{Supp}}
+%\newcommand{\g}{{\mathfrak{g}}}
+\newcommand{\proofend}{\hfill$\Box$\smallskip}
+\definecolor{DarkGreen}{rgb}{0,0.5,0}
+\newcommand{\Rami}[1]{{\color{red}{#1}}}
+
+
+
+
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\p}{\mathfrak{p}}
+\newcommand{\fv}{\mathfrak{v}}
+%\newcommand{\u}{\mathfrak{u}}
+\newcommand{\fu}{\mathfrak{u}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cP}{\mathcal P}
+
+%\newcommand{\A}{\mathbb{A}}
+%\title % (optional, use only with long paper titles)
+%{Fourier transform of algebraic measures}
+%
+%%\subtitle
+%%{$F$ a $p$-adic field} % (optional)
+%
+\author % (optional, use only with lots of authors)
+{A. Aizenbud}
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+
+\institute[Weizmann Institute of Science] % (optional, but mostly needed)
+{Weizmann Institute of Science}
+% - Use the \inst command only if there are several affiliations.
+% - Keep it simple, no one is interested in your street address.
+
+\date[] % (optional)
+%{August 14, 2008}
+
+%\subject{}
+% This is only inserted into the PDF information catalog. Can be left
+% out.
+
+
+
+% If you have a file called "university-logo-filename.xxx", where xxx
+% is a graphic format that can be processed by latex or pdflatex,
+% resp., then you can add a logo as follows:
+%
+%\pgfdeclareimage[height=0.5cm]{fiatslug}{fiatslug}
+%\logo{\pgfuseimage{fiatslug}}
+
+
+
+% Delete this, if you do not want the table of contents to pop up at
+% the beginning of each subsection:
+%\AtBeginSubsection[]
+%{
+%  \begin{frame}<beamer>
+%    \frametitle{Outline}
+%    \tableofcontents[currentsection,currentsubsection]
+%  \end{frame}
+%}
+
+
+% If you wish to uncover everything in a step-wise fashion, uncomment
+% the following command:
+
+%\beamerdefaultoverlayspecification{<+->}
+
+
+
+
+%\newcommand{\myFT}[1]{\textbf{#1}\\}
+
+
+%\newcommand{\myF}[1]{\section{#1}\\}
+%\newcommand{\myF}[1]{\newpage \textbf{#1}\\}
+%\newcommand{\myP}{}
+%\newcommand{\myD}{\begin{document}}
+%\newcommand{\myED}{\end{document}}
+%\newcommand{\myTP}{\maketitle}
+
+
+%newcommand{\myF}[1]{\end{frame}\begin{frame} \frametitel{#1} }
+\newcommand{\myFT}[1]{ \frametitle{#1} }
+%\newcommand{\myD}{\begin{document} \begin{frame} }
+%\newcommand{\myED}{\end{frame}\end{document}}
+\newcommand{\myTP}{\titlepage}
+\newcommand{\myTPSE}{\thispagestyle{empty}}
+
+
+\newcommand{\myIt}{\myP \item}
+
+
+\newcommand{\FRS}{FRS }
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\deff}{\mathrm{Def}}
+\newcommand{\cha}{\mathrm{Char}}
+\newcommand{\Deff}{\mathrm{Def}}
+\newcommand{\Cha}{\mathrm{Char}}
+\newcommand{\irr}{\mathrm{irr}}
+\usepackage{graphicx}
+\renewcommand{\A}{\mathbb{A}}
+\renewcommand{\N}{\mathbb{N}}
+
+\newcommand{\bA}{\mathbb{A}}
+\newcommand{\bU}{\mathbb{U}}
+
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+
+\newcommand{\fX}{\mathfrak{X}}
+\newcommand{\fY}{\mathfrak{Y}}
+
+
+\newcommand{\myP}{\pause}
+\newcommand{\com}[1]{}
+\newcommand{\opt}[1]{{#1}}
+
+%\renewcommand{\myP}{}
+%\renewcommand{\com}[1]{\small{\color{red}{#1}}}
+%\renewcommand{\opt}[1]{}
+
+
+\title % (optional, use only with long paper titles)
+%[Analysis, Arithmetic, Geometry and Algebra]
+%{A Meeting Point for Analysis, Arithmetic, Geometry and Algebra}
+[WF-holonomicity of constructible distributions]%
+{WF-holonomicity of constructible distributions on non-Archimedean local fields}
+%
+%%\subtitle
+%%{$F$ a $p$-adic field} % (optional)
+%
+\author % (optional, use only with lots of authors)
+{A. Aizenbud}
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+
+%\institute[Massachusetts Institute of Technology] % (optional, but mostly needed)
+%{Massachusetts Institute of Technology}
+
+%\myD
+\begin{document}
+
+
+\begin{frame}
+\myTP
+\center{Joint with Raf Cluckers}
+
+$ $
+
+$ $
+
+\center{\url{http://www.wisdom.weizmann.ac.il/~aizenr/}}
+
+\end{frame}
+
+
+
+
+\begin{frame}
+\myFT{Distributions}
+
+\myP
+
+\begin{defn}
+\begin{itemize}
+\myIt
+Test functions -- smooth compactly supported functions / Schwartz functions.
+\myIt
+Distributions  -- functionals on  test functions.
+\end{itemize}
+\end{defn}
+\myP
+
+
+\begin{examples}
+Delta function $\delta$, its derivative $\delta'$,  any locally $L^1$ function, $|p| ^\lambda$
+\end{examples}
+\myP
+
+\textbf{Operations with distributions:}
+
+\begin{itemize}
+\myIt
+pullback
+\myIt
+push forward
+\myIt
+Fourier transform
+\myIt
+Derivation
+\myIt
+Algebraic operations: $+,\cdot,\boxtimes$
+\end{itemize}
+
+\end{frame}
+
+
+
+
+\begin{frame}
+\myFT{The Archimedean case}
+%\myTPSE
+\myP
+\begin{defn}
+Holonomic distributions --  distributions that satisfy lots of PDE:\myP
+
+
+Let $\xi \in \Sc^*(V)$ be a distribution on vector space. $\xi$ is holonomic iff \myP
+$$ \dim Char(\xi):=\dim(Zeros(\{Sym(D)|D\xi=0\}))=\dim V.$$
+\end{defn}
+\myP
+
+\begin{theorem}[Bernstein  $\sim$1970]
+\begin{itemize}
+\myIt
+the class of holonomic distributions is closed under all of  the operations above whenever these are defined
+\myIt $\dim Char(\xi) \geq \dim V$.
+\end{itemize}
+\end{theorem}
+\myP
+ \begin{theorem} [Kashiwara-Kawai-Sato, Malgrange, Gaber $\sim$1980]
+$Char(\xi)$  is co-isotropic.
+\end{theorem}
+\myP
+%\small{\quotebox{
+%$\text{``}$All the distributions which appear in nature are holonomic$\text{''}$
+\enquote{All the distributions which appear in nature are holonomic.}
+%}}
+\end{frame}
+
+
+\begin{frame}
+ \myFT{Wave front set}
+\myP
+\begin{observation}
+$\xi$ is smooth iff $\hat \xi$ is rapidly decaying.
+\end{observation}
+\myP
+\begin{defn}
+Let $\xi \in \Sc^*(V)$ is a distribution on vector space.
+\begin{itemize}
+\myIt
+We say that $\xi$ is smooth at point $x$ and direction $v$ if  $\widehat {\rho\xi}$ is rapidly decaying at direction $v$, where $ \rho $ is  a cut-off function of a small enough neighborhood of $x$
+\myIt $WF(\xi) = \{(x,v)\in  T^*V|\xi \text{ is not smooth at  } (x,v)\}$.
+\end{itemize}
+\end{defn}
+\myP
+
+
+\begin{theorem}[H\"{o}rmander  $\sim$1980]
+\begin{itemize}
+\myIt  $WF(\xi)$ is invariant w.r.t. diffeomorphisms.
+\myIt $WF(\xi) \subset Char(\xi)$.%:= Zeros(\{Sym(d)|D\xi=0\} $
+\end{itemize}
+\end{theorem}
+
+ \end{frame}
+
+
+\begin{frame}
+\myTPSE
+ \myFT{p-adic numbers}
+%\begin{footnotesize}
+{\fontsize{10.35}{10.35} \selectfont
+
+\begin{defn}
+\begin{itemize}
+\myIt
+p-adic numbers are \enquote{numbers} who have a \enquote{p-cimal} presentation which is finite after the  \enquote{p-cimal point} and possibly infinite before it.
+\end{itemize}
+Alternatively:
+\begin{itemize}
+\myIt
+The field of p-adic numbers $\Q_p$ is the completion of $\Q$ w.r.t. the p-adic norm:
+$$\left|p^k\frac{m}{n}\right| =p^{-k}, \quad \text{where: } gcd(p,n)= gcd (p,m)=1.$$
+\end{itemize}
+\end{defn}
+
+ \begin{itemize}
+\myIt
+  Although we consider p-adic numbers as arguments, the values of our functions are always complex.
+\myIt
+ Smooth functions on $\Q_p$ are locally constant functions.
+\myIt
+ Rapidly decaying functions are functions with compact support
+\myIt
+ This gives us the notion of distribution.
+\myIt
+ Instead of using the periodic exponent   $e^{ix}$ one uses a fixed additive character $\psi(x)$.
+\myIt
+ This gives us the notion of Fourier transform and wave front set.
+\myIt[ \frownie{}]
+No action of differential operators on distributions.
+ \end{itemize}
+%{\large  \frownie{}}   No action of differential operators on distributions
+%
+}
+%\end{footnotesize}
+
+\end{frame}
+
+
+
+
+\begin{frame}
+ \myFT{Wave front holonomicity}
+\myP
+\begin{theorem} [A. 2008]
+$WF(\xi)$ includes Lagrangian, in particular $\dim   WF(\xi) \geq \dim V$.
+\end{theorem}
+\myP
+\begin{defn}
+$\xi$ is WF-holonomic if  $WF(\xi)$ is isotropic. In particular  $\dim WF(\xi)=\dim V$.
+\end{defn}
+\myP
+\begin{theorem} [A.-Drinfeld 2011]
+\begin{itemize}
+\myIt  Many distributions with algebraic description (and their Fourier transforms)  are  WF-holonomic.
+\myIt WF-holonomicity is stable under proper push-forward and submersive pull-back.
+\end{itemize}
+\end{theorem}
+\myP
+%:-(
+{\large  \frownie{}}   WF-holonomicity is not  stable under Fourier transform.
+
+
+\end{frame}
+
+
+\begin{frame}
+ \myFT{Constructible functions}
+\myTPSE
+\myP
+\textbf{
+Functions that have a nice formula.
+}
+\myP
+{\small
+\begin{examples}
+\begin{itemize}
+\myIt
+Absolute value of a rational function.
+\myIt
+Valuation (log of the absolute value) of a rational function.
+\myIt
+$\psi$ composed with a rational function.
+\myIt Characteristic function of a ball.
+\end{itemize}
+\end{examples}
+\begin{defn}
+The algebra of constructible functions is the algebra generated by (generalizations of) the above examples.
+\end{defn}
+\myP
+ non-example: $\frac{1}{log}$.
+\myP
+\begin{theorem}[Clukers-Loeser 2005]
+The class of  constructible functions is closed under the above operations, whenever defined.
+\end{theorem}
+\myP
+\enquote{All the functions which appear in nature are constructible}
+}
+\end{frame}
+
+
+
+\begin{frame}
+\myFT{(p-adic) Wavelet transform}
+%{\color{red}{
+\myP
+\begin{defn}
+Let $ F $ be  a p-adic (more generally non-Archimedean local) field. \myP
+Define:\myP
+$$WL:\Sc^*(V)\to C^\infty( V \times F^ \times )  $$\myP
+$$ WL (\xi)(a,b):=\langle \xi ,1_{B(a,|b|)}\rangle  $$\myP
+\end{defn}
+%}}
+It is easy to see that WL is 1-1.
+\end{frame}
+
+
+\begin{frame}
+\myFT{Constructible distributions}
+\myP
+ \begin{defn}
+$\xi$  is constructible iff $WL(\xi)$ is constructible.
+\end{defn}
+
+\myP
+
+
+\begin{theorem}[Cluckers-Halupczok-Loeser-Raibaut, 2018]
+\begin{itemize}
+\myIt
+The class of constructible distributions is closed under all the above operations, whenever defined.
+\myIt Constructible distributions are smooth almost everywhere.
+\end{itemize}
+\end{theorem}
+
+\myP
+\enquote{All the distributions which appear in nature are constructible}
+
+\end{frame}
+
+
+
+
+\begin{frame}
+\myFT{Main Result}
+\myP
+
+\begin{theorem}[A.-Cluckers 2019]
+Constructible distributions are  WF-holonomic .
+\end{theorem}
+\myP
+%{\color{violet}{
+%\textbf{Main ingredients of the proof:}
+\begin{proof}[Main ingredients of the proof]
+\begin{itemize}
+%{\color{violet}{
+\myIt {\it Regularization:} a constructible distribution can be extended from an open set.
+
+\myIt {\it Resolution of singularities in the constructible (in fact, definable) setting.}
+
+\myIt {\it Key-Lemma:} a smooth constructible function on an open set can be extended to an holonomic constructible distribution.
+%}
+\end{itemize}
+\end{proof}
+%}}
+\end{frame}
+
+
+
+
+\begin{frame}
+%\myFT{Idea of the proof}
+\begin{proof}[Idea of the proof]
+
+\begin{itemize}
+%\color{violet}{
+\myIt $\xi|_U$ is smooth for open dense $U$.
+\myIt  Extend   $\xi|_U$  to an holonomic  constructible distribution $\xi'$.
+\myIt  Let $\eta= \xi' - \xi$ . We have $\dim supp( \eta )<\dim V$.
+\myIt  Resolve $Z=supp( \eta )$ by a smooth manifold:   $$p:M\to Z$$.
+\myIt  Let $Z'\subset Z$ open dense s.t. $p^{-1}(Z')\cong Z'$.
+\myIt  Extend $p^*(\eta|_{ Z' })$ to constructible distribution $\mu$ on  $M$.
+\myIt  By the induction assumption, $\mu$ is WF-holonomic.
+\myIt  Thus $p_*(\mu)$ is constructible  WF-holonomic.
+\myIt  By the induction assumption   $ p_*(\mu) -\eta$ is  WF-holonomic.
+%}
+\end{itemize}
+\end{proof}
+\end{frame}
+
+
+
+
+\begin{frame}
+%\myFT{Idea of the Proof the Key Lemma}
+\myFT{The Key Lemma}
+%\myTPSE
+%Idea of the proof of the Key Lemma
+\begin{small}
+\begin{keylemma}
+Let $f$ be a constructible function on an open (definable) set $U\subset V$. Then $f$ can be extended to a constructible WF-holonomic distribution on  $V$.
+\end{keylemma}
+\myP
+\begin{proof}[Idea of the Proof]
+\begin{itemize}
+\itemsep0em 
+%\color{violet}{
+\myIt WLOG we can assume that the function $f$ has the form:
+$\psi(p_1)|p_2|val(p_3)$
+\myIt  Using resolution of singularities we may assume that U is the complement of the coordinate hyper planes and  $p_i=u_i m_i$, where $u_i$ are units and $m_i$ are monomials.
+\myIt[{  \frownie{}}]   While $u_2$ and $u_3$ can be ignored, $u_1$ cannot.
+\myIt  Instead we can swallow it in $m_1$.
+\myIt  Now we prove the Key lemma for the complement of the origin.
+\myIt  We are using an inductive assumption both about the Key lemma and the main theorem.
+\myIt  Adding 1 point does not affect WF-holonomicity.
+%}
+\end{itemize}
+\end{proof}
+\end{small}
+
+\end{frame}
+
+
+
+\end{document}
+
