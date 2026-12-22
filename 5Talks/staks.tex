@@ -1,0 +1,641 @@
+%
+\documentclass{beamer}
+\usepackage{pdfpages}
+%\usepackage{graphicx}
+%\usepackage[export]{adjustbox}
+
+%\usepackage[latin1]{inputenc}
+%\usepackage{tikz}
+%\usetikzlibrary{shapes,arrows}
+%\usetikzlibrary{arrows.meta}
+%\usetikzlibrary{positioning}
+
+
+% % Define block styles
+% \tikzstyle{decision} = [diamond, draw, fill=blue!20,
+% text width=4.5em, text badly centered, node distance=3cm, inner sep=0pt]
+% \tikzstyle{block} = [rectangle, draw, fill=blue!20,
+% text width=5em, text centered, rounded corners, minimum height=4em]
+% \tikzstyle{bblock} = [rectangle, draw, fill=blue!20,
+% text width=8em, text centered, rounded corners, minimum height=4em]
+% \tikzstyle{line} = [draw, -latex']
+% \tikzstyle{bbblock} = [rectangle, draw, fill=blue!20,
+% text width=10em, text centered, rounded corners, minimum height=4em]
+% \tikzstyle{line} = [draw, -latex']
+%
+%
+% $Header: /cvsroot/latex-beamer/latex-beamer/solutions/generic-talks/generic-ornate-15min-45min.en.tex,v 1.4 2004/10/07 20:53:08 tantau Exp $
+ %\texhash
+
+% This file is a solution template for:
+
+% - Giving a talk on some subject.
+% - The talk is between 15min and 45min long.
+% - Style is ornate.
+
+
+
+% Copyright 2004 by Till Tantau <tantau@users.sourceforge.net>.
+%
+% In principle, this file can be redistributed and/or modified under
+% the terms of the GNU Public License, version 2.
+%
+% However, this file is supposed to be a template to be modified
+% for your own needs. For this reason, if you use this file as a
+% template and not specifically distribute it as part of a another
+% package/program, I grant the extra permission to freely copy and
+% modify this file as you see fit and even to delete this copyright
+% notice.
+
+
+\mode<presentation>
+{
+  \usetheme{Warsaw}
+  %\usetheme{CambridgeUS}
+  % or ...
+  % or whatever (possibly just delete it)
+  %\setbeamercovered{invisible}
+}
+%\addtobeamertemplate{footline}{%
+%    \vskip1pt%
+%    \setbeamertemplate{footline}[page number]%
+%    \setbeamercolor{page number in head/foot}{use=headline,fg=headline.fg,bg=headline.bg}
+%    \usebeamertemplate{footline}%
+%}
+
+
+\expandafter\def\expandafter\insertshorttitle\expandafter{%
+  \insertshorttitle\hfill%
+  \insertframenumber\,/\,\inserttotalframenumber}
+
+
+%\addtobeamertemplate{footline}[frame number]
+%\usetheme{Boadilla}
+
+
+\usepackage[english]{babel}
+% or whatever
+
+\usepackage[latin1]{inputenc}
+% or whatever
+%\usepackage[all]{xy}
+%\usepackage{xypic}
+\usepackage{times}
+\usepackage{ulem}
+\usepackage[T1]{fontenc}
+% Or whatever. Note that the encoding and the font should match. If T1
+% does not look nice, try deleting the line with the fontenc.
+%\newtheorem{theorem*}{Theorem}
+%\newtheorem*{lemma}{Lemma}
+\newtheorem*{proposition}{Proposition}
+\newtheorem*{keylemma}{Key Lemma}
+\newtheorem*{keylem}{Key Lemma}
+\newtheorem*{remark}{Remark}
+\newtheorem*{question}{Question}
+\newtheorem*{questions}{Questions}
+\newtheorem*{Task}{Task}
+\newtheorem*{cor}{Corollary}
+\newtheorem*{thm}{Theorem}
+
+
+%\newtheorem*{example}{Example}
+%\newtheorem*{theorem}{Theorem}
+%\newtheorem*{definition}{Definition}
+\newtheorem*{notation}{Notation}
+%\newtheorem*{result}{Result}
+%\newtheorem*{property}{}
+%\newtheorem*{corollary}{Corollary}
+%\newtheorem*{construction}{Construction}
+%\newtheorem*{case}{Case}
+\newtheorem*{conjecture}{Conjecture}
+\newtheorem*{setting}{Setting}
+\newtheorem*{flowchart}{Flowchart}
+\newtheorem*{addef}{"Definition"}
+\newtheorem*{adthm}{"Theorem"}
+\newtheorem*{adpf}{"Proof"}
+
+\newtheorem*{construction}{Construction}
+
+
+
+\newcommand{\R}{{\mathbb R}}
+\newcommand{\F}{{\mathbb F}}
+\newcommand{\C}{{\mathbb C}}
+%\newcommand{\Dist}{{\mathcal{D}}}
+\newcommand{\Dist}{\Sc^*}
+
+\newcommand{\Q}{{\mathbb Q}}
+\newcommand{\Z}{{\mathbb Z}}
+\newcommand{\Sc}{{\mathcal S}}
+\newcommand{\Fre}{{Fr\'{e}chet \,}}
+\newcommand{\Fou}{\mathcal F}
+\newcommand{\cM}{{\mathcal M}}
+
+
+\newcommand{\Matrix}[4]{ \left( \begin{array}{cc}  #1 & #2 \\  #3 & #4 \\ \end{array} \right) }
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\abs}[1]{\left\vert#1\right\vert}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\Cat}[1]{ {\mathfrak #1} }
+\newcommand{\Lie}[1]{ {\mathfrak #1} }
+\newcommand{\filt}[1]{ {\mathcal #1} }
+\newcommand{\scheme}[1]{\underline{ \mathbf{#1}}}
+\newcommand{\alg}[1]{\mathbf{#1}}
+\newcommand{\mc}[1]{\mathcal #1}
+\newcommand{\Hom}{ {\mbox{Hom}} }
+\newcommand{\Ext}{ {\mbox{Ext}} }
+\newcommand{\Ind}{ {\mbox{Ind}} }
+% \newcommand{\proof}{ {\sc Proof:} }
+% \newcommand{\qed}{\begin{flushright}Q.E.D \end{flushright}}
+\newcommand{\nats}{\mathbb N}
+\newcommand{\ints}{\mathbb Z}
+\newcommand{\rats}{\mathbb Q}
+\newcommand{\reals}{\mathbb R}
+\newcommand{\complex}{\mathbb C}
+\newcommand{\quats}{\mathbb H}
+\newcommand{\octs}{\mathbb O}
+\newcommand{\hecke}{\mathcal H}
+\newcommand{\fourier}{\mathcal F}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Gp}{\mathbb G}
+\newcommand{\adeles}{\mathbb A}
+%\newcommand{\eps}{\varepsilon}
+\newcommand{\To}{\longrightarrow}
+\newcommand{\BX}{\mathbf{B}(X)}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\DOP}{\mathbb{D}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Schwarz}{\mathcal{S}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\ZU}{\mathcal{Z}}
+\newcommand{\e}{\textbf{e}}
+\newcommand{\Orb}{\mathcal{O}}
+\newcommand{\Period}{\mathcal{P}}
+\newcommand{\isom}{\cong}
+\newcommand{\gK}{( \Lie{g}_\complex, K)}
+\newcommand{\J}{\mathcal J}
+\newcommand{\g}{{\mathfrak{g}}}
+\newcommand{\N}{{\mathcal N}}
+\newcommand{\h}{{\mathfrak{h}}}
+
+
+
+
+\newcommand{\speh}{\operatorname{Speh}}
+\newcommand{\aaa}{\mathfrak{a}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\mix}{\mathcal{M}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\www}{\mathfrak{W}}
+\newcommand{\ob}{\operatorname{ ob}}
+\newcommand{\bes}{\mathfrak{B}}
+\newcommand{\eisen}{\mathcal{E}}
+\newcommand{\rest}{\lvert}
+\newcommand{\sg}{\mathfrak{S}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\disc}{\Delta}
+\newcommand{\modulus}{\delta}
+\newcommand{\I}{\mathbb{I}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Ht}{H}
+\newcommand{\diff}{\mathfrak{d}}
+\newcommand{\triv}{{\bf 1}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\inv}{\operatorname{inv}}
+%\newcommand{\Ind}{\operatorname{Ind}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\match}[1]{\mathop{\leftrightarrow}\limits^{#1}}
+\newcommand{\der}[1]{\mathfrak{D}^{(#1)}}
+%\newcommand{\abs}[1]{\left|{#1}\right|}
+%\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\sprod}[2]{\left\langle#1,#2\right\rangle}
+
+
+\newcommand{\ff}{\mathbb{F}}
+\newcommand{\bbc}{\mathbb{C}}
+\newcommand{\bc}{\operatorname{bc}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\uu}{\mathcal{U}}
+%\newcommand{\hecke}{\mathcal{H}}
+\newcommand{\pp}{\mathcal{P}}
+\newcommand{\oo}{\mathcal{O}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\sss}{\mathcal{S}}
+\newcommand{\ww}{\mathcal{W}}
+\newcommand{\bb}{\mathcal{B}}
+\newcommand{\ii}{\mathcal{I}}
+\newcommand{\ccc}{\mathcal{C}}
+\newcommand{\nm}{\operatorname{Nm}}
+\newcommand{\bs}{\backslash}
+%\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\kk}{\mathfrak{K}}
+\newcommand{\zz}{\mathbb{Z}}
+\newcommand{\nn}{\mathbb{N}}
+\newcommand{\cc}{\mathbb{C}}
+\newcommand{\qq}{\mathbb{Q}}
+\newcommand{\rr}{\mathbb{R}}
+\newcommand{\aut}{\mathcal{A}}
+\newcommand{\Supp}{\mathrm{Supp}}
+%\newcommand{\g}{{\mathfrak{g}}}
+\newcommand{\proofend}{\hfill$\Box$\smallskip}
+\definecolor{DarkGreen}{rgb}{0,0.5,0}
+\newcommand{\Rami}[1]{{\color{red}{#1}}}
+
+
+
+
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\p}{\mathfrak{p}}
+\newcommand{\fv}{\mathfrak{v}}
+%\newcommand{\u}{\mathfrak{u}}
+\newcommand{\fu}{\mathfrak{u}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cP}{\mathcal P}
+
+%\newcommand{\A}{\mathbb{A}}
+%\title % (optional, use only with long paper titles)
+%{Fourier transform of algebraic measures}
+%
+%%\subtitle
+%%{$F$ a $p$-adic field} % (optional)
+%
+\author % (optional, use only with lots of authors)
+{A. Aizenbud}
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+
+\institute[Weizmann Institute of Science] % (optional, but mostly needed)
+{Weizmann Institute of Science}
+% - Use the \inst command only if there are several affiliations.
+% - Keep it simple, no one is interested in your street address.
+
+\date[] % (optional)
+%{August 14, 2008}
+
+%\subject{}
+% This is only inserted into the PDF information catalog. Can be left
+% out.
+
+
+
+% If you have a file called "university-logo-filename.xxx", where xxx
+% is a graphic format that can be processed by latex or pdflatex,
+% resp., then you can add a logo as follows:
+%
+%\pgfdeclareimage[height=0.5cm]{fiatslug}{fiatslug}
+%\logo{\pgfuseimage{fiatslug}}
+
+
+
+% Delete this, if you do not want the table of contents to pop up at
+% the beginning of each subsection:
+%\AtBeginSubsection[]
+%{
+%  \begin{frame}<beamer>
+%    \frametitle{Outline}
+%    \tableofcontents[currentsection,currentsubsection]
+%  \end{frame}
+%}
+
+
+% If you wish to uncover everything in a step-wise fashion, uncomment
+% the following command:
+
+%\beamerdefaultoverlayspecification{<+->}
+
+
+
+
+%\newcommand{\myFT}[1]{\textbf{#1}\\}
+
+
+%\newcommand{\myF}[1]{\section{#1}\\}
+%\newcommand{\myF}[1]{\newpage \textbf{#1}\\}
+%\newcommand{\myP}{}
+%\newcommand{\myD}{\begin{document}}
+%\newcommand{\myED}{\end{document}}
+%\newcommand{\myTP}{\maketitle}
+
+
+%newcommand{\myF}[1]{\end{frame}\begin{frame} \frametitel{#1} }
+\newcommand{\myFT}[1]{ \frametitle{#1} }
+%\newcommand{\myD}{\begin{document} \begin{frame} }
+%\newcommand{\myED}{\end{frame}\end{document}}
+\newcommand{\myTP}{\titlepage}
+\newcommand{\myTPSE}{\thispagestyle{empty}}
+
+
+\newcommand{\myIt}{\myP \item}
+
+
+\newcommand{\FRS}{FRS }
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\deff}{\mathrm{Def}}
+\newcommand{\cha}{\mathrm{Char}}
+\newcommand{\Deff}{\mathrm{Def}}
+\newcommand{\Cha}{\mathrm{Char}}
+\newcommand{\irr}{\mathrm{irr}}
+\usepackage{graphicx}
+\renewcommand{\A}{\mathbb{A}}
+\renewcommand{\N}{\mathbb{N}}
+
+\newcommand{\bA}{\mathbb{A}}
+\newcommand{\bU}{\mathbb{U}}
+
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+
+\newcommand{\fX}{\mathfrak{X}}
+\newcommand{\fY}{\mathfrak{Y}}
+
+
+\newcommand{\myP}{\pause}
+\newcommand{\com}[1]{}
+\newcommand{\opt}[1]{{#1}}
+
+%\renewcommand{\myP}{}
+%\renewcommand{\com}[1]{\small{\color{red}{#1}}}
+%\renewcommand{\opt}[1]{}
+
+
+\title % (optional, use only with long paper titles)
+%[Analysis, Arithmetic, Geometry and Algebra]
+%{A Meeting Point for Analysis, Arithmetic, Geometry and Algebra}
+[Point-wise surjective presentations of stacks]%
+{Point-wise surjective presentations of stacks, or why I am not afraid of (infinity) stacks anymore.}
+%
+%%\subtitle
+%%{$F$ a $p$-adic field} % (optional)
+%
+\author % (optional, use only with lots of authors)
+{A. Aizenbud}
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+
+%\institute[Massachusetts Institute of Technology] % (optional, but mostly needed)
+%{Massachusetts Institute of Technology}
+
+%\myD
+\begin{document}
+
+
+\begin{frame}
+\myTP
+\center{Joint with Nir Avni}
+
+$ $
+
+$ $
+
+\center{\url{http://www.wisdom.weizmann.ac.il/~aizenr/}}
+
+\end{frame}
+
+
+\begin{frame}
+
+\myFT{Motivation}
+Let a group $G$ act on a space $X$. In representation theory we are often intrested in objects on  $X$ wich are $G$ invariant.
+
+$ $\\
+
+\myP
+The collection of those objects usualy does not depend directly on $G$ and $X$ but only in the "qutiont" $X/G$.
+
+$ $\\
+
+\myP
+This qutiont is a groupoid or a (geometric/algebraic) stack.
+
+\end{frame}
+
+\begin{frame}
+
+\myFT{Groupoid objects}
+A Groupoid objects in the category of schemes is the following data:
+\begin{itemize}
+\myIt Schems $Ob,Mor$
+\myIt Smooth morphisms $s,t:Mor\to Ob$
+\myIt Morphisms:
+\begin{itemize}
+\myIt $i:Ob \to Mor$
+\myIt $inv:Mor\to Mor$
+\myIt $comp:Mor\times_{Ob} Mor \to Mor$ where the fiber product  $Mor\times_{Ob} Mor$ is taken w.r.t. the morphisms $t:Mor\to Ob$ and $s:Mor\to Ob$
+\end{itemize}
+\end{itemize}
+\myP
+s.t. for any scheme $S$ the tuple $$(Ob(S),Mor(S),s(S),t(S),i(S),inv(S),comp(S))$$ is a groupoid.
+
+\end{frame}
+
+
+\begin{frame}
+
+\myFT{The 2-category of Groupoids}
+A functor between two  gropoid objects $(Ob,Mor)$ and  $(Ob',Mor')$   is a pair of morphisms $Ob \to Ob'$ and $Mor \to Mor'$ That sutisfy some conditions.
+
+$ $
+
+\myP
+
+The colletion of gropoid objects  is  a 2-category. \myP By Yoneda's Lemma any groupoid object $\cX$ can be toght as a functor from the category of schemes to the 2-category of  groupoids:
+$$\cX(S)=Funct(S,\cX).$$
+
+\myP
+
+
+\begin{problem}
+The notion of a functor between two groupoid objects is not local on the sorse. \myP Namely, if $\cX=U_1 \cup U_2$ is an open cover and $\phi_i:U_i\to \cY$ are to functors that isomorphic when restricted to the intersection, we sometimes  can not find an extension to a functor $\cX\to \cY$
+\end{problem}
+
+\end{frame}
+
+\begin{frame}
+
+\myFT{from Groupoid to stacks}
+Solution -- Seteckification.
+\myP
+\begin{definition}
+Given  a groupoid $\cX$ we can define a functor $\fX$
+from the category of schems to the 2-category of  groupoids in the following way:\myP 
+The objects of $\fX(S)$ are given by an (etal) open cover $S'\to S$ and an object of $\cX(S')$  together with certion competability data.
+\myP Funtors wich are obtaind in such a way are called algebraic stacks
+\end{definition}
+\myP
+\begin{problem}
+The functor $\cX(S) \to \fX(S)$ is fully fatfull, but
+even in the case that $S$ is a spectroum of a filed it is not neeserly essentialy surjective.
+\end{problem}
+
+\end{frame}
+
+\begin{frame}
+
+\myFT{Main results}
+\begin{thm}[A.-Avni 2019]
+Let $\fX$ be an algebraic stack. Than $\fX$ can be repreesented by a groupoid $\cX=(Ob,Mor)$ s.t.
+\begin{itemize}
+\myIt The functor $\cX(F)\to\fX(F)$ is an equvivalence of categories if $F$ is  a finit filed or real closed filed
+\myIt If "the automorphism groups of object of $\fX$ are liniar" then  the functor $\cX(F)\to\fX(F)$ is an equvivalence for any filed $F$.
+\end{itemize}
+\end{thm}
+\myP
+\begin{remark}
+One can replace in the above theorem a filed $F$ with any henselian ring with residue fild $F$.
+\end{remark}
+
+\end{frame}
+\begin{frame}
+
+
+\myFT{Presentations of staks by a scheme}
+\begin{definition}
+A morphism $X^0 \to \fX$ of a scheme to an algebraic stack is called a presentation, if for any scheme $S$  the morphism
+$X^0\times_\fX S \to S$ is  smooth and surjective.
+\end{definition}
+\begin{itemize}
+\myIt
+Given a presentation  $X^0 \to \fX$ we can define $X^1:= X^0\times_\fX X_0$. The pair $(X^0,X^1)$ form a groupoid object.
+\myIt
+More generaly one can define $X^n:= X^0\times_\fX \cdots \times_\fX X^0$. The collection  $X^n$ form a symplisial object
+\end{itemize}
+\myP
+\begin{thm}[A.-Avni 2019]
+Let $\fX$ be an algebraic stack. Than there is a presentation  $X\to\fX$ s.t. the functor $X(F)\to\fX(F)$ is essentialy surjective, \myP under sutble asumptions on $\fX$ or $F$.
+\end{thm}
+
+\end{frame}
+
+\begin{frame}
+
+\myFT{Main steps in the proof}
+\thispagestyle{empty}
+{\small 
+\begin{thm}[A.-Avni 2019]
+Let $\fX$ be an algebraic stack. Then for any presentation $X \to \fX$ there is an integer $n$ s.t. for any $x \in \fX(F)$ there is a fild extension $E/F$ of degree $\leq n$ s.t. $x$ lies in the esential image of $X(E)\to \fX(E)$, \myP Under sutble asumptions on $\fX$ or $F$. 
+\end{thm}
+\myP
+Main construction:
+\begin{proposition}
+\begin{itemize}
+\myIt
+Given a presentation $\phi: X \to \fX$ and a fild extension $E/F$ %n integer $n$
+we can modify it to a presentation $\psi:X' \to \fX$ s.t. 
+\begin{center}
+(*) $\psi_F(X'(F))\supset \phi_E (X(E)) \cap \fX(F)$
+\end{center}
+%$$\psi_F(X'(F))\supset \phi_E (X(E)) \cap \fX(F)$$
+\myIt
+Moreover, given an integer $n$ one can find a presentation $\phi:X' \to \fX$ s.t.  condition  (*)  will be sutisfied for any field extension $E/F$ of degree $\leq n$.
+\myIt
+In general the construction of  $X'$  not nesseserly give a scheme but only an algebraic space, however if $\fX$ is an algebraic space and $X$ is affine then $X'$ is a scheme
+\end{itemize}
+\end{proposition}
+}
+\end{frame}
+
+\begin{frame}
+
+\myFT{Internal Hom}
+%\thispagestyle{empty}
+\begin{definition}
+\begin{itemize}
+\myIt
+ Let $X,Y$ be schemes. Concider the functor $X^Y:Schemes\to sets$ defined by
+$$X^Y(S)=Hom(Y\times S, X)$$
+\myIt
+ More generaly if $X,Y$ are $S$ schemes we can define $X^\wedge_S Y:Schemes_S\to sets$ by  $$X^\wedge_S Y(T)=Hom(Y\times_S T, X)$$
+\end{itemize}
+\end{definition}
+
+I make sence to requer the following:
+\begin{itemize}
+\myIt $Y$ is flat over $S$
+\myIt $Y$ is proper over $S$
+\myIt $Y$ is finit over $S$
+\end{itemize}
+
+
+\end{frame}
+
+\begin{frame}
+\myFT{Internal Hom}
+%\thispagestyle{empty}
+\begin{proposition}
+\begin{itemize}
+\myIt
+If $Y$ is etal over $S$ then $X^\wedge_S Y$ is representble by an algebraic space. 
+\myIt
+If in addition $X$ is quasi-projective then  $X^\wedge_S Y$ is representble by a scheme.
+\end{itemize}
+\end{proposition}
+\myP
+\begin{corollary} 
+Given 2 diagrams of schems of the same type we can define the internal hom between them.
+\end{corollary}
+\end{frame}
+
+
+
+\begin{frame}
+\myFT{The main construction}
+\thispagestyle{empty}
+{\small 
+\begin{construction}
+Let $X^0\to \fX$ be a presentation of a stak over a scheme $S$. Let $S^0\to S$ be a finit etal cover. 
+
+Let $$X^n:= X^0\times_\fX \cdots \times_\fX X^0$$ and $$S^n:= S^0\times_S \cdots \times_S S^0$$
+
+Let $X'=(X^\bullet)^\wedge_S{S^\bullet}$. 
+\end{construction}
+\myP
+In case that $S^0\to S$ is  a fild extansion $E/F$, The presentaion $X'\to\fX$ will sutisfy (*).
+\myP
+\begin{construction}
+Let $\bU_n \subset \bA^n$ be variety of all monic seperble polinomial of degree $\leq n$.
+\myP Let $\bU_n^0:=\{(p,x)\in\bU_n\times \bA^1|p(x)=0\}$.
+\end{construction}
+\myP
+Let $X'=(X_\bullet\times \bU_n) ^\wedge_{\bU_n}{\bU_n^\bullet}$. \myP
+The presentaion $X'\to\fX$ will sutisfy (*) for all fild extensions $E/F$ of degree $\leq n$. }
+\end{frame}
+
+
+
+\begin{frame}
+\myFT{Almost surjective presentations}
+\thispagestyle{empty}
+{\small
+\begin{thm}[A.-Avni 2019]
+Let $\fX$ be an algebraic stack. Then, under sutble asumptions on $\fX$ or $F$,  for any surjection $\phi: X \to \fX$ there is an integer $n$ s.t. 
+$$\fX(F)\subset \bigcup_{\dim_F E \leq n} \phi_E(X(E))$$
+%for any $x \in \fX(F)$ there is a fild extension $E/F$ of degree $\leq n$ s.t. $x$ lies in the esential image of $X(E)\to \fX(E)$, Under sutble asumptions on $\fX$ or $F$. 
+\end{thm}
+\myP
+\begin{proof}
+We prove the theorem by annalising the following spesial cases:
+\begin{itemize}
+\myIt $\fX$ is a scheme
+\myIt $\fX$ is an algebraic space
+\myIt $\fX=BG$ when $G \to S$ is a flat group scheme over a schem $S$.
+\myIt $\fX=BG$ when $G \to S$ is a flat group scheme over an algebraic space $S$.
+\myIt $\fX$ is a gerb.
+\myIt general case
+\end{itemize}
+\end{proof}
+}
+
+\end{frame}
+
+
+
+\end{document}
+
