@@ -1,0 +1,902 @@
+% 
+\documentclass[12pt]{article}
+\usepackage{amssymb,amsmath,amsthm,mathrsfs}
+\usepackage[usenames]{color}
+\usepackage{hyperref}
+\usepackage[all]{xy}
+\usepackage{xypic}
+\usepackage{graphicx}
+\usepackage{amscd}
+
+
+\oddsidemargin=0cm
+\evensidemargin=0cm
+
+\baselineskip 18pt \textwidth 16cm \sloppy \theoremstyle{plain}
+
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{notation}[theorem]{Notation}
+\newtheorem{condition}[theorem]{Condition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{thmdef}[theorem]{Theorem-Definition}
+
+\newtheorem{theoremABC}{Theorem}
+\renewcommand{\thetheoremABC}{\Alph{theoremABC}}
+\newtheorem{propositionABC}[theoremABC]{Proposition}
+
+
+\newcommand{\g}{\mathfrak g}
+\newcommand{\Z}{\mathbb Z}
+
+
+%\newcommand{\nir}[1]{{\color{red}{Nir: #1}}}
+%\newcommand{\Rami}[1]{{\color{blue}{#1}}}
+%\newcommand{\RamiA}[1]{{\color{blue}{#1}}}
+%\newcommand{\RamiQ}[1]{{\color{magenta}{Rami: #1}}}
+\newcommand{\RamiAlt}[1]{}
+\newcommand{\RamiAbout}[1]{}
+
+
+\newcommand{\lbl}[1]{\label{#1}{\color{blue}{#1}}}
+%\newcommand{\lbl}[1]{\label{#1}}
+
+
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\val}{val}
+\DeclareMathOperator{\ac}{ac}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\trace}{trace}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\red}{red}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\characteristic}{char}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\st}{st}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Rees}{Rees}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\linspan}{span}
+\DeclareMathOperator{\Def}{Def}
+\DeclareMathOperator{\Rep}{Rep}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Fr}{Fr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\VF}{{VF}}
+\DeclareMathOperator{\VG}{{VG}}
+\DeclareMathOperator{\RV}{{RV}}
+\DeclareMathOperator{\RF}{{RF}}
+\DeclareMathOperator{\ACVF}{ACVF}
+\DeclareMathOperator{\Witt}{Witt}
+\DeclareMathOperator{\Bor}{Bor}
+\DeclareMathOperator{\Vect}{Vect}
+
+% Local definitions
+\DeclareMathOperator{\Irr}{Irr}
+\newcommand{\FRS}{(FRS)}
+\newcommand{\A}{\mathbb A}
+%\newcommand{\pg}{multygraph}
+\newcommand{\Pg}{Polygraph}
+\newcommand{\pg}{polygraph}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%Rami added
+\usepackage[usenames,dvipsnames]{xcolor}
+%\usepackage{showkeys}
+
+
+
+%A blue link (color #0645AD = rgb(6,69,173) =       ) is a link to a page that currently exists within Wikipedia.
+%A dark blue link (#0B0080 = rgb(11,0,128) =       ) is a link to a page that has been visited already.
+\definecolor{dblue}{RGB}{6,69,173}
+\definecolor{lblue}{RGB}{11,0,128}
+
+\newcommand{\colorlinks}{true}
+
+\newcommand{\linkcolor}{lblue}
+\newcommand{\citecolor}{green}
+\newcommand{\urlcolor}{dblue}
+
+\newcommand{\linkbordercolor}{red}
+\newcommand{\citebordercolor}{green}
+\newcommand{\urlbordercolor}{cyan}
+
+%\usepackage[colorlinks=\colorlinks,linkbordercolor=\linkbordercolor, linkcolor=\linkcolor, citecolor=\citecolor, urlcolor=\urlcolor,urlbordercolor=\urlbordercolor,citebordercolor=\citebordercolor]{hyperref}
+\usepackage{hyperref}
+\hypersetup{colorlinks=\colorlinks,linkbordercolor=\linkbordercolor, linkcolor=\linkcolor, citecolor=\citecolor, urlcolor=\urlcolor,urlbordercolor=\urlbordercolor,citebordercolor=\citebordercolor}%
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%hyper Makros
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\newcommand{\hrefHid}[2]{
+\hypersetup{urlbordercolor={1 1 1}}%
+\hypersetup{urlcolor=black}%
+\href{#1}{#2}%
+\hypersetup{urlbordercolor=\urlbordercolor}%
+\hypersetup{urlcolor=\urlcolor}%
+}
+
+\newcommand{\inhref}[2]{\hyperref[#1]{#2}}
+
+\newcommand{\inhrefHid}[2]{%
+\hypersetup{linkbordercolor={1 1 1}}%
+\hypersetup{linkcolor=black}%
+\inhref{#1}{#2}%
+\hypersetup{linkbordercolor=\linkbordercolor}%
+\hypersetup{linkcolor=\linkcolor}%
+}
+
+\newcommand{\defHref}[3]{\newcommand{#1}[1][#3]{\href{#2}{##1}}}
+\newcommand{\defInhref}[3]{\newcommand{#1}[1][#3]{\inhref{#2}{##1}}}
+\newcommand{\defHrefHid}[3]{\newcommand{#1}[1][#3]{\hrefHid{#2}{##1}}}
+\newcommand{\defInhrefHid}[3]{\newcommand{#1}[1][#3]{\inhrefHid{#2}{##1}}}
+
+\newcommand{\defHrefBoth}[3]{%
+\expandafter\defHrefHid \csname #3Hid\endcsname {#1}{#2}%
+\expandafter\defHref \csname #3Vis\endcsname {#1}{#2}%
+}
+\newcommand{\defInhrefBoth}[3]{%
+  \expandafter\defInhrefHid \csname #3Hid\endcsname {#1}{#2}%
+  \expandafter\defInhref \csname #3Vis\endcsname {#1}{#2}%
+}
+
+
+\newcommand{\defHrefBothVis}[3]{%
+\defHrefBoth{#1}{#2}{#3}%
+\expandafter\defHref \csname #3\endcsname {#1}{#2}%
+}
+\newcommand{\defInhrefBothVis}[3]{%
+  \defInhrefBoth{#1}{#2}{#3}%
+  \expandafter\defInhref \csname #3\endcsname {#1}{#2}%
+}
+
+\newcommand{\defHrefBothHid}[3]{%
+\defHrefBoth{#1}{#2}{#3}%
+\expandafter\defHrefHid \csname #3\endcsname {#1}{#2}%
+}
+\newcommand{\defInhrefBothHid}[3]{%
+  \defInhrefBoth{#1}{#2}{#3}%
+  \expandafter\defInhrefHid \csname #3\endcsname {#1}{#2}%
+}
+
+
+%\newcommand{\defInhrefBoth}[4][Vis]{%
+%\expandafter\defInhrefHid \csname #4Hid\endcsname {#2}{#3}%
+%\expandafter\defInhref \csname #4Vis\endcsname {#2}{#3}%
+%\expandafter \let  \csname #4 \endcsname \expandafter \csname #4#1 \endcsname
+%\expandafter\newcommand \csname #4\endcsname%[1]%[#3]%
+%\expandafter \csname #4#1 \endcsname%
+%}
+
+
+\newcommand{\Href}[3]{%
+\href{#1}{#2}%
+\defHrefBothVis{#1}{#2}{#3}
+%\expandafter\defHref \csname #3\endcsname {#1}{#2}%
+}
+
+
+\newcommand{\Inhref}[3]{%
+\inhref{#1}{#2}%
+\defInhrefBothVis{#1}{#2}{#3}
+%\expandafter\defInhref \csname #3\endcsname {#1}{#2}%
+}
+
+
+\newcommand{\HrefHid}[3]{%
+\href{#1}{#2}%
+\defHrefBothHid{#1}{#2}{#3}
+%\expandafter\defHrefHid \csname #3\endcsname {#1}{#2}%
+}
+
+
+\newcommand{\InhrefHid}[3]{%
+\inhref{#1}{#2}%
+\defInhrefBothHid{#1}{#2}{#3}
+%\expandafter\defInhrefHid \csname #3\endcsname {#1}{#2}%
+}
+
+
+\newcommand{\wref}[2]{%
+\href{http://en.wikipedia.org/wiki/#1}{#2}%
+ }
+\newcommand{\wiki}[1]{%
+\wref{#1}{#1}%
+ }
+
+\newcommand{\Wref}[3]{%
+\Href{http://en.wikipedia.org/wiki/#1}{#2}{#3}%
+ }
+\newcommand{\Wiki}[2]{%
+\Wref{#1}{#1}{#2}%
+ }
+
+\newcommand{\hbibit}[3]{\bibitem[\href{#2}{#1}]{#3}}
+
+\newcommand{\term}[2]{%
+\label{#2}%
+\emph{#1}%
+ \globaldefs =1%
+%\defInhrefBothVis{#2}{#1}{#2}%
+\defInhrefBothHid{#2}{#1}{#2}%
+%\expandafter\defInhref \csname #2\endcsname{#2}{#1}%
+ \globaldefs =0%
+}
+
+
+
+
+
+
+
+\oddsidemargin=0cm
+%
+\evensidemargin=0cm
+%\textheight=22cm
+\baselineskip 18pt \textwidth 16cm \sloppy \theoremstyle{plain}
+
+
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{remark*}{Remark}
+%\newtheorem{lemma}[thm]{Lemma}
+%\newtheorem{proposition}[thm]{Proposition}
+%\newtheorem{remark}[thm]{Remark}
+%\newtheorem{rmk}[thm]{Remark}
+%\newtheorem{example}[thm]{Example}
+%\newtheorem{theorem}[thm]{Theorem}
+%\newtheorem{definition}[thm]{Definition}
+%\newtheorem{notation}[thm]{Notation}
+%\newtheorem{result}{Result}[section]
+%\newtheorem{property}[thm]{Property}
+%\newtheorem{corollary}[thm]{Corollary}
+%\newtheorem{construction}[thm]{Construction}
+%\newtheorem{case}{Case}
+%\newtheorem{conjecture}{Conjecture}
+\newtheorem*{conjecture*}{Conjecture}
+
+\newtheorem{introtheorem}{Theorem}
+\renewcommand{\theintrotheorem}{\Alph{introtheorem}}
+\newtheorem{introcorollary}[introtheorem]{Corollary}
+\newtheorem{introremark}[introtheorem]{Remark}
+
+
+
+
+\newcommand{\C}{\mathbb C}
+
+
+
+\DeclareMathOperator{\M}{Mat}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\spec}{Spec}
+\DeclareMathOperator{\Img}{Im}
+
+
+\newcommand{\R}{\mathbb{R}}
+
+\newcommand{\bs}{\backslash}
+\newcommand{\Sc}{{\mathcal S}}
+\newcommand{\Span}{{\operatorname{Span}}}
+\renewcommand{\dim}{{\operatorname{dim}}}
+%\newcommand{\gr}{{\operatorname{gr}}}
+%\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Supp}{{\operatorname{Supp}}}
+\renewcommand{\Hom}{{\operatorname{Hom}}}
+\newcommand{\oH}{\operatorname{H}}
+\newcommand{\charac}{\operatorname{char}}
+\newcommand{\et}{{\'{e}tale }}
+\newcommand{\irr}{\operatorname{Irr}}
+\newcommand{\Yoav}[1]{{\color{red}{Yoav: #1}}}
+
+
+\newcommand{\LS}{\mathcal{L}oc\mathcal{S}ys}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%Rami added end
+
+\newcommand{\Id}{\operatorname{Id}}
+
+\usepackage{varioref}
+
+\title{Relative Frobenius Formula}
+\author{Avraham Aizenbud, Nir Avni and Yoav Krauz}
+\begin{document}
+
+\maketitle
+\begin{abstract}
+{For a finite group $G$, Frobenius found a formula for the values of the function $\sum_{\Irr G} (\dim\, \pi)^{-s}$ for even integers $s$, where $\Irr G$ is the set of irreducible representations of $G$. We generalize this formula to the relative case: for a subgroup $H$, we find a formula for the values of the function $\sum_{\Irr G} (\dim\, \pi)^{-s} (\dim\, \pi ^H)^{-t}$. We apply our results to compute the E-polynomials of Fock--Goncharov spaces and to relate the Gelfand property to the geometry of generalized Fock--Goncharov spaces.}
+\end{abstract}
+
+\tableofcontents
+
+\section{Frobenius' formula}
+
+Let $S$ be a compact surface and let $G$ be a finite group. A {fundamental} formula of Frobenius relates the number of homomorphisms from the fundamental group of $S$ to $G$ and the dimensions of the {irreducible representations} of $G$:
+
+\begin{theorem}\label{thm:frob} Let $S$ be a compact surface of genus $k$ and let $G$ be a finite group. Then,
+\[
+|G|^{2k-1}\sum_{\pi \in \Irr\, G} (\dim\, \pi )^{2-2k}=|\Hom(\pi_1(S),G)|=| \left\{ (x_1,y_1,\ldots,x_k,y_k)\in G^{2k} \mid [x_1,y_1]\cdots[x_k,y_k]=1 \right\} |,
+\]
+where $\Irr G$ is the set of (isomorphism classes of) irreducible representations of $G$.
+\end{theorem} 
+
+For example, $k=0$ gives $\sum_{\pi \in \Irr\, G}(\dim\, \pi)^2=|G|$, whereas from $k=1$ we get
+\[
+|\Irr\, G|=\frac{1}{|G|}\cdot| \left\{ (x,y)\in G^2 \mid xy=yx \right\} |=\sum_{x\in G} \frac{|C_G(x)|}{|G|}=\sum_{x\in G} \frac{1}{|x^G|}=|G//G|.
+\]
+{Theorem \ref{thm:frob} also has versions for compact Lie groups and for pro-finite groups (see \cite{Wi,AA}).}
+
+Theorem \ref{thm:frob} is the case $g=1$ of the following theorem:
+
+\begin{theorem}\label{thm:frob.g} Let $G$ be a finite group and let $g \in G$. Then,
+\[|G|^{2k-1}\sum_{\pi \in \Irr\, G} (\dim\, \pi )^{1-2k}\chi_\pi(g)=
+| \left\{ (x_1,y_1,\ldots,x_k,y_k)\in G^{2k} \mid [x_1,y_1]\cdots[x_k,y_k]=g \right\}|.
+\]
+\end{theorem} 
+
+In this paper, we generalize Frobenius' formula to the relative case, i.e., we replace the representation theory of a group $G$ by the harmonic analysis on some $G$-space $X$. We apply our result for Gelfand pairs and the Hodge theory of Fock--Goncharov spaces.
+
+\section{Relative representation theory}
+Relative representation theory is motivated by the following example:
+{
+\begin{example}
+Let $H$ be a (finite) group, and consider $H$ as a $H \times H$-set via the action $$(h_1,h_2) \cdot h:= h_1 h h_2^{-1}.$$ Consider the space $\C[H]$ of complex-valued functions on $H$ as a  representation of $H \times H$. We have $$\C[H]=\bigoplus_{\pi \in \Irr H} \pi \otimes \pi^*.$$ 
+\end{example}
+This example shows that understanding the $H \times H$-representation $\C[H]$ ``is the same'' as understanding the representation theory of $H$. One can reformulate many concepts of the representation theory of $H$ in terms of the $H \times H$-representation $\mathbb{C}[H]$. Relative representation theory (also known as abstract harmonic analysis) deals with those concepts considered in a wider generality: a group $G$ acting on a set $X$ and the representation of $G$ on $\C[X]$.}
+
+%Often one stady the case when $X=G/K$ for some $K<G$, and often one pose %some restriction on $K$, for example to be a symetric subgroup (i.e. the %set of fix points of an involution). 
+
+Two important examples of representation theoretical concepts that have relative counterparts are Schur's Lemma, whose relative counterpart is the Gelfand property (see Definition \ref{def:Gelfand} below) and the notion of a character, whose relative  counterpart is the notion of spherical (or relative) character (see Definition \ref{def:sph.char} below).
+
+\section{Relative version of Frobenius' formula}
+We prove the following theorem in \S\ref{sec:pf}:
+\begin{theorem}\label{thm:main}
+Let $G$ be a finite group acting on a finite set $X$, {let $g\in G$, and let $k\in \mathbb{Z}_{\geq 0}$, $m\in \mathbb{Z}_{\geq 1}$.} Then:
+\begin{multline*}
+\sum_{\pi \in irr G}\frac{\dim(\Hom_G(\pi, \C[X]))^m}{\dim \pi^{m+2k-1}} \chi_\pi(g)= \frac{1}{\#G^{m+2k-1}} \cdot\\\cdot \#\{p_1,\dots p_m \in X,h_1,\dots h_m,a_1,\dots a_k,b_1,\dots b_k \in G|h_i\in G_{p_i},\prod_{i=1}^m h_i \cdot \prod_{i=1}^k [a_i, b_i]=g\}=\\
+=\frac{1}{\#G^{m+2k-1}}\sum_{h_2,\dots h_m,a_1,\dots a_k,b_1,\dots b_k \in G} \#X^{g^{-1}\cdot h_2 \cdots h_m  \cdot  [a_1, b_1] \cdots  [a_k, b_k] }\prod_{i=2}^m \#X^{h_i},
+%=\frac{1}{\#G^{m+2k-1}}\sum_{h_2,\dots h_m,a_1,\dots a_k,b_1,\dots b_k \in G} \#X^{g^{-1}\prod_{i=2}^m h_i \cdot \prod_{i=1}^k [a_i, b_i]}\prod_{i=2}^m \#X^{h_i}
+\end{multline*}
+%$\chi_\pi$ is the character (i.e. trace) of a representation $\pi$ and 
+where
+$[a,b]:=aba^{-1}b^{-1}$ is the commutator of $a$ and $b.$
+\end{theorem}
+
+In Appendix \ref{sec:sp.char} we reformulate this theorem in terms of spherical characters.
+
+\section{A criterion for  Gelfand pairs}
+Recall the definition of Gelfand pairs:
+\begin{definition} \label{def:Gelfand}
+Let $G$ be a finite group.
+\begin{enumerate}
+\item Assume that $G$ acts on a finite set $X$. We say that $X$ is multiplicity free if, for any $\pi \in \irr(G)$, we have
+$\dim \Hom_G(\pi,\C[X])\leq 1$.
+\item Let $H <G$. We say that $(G,H)$ is a Gelfand pair if $G/H$ is a multiplicity free $G$-set.
+\end{enumerate}
+\end{definition}
+Theorem \ref{thm:main} gives us the following criterion for  Gelfand pairs:
+%\ \nir{add more equivalent conditions}
+\begin{corollary}
+Let $H \subset G$ be a pair of groups, and let $X=G/H$. 
+Then the pair  $(G,H)$ is a Gelfand pair if and only if
+$$\sum_{g,h\in G} \#X^{[g,h]}= \sum_{g,h\in G} \#X^g \cdot \#X^h  \cdot  \#X^{gh}.$$
+\end{corollary}
+
+In fact, Theorem \ref{thm:main} implies also the following more general statement: %In order 
+\begin{corollary}
+Let $H \subset G$ be a pair of groups and let $X=G/H$. 
+For every $k, m\in \Z_{\geq 0}$ 
+%with $m \equiv k \mod 2$ 
+denote:
+$$f(k,m):= \sum_{h_1,\dots h_m,a_1,\dots a_k,b_1,\dots b_k \in G} \#X^{h_1 \cdots h_m  \cdot  [a_1, b_1] \cdots  [a_k, b_k] }\prod_{i=1}^m \#X^{h_i}.
+$$
+
+Then, the following are equivalent:
+\begin{itemize}
+\item The pair  $(G,H)$ is a Gelfand pair. 
+\item For every $k, m\in \Z_{\geq 0}$ and $0 <  l\leq k$, we have 
+$f(k-l,m)=f(k,m+2l).$
+\item For some $k, m\in \Z_{\geq 0}$ and $0<l\leq k$, we have
+$f(k-l,m)=f(k,m+2l).$
+\end{itemize}
+
+\end{corollary}
+
+\section{Fock--Goncharov spaces}
+
+
+Theorem \ref{thm:main} can also be interpreted as a counting formula for (generalized) Fock--Goncharov spaces, which we proceed to define. The setting for this section is as follows: let $\overline{S}$ be a compact surface, let $p_1,\ldots,p_m \in \overline{S}$, $m \geq 1$, be distinct points, {and denote $S=\overline{S}\smallsetminus \left\{ p_1,\ldots,p_m \right\}$. Such $S$ is called a surface of finite type}. Choose a base point $s\in S$ and, for each $i=1,\ldots,m$, choose a representative $\tau_i\in \pi_1(S,s)$ from the conjugacy class corresponding to a circle around $p_i$. 
+
+\begin{definition} Let $G$ be a group acting on a set $X$. An $X$-framed representation $\pi_1(S,s)\to G$ is a tuple $(\rho,x_1,\ldots,x_m)$, where $\rho : \pi_1(S,s) \rightarrow G$ is a homomorphism, and $x_i\in X$ satisfy $\rho(\tau_i)x_i=x_i$. The collection of all $X$-framed representations is denoted by $\widehat{\mathcal{X}}_{S,s,(\tau_i),G,X}$.
+\end{definition} 
+
+If $s'$ and $\tau_i'$ are different choices of a point and loops, then there is a bijection (depending on a choice of {a path} from $s$ to $s'$) between $\widehat{\mathcal{X}}_{S,s,(\tau_i),G,X}$ and  $\widehat{\mathcal{X}}_{S,s',(\tau'_i),G,X}$. When no confusion arises, we will omit $s$ and $\tau_i$ from the notation.
+
+If $\mathbf{G}$ is group scheme acting on a scheme $\mathbf X$, then the functor sending a scheme $T$ to $\widehat{\mathcal{X}}_{S,\mathbf G(T),\mathbf X(T)}$ {is} representable by a scheme that we denote by  $\widehat{\mathcal{X}}_{S,\mathbf G, \mathbf X}$. 
+
+\begin{definition} Let $\mathbf{G}$ be a group scheme acting on a scheme $\mathbf X$. {Then,}  $\mathbf G$ acts on $\widehat{\mathcal{X}}_{S,\mathbf G, \mathbf X}$, and we denote the quotient stack by $\mathcal{X}_{S,\mathbf G, \mathbf X}$. Similarly, if a group $G$ acts on a set $X$, we denote the quotient groupoid  $G \backslash \widehat{\mathcal{X}}_{S,G,X}$ by ${\mathcal{X}}_{S,G,X}$.
+\end{definition} 
+\begin{remark}
+$ $
+\begin{itemize}
+\item If $\mathbf X$ is the flag variety of a {reductive}  group $\mathbf G$, then the stack  $\mathcal{X}_{S,\mathbf G, \mathbf X}$ was defined in \cite{FG}. The authors of \cite{FG} {defined the notion of a framed $\mathbf{G}$ local system and }showed that {$\mathcal{X}_{S,\mathbf G, \mathbf X}$} is the moduli stack of framed $\mathbf G$ local systems on $S$ (see \cite[\S 2]{FG}). The notion of a framed $\mathbf G$ local system extends to general $\mathbf G$ and $\mathbf X${, and the same proof shows that $\mathcal{X}_{S,\mathbf G, \mathbf X}$ is the moduli space of framed $(\mathbf{G},\mathbf{X})$-local systems}.
+\item  If $\mathbf{G}$ is connected, then{, by Lang's Theorem,} $\mathcal{X}_{S,\mathbf G , \mathbf X}(\mathbb{F}_p) \cong \mathcal{X}_{S, \mathbf G(\mathbb{F}_p), \mathbf X (\mathbb{F}_p)}.$
+\end{itemize}
+\end{remark}
+
+
+In terms of the definitions above, Theorem \ref{thm:main} implies:
+\begin{theorem}\label{thm:vol}
+Let ${G}$ be a finite  group  acting on a finite set $X$. Then 
+$$\#\widehat{\mathcal{X}}_{S, G,  X}= {(\#G)^{1-\chi(S)}}\sum_{\pi \in \irr G}\frac{\dim(\Hom_G(\pi, \C[X]))^{\#(\overline S \smallsetminus S)}}{\dim \pi^{{-\chi(S)}}}, $$
+and 
+$$vol({\mathcal{X}}_{S, G,  X}):=\sum_{x \text{ is an isomorphism class of } \mathcal{X}_{S, G,  X}}  \frac{1}{\# Aut(x)}= {(\#G)^{-\chi(S)}}\sum_{\pi \in \irr G}\frac{\dim(\Hom_G(\pi, \C[X]))^{\#(\overline S \smallsetminus S)}}{\dim \pi^{{-\chi(S)}}}. $$
+\end{theorem} 
+
+\begin{corollary} 
+%\begin{enumerate} 
+Let $G$ be a finite group acting on a finite set $X$. The following are equivalent:
+\begin{itemize}
+\item $X$ is a multiplicity free $G$-space.
+\item For any two non-compact surfaces {of finite type} $S_1,S_2$ such that $\chi(S_1)=\chi(S_2)$, we have $vol({\mathcal{X}}_{S_1,G,X})=vol({\mathcal{X}}_{S_2,G,X})$.
+\item {There are} two non homeomorphic non-compact surfaces {of finite type} $S_1,S_2$ such that $\chi(S_1)=\chi(S_2)$ and $vol({\mathcal{X}}_{S_1,G,X})=vol({\mathcal{X}}_{S_2,G,X})$.
+\end{itemize}
+%\end{enumerate} 
+\end{corollary} 
+
+\begin{definition} 
+We say that a set $T$ of prime powers  is dense if, for any finite Galois extension $E/\mathbb Q$ and for any conjugacy class {$\gamma \subset Gal(E/\mathbb Q)$}, there exists $p^n\in T$ such that $p$ is unramified in $E$ and $\gamma =Fr_p^n$. 
+\end{definition} 
+\begin{remark}
+$ $
+\begin{itemize}
+\item The Chebotarev Density Theorem says that the set of all primes is dense.
+\item The Grothendieck trace formula implies that if $X_{1},X_{2}$ are two schemes such that $X_1(\mathbb{F}_q)=X_1(\mathbb{F}_q)$ {when $q$ ranges over a dense set of prime powers}, then  $X_1(\mathbb{F}_{p^n})=X_1(\mathbb{F}_{p^n})$ for almost all primes $p$ and for all natural numbers $n$.
+\end{itemize}
+\end{remark}
+
+%\begin{definition} 
+%E poly
+%\end{defnition} 
+%$ $
+The last corollary and \cite{Kat} implies:
+\begin{corollary} Let {$\mathbf{G}$ be a group scheme over $\mathbb{Z}$ acting} on a scheme $\mathbf X$. The following are equivalent:
+\begin{itemize}
+\item There is a dense set $T$ of prime powers such that, for any $q \in T$, the set $\mathbf X(\mathbb F_{q})$ is a multiplicity free $\mathbf G(\mathbb F_{q})$ space.
+\item For all but finitely many primes $p$ and for all $n$, the set $\mathbf X(\mathbb F_{p^n})$ is a multiplicity free $\mathbf G(\mathbb F_{p^n})$ space.
+\end{itemize}
+Moreover, if these conditions hold then, for any two non-compact surfaces $S_1,S_2$ such that $\chi(S_1)=\chi(S_2)$, the varieties $\widehat{\mathcal{X}}_{S_1,\mathbf{G},\mathbf{X}}$ and $\widehat{\mathcal{X}}_{S_2,\mathbf{G},\mathbf{X}}$ have the same E-polynomial\footnote{For the definition of the E-polynomial see e.g. \cite{Kat}}.
+\end{corollary} 
+
+We will now apply Theorem \ref{thm:vol} for the case of $\mathbf{GL}_n$ acting on its flag variety $\mathbf{Fl}_{n}$. Recall that, if $\lambda=(\lambda_1,\dots,\lambda_m)$ is a partition of $n$ and $\lambda^*$ is the conjugate partition, then $$h_\lambda(i,j)=\lambda_i-j+\lambda^*_j-i+1$$ is the length of the hook in the Young diagram corresponding to $\lambda$ passing through the box $(i,j)$. We prove the following:
+
+
+%Theorem \ref{thm:vol}, \cite[Chapter 10]{Jam}\RamiQ{In definition 10.19 he difine the notation $\dim(\mu)$ as some determinant, then he say that it will be a dimension of a certen submodule of the full induced. theorem 10.21 he give an explisit the expresion for  $\dim(\mu)$ that we use. In chapter 11 he define the relevant submodule $S(\mu)$ in theorem 12.12 he proves the inequalty $\dim(\mu)\leq \dim S(\mu)$. I do not know where he prove the other inequality. I also do not know whether he prove that the multiplisity of $S(\mu)$ is the dimension of the coresponding represntation of $S_n$} and \cite{Kat}  give us:
+
+\begin{theorem} \label{thm:vol.FG}
+$ $
+\begin{itemize}
+\item 
+$$
+vol\left ( {\mathcal{X}}_{S,\mathbf{GL}_n,\mathbf{Fl}_n}(\mathbb{F}_q) \right )= (n!)^{\#\overline{S}\smallsetminus S} \sum\limits_{\lambda \text{ is a partition of }n} q^{\sum_k (k-1)\lambda_k \chi(S)}\prod_{i,j\, :\, j \leq \lambda_i}\frac{(q^{h_{\lambda}(i,j)}-1)^{-\chi(S)}}{h_{\lambda}(i,j)^{\#\overline{S}\smallsetminus S}}.
+$$
+\item The $E$ polynomial of $\widehat{\mathcal{X}}_{S,\mathbf{GL}_n,\mathbf{Fl}_n}$ is 
+$$
+(n!)^{\#\overline{S}\smallsetminus S} \prod_{k=1}^n(x^ny^n-x^ky^k)   \sum\limits_{\lambda} (xy)^{\sum_k (k-1)\lambda_k \chi(S)}\prod_{i,j\, :\, j \leq \lambda_i}\frac{((xy)^{h_{\lambda}(i,j)}-1)^{-\chi(S)}}{h_{\lambda}(i,j)^{\#\overline{S}\smallsetminus S}}.
+$$
+
+\end{itemize}
+\end{theorem} 
+
+For the proof, we collect the following facts:
+
+\begin{proposition}[\cite{jam}] For every partition $\lambda$ of $n$, there exists a unique irreducible representation $R_\lambda$ of $\mathbf{GL}_n(\mathbb{F}_q)$ satisfying: \begin{itemize}
+\item $R_\lambda$ appears in the permutation representation $\mathbb{C}[\mathbf{GL}_n(\mathbb{F}_q) / \mathbf{P}_\lambda(\mathbb{F}_q)]$, where $\mathbf{P}_\lambda$ is the standard parabolic corresponding to $\lambda$ {(see \cite[Chapter 11]{jam})}.
+\item $R_\lambda$ does not appear in the permutation representation $\mathbb{C}[\mathbf{GL}_n(\mathbb{F}_q) / \mathbf{P}_\mu(\mathbb{F}_q)]$, for $\mu < \lambda$ {(see \cite[Chapter 15]{jam})}.
+\item {$$\dim R_\lambda=q^{\sum_k (k-1)\lambda_k} \frac{\#\GL_n(\mathbb{F}_q)}{\prod_{i,j: j \leq \lambda_i} (q^{h_\lambda(i,j)}-1)}.$$} {(see \cite[Page 2]{jam})}.
+\end{itemize} 
+\end{proposition} 
+
+Let $\mathbf{B}\subset \mathbf{GL}_n$ be the standard Borel. Taking $T_\lambda=R_\lambda ^{\mathbf{B}(\mathbb{F}_q)}$, we get
+
+\begin{corollary} \label{cor:T.lambda} For every partition $\lambda$ of $n$, {we have} \begin{itemize}
+\item $T_\lambda$ appears in the representation $\mathbb{C}[\mathbf{GL}_n(\mathbb{F}_q) / \mathbf{P}_\lambda(\mathbb{F}_q)]^{\mathbf{B}(\mathbb{F}_q)}$.
+\item $T_\lambda$ does not appear in the representation $\mathbb{C}[\mathbf{GL}_n(\mathbb{F}_q) / \mathbf{P}_\mu(\mathbb{F}_q)]^{\mathbf{B}(\mathbb{F}_q)}$, for $\mu < \lambda$.
+\end{itemize} 
+\end{corollary} 
+
+{The following is classical:}
+
+\begin{proposition} \label{prop:pi.lambda} For every partition $\lambda$ of $n$, there exists a unique irreducible representation $\pi_\lambda$ of $S_n$ satisfying: \begin{itemize}
+\item $\pi_\lambda$ appears in the permutation representation $\mathbb{C}[S_n / S_\lambda]$, where $S_{(\lambda_1,\ldots,\lambda_m)}=S_{\lambda_1} \times \cdots \times S_{\lambda_m} \subset S_n$.
+\item $\pi_\lambda$ does not appear in the permutation representation $\mathbb{C}[S_n / S_\mu]$, for $\mu < \lambda$.
+\item {$\dim \pi_\lambda=\frac{n!}{\prod_{i,j : i \leq \lambda_j}h_\lambda(i,j)}$.}
+\end{itemize} 
+\end{proposition} 
+
+
+\begin{proof}[Proof of Theorem \ref{thm:vol.FG}] Since $\dim \Hom(R_\lambda,\mathbb{C}[\mathbf{Fl}_n])=\dim T_\lambda$, it is enough to show that $\dim T_\lambda = \dim \pi_\lambda$, for every $\lambda$. Recall that the Hecke algebra {$H^{S_n}(t)$} corresponding to the Coxeter group $S_n$ is a (polynomial) one parameter family of algebras whose underlying vector space is $\mathbb{C}[S_n]$; we denote the product in $H^{S_n}(t)$ by $*_t$. Recall that the product $*_1$ is the convolution on $\mathbb{C}[S_n]$ and that, if $t$ is a prime power, then the product $*_t$ corresponds to the convolution in $\mathbb{C}[\mathbf{B}(\mathbb{F}_t) \backslash \mathbf{GL}_n(\mathbb{F}_t)/\mathbf{B}(\mathbb{F}_t)]$ under the identification $\mathbb{C}[\mathbf{B}(\mathbb{F}_t) \backslash \mathbf{GL}_n(\mathbb{F}_t)/\mathbf{B}(\mathbb{F}_t)] \cong \mathbb{C}[S_n]$ given by the Bruhat decomposition. Let $M_\lambda(t) \subset H^{S_n}(t)$ be the subspace of $S_\lambda$-(right)-invariant elements {of $\mathbb{C}[S_n]$}. For every prime power $t$, $M_\lambda(t)$ is an ideal, and, hence, the same is true for every $t$. Using the interpolation of the natural inner product, we get that, for $t\in \mathbb{R}_{\geq 1}$, the algebra $H^{S_n}(t)$ is semisimple, and, hence, there is an (analytic) trivialization of $H^{S_n}(t)$ over $\mathbb{R}_{\geq 1}$. Since there are only finitely many isomorphism types of representations of a given dimension, we get that $M_\lambda(t)$ can also be trivialized over $\mathbb{R}_{\geq 1}$. Corollary \ref{cor:T.lambda} and Proposition \ref{prop:pi.lambda} imply that, under the algebra isomorphism $\mathbb{C}[S_n] \rightarrow \mathbb{C}[\mathbf{B}(\mathbb{F}_q) \backslash \mathbf{GL}_n(\mathbb{F}_q)/\mathbf{B}(\mathbb{F}_q)]$, the modules $T_\lambda$ and $\pi_\lambda$ are isomorphic, and hence have the same dimension.
+\end{proof} 
+
+
+\section{Proof of Theorem \ref{thm:main}} \label{sec:pf}
+The case $k=0$, $m=1$ of theorem \ref{thm:main} is easy:
+%The proof of theorem \ref{thm:main} is based on the following lemma which %is the special case of theorem \ref{thm:main} for $k=0$, $m=1$:
+\begin{lemma}\label{lem:key}%[Key Lemma]
+Let $G$ be a finite group acting on a finite set $X$. Then:
+\begin{equation}\label{eq:key}
+\sum_{\pi \in \irr G}\dim(\Hom_G(\pi, \C[X]))\cdot \chi_\pi(g) =\chi_{\C[X]}(g)= \#X^g.
+\end{equation}
+ \end{lemma}
+
+%   \begin{proof}
+%  Consider the representation $\C[X]$. We have  a natural map $$\bigoplus_{\pi \in \irr G} \Hom(\pi, \C[X]) \otimes \pi \to \C[X].$$ By Maschke theorem and the Schur lemma this map is an isomorphism. \nir{do we really need the explanation? the claim is clear} Thus $$\chi_{\C[X]}(g)=\sum_{\pi \in \irr G}\dim(\Hom(\pi, \C[X]))\cdot \chi_\pi(g).$$  On the other hand
+% 
+% $$\chi_{\C[X]}(g)=\tr(g|_{\C[X]})=\#X^g.$$
+% 
+% This proves the assertion.
+%  \end{proof}
+
+In order to deduce the general case we  need a basic fact about convolution of characters. Recall that for two functions $f,g \in \C[G]$, the convolution is defined by $$\left(f \ast g\right)(h)=\sum_{u\in G}f(u)g(u^{-1}h).$$
+
+\begin{lemma}\label{lem:conv}
+For any $\pi,\tau \in \Irr G$ we have:
+$$\chi_\pi \ast \chi_\tau=\frac{\delta_{\pi,\tau} \#G}{\dim(\pi)}\chi_\pi.$$
+\end{lemma}
+Now we ready to prove the main theorem.
+ \begin{proof}[Proof of theorem \ref{thm:main}]
+ Applying Lemma \ref{lem:conv}, the assertion follows by convolving  \eqref{eq:key} with itself $m$ times and with  the formula in Theorem \ref{thm:frob.g}.
+\end{proof}
+
+
+% \begin{proof}[Proof of theorem \ref{thm:main.sph}]
+%It follows from theorem \ref{thm:main} and Lemma \ref{lem:sp.char.int} \end{proof}
+
+
+\section{Acknowledgments}
+We thank Inna Entova Aizenbud for a helpful conversation. A.A. was partially supported by ISF grant 687/13 and a Minerva foundation grant. N.A. was partially supported by NSF grant DMS-1303205. A.A. and N.A. were partially supported by BSF grant 2012247. {N.A. thanks the Weizmann Institute for hospitality.} 
+\appendix
+\section{An alternative proof of the Frobenus  formula}
+Lemma \ref{lem:key} gives an alternative proof of the  Frobenius formula (Theorem \ref{thm:frob}). 
+
+{Let $G$ be a finite group acting} on a finite set $X$. For a representation $\pi$ of $G$, define a function {on $X \times X$ by}
+\begin{equation}\label{eq:sphchar} \chi_\pi^X(x,y)=\frac{1}{\#G}\sum_{h\text{ : } hx=y}\chi_\pi(h).\end{equation}
+
+ \begin{lemma}\label{lem:sp.char}
+Consider the 2-sided action of $G\times G$ on $G$. Let $\pi$ be a representation of $G$. Then 
+$$ \chi_{\pi\otimes \pi^*}^G(1,g)=\frac{1}{\#G \dim\pi}\chi_\pi(g).$$
+ \end{lemma}
+\begin{proof}
+$$ \chi_{\pi\otimes \pi^*}^G(1,g)=\frac{1}{\#G} \sum_{h_{1},h_{2} \text{ : } h_1 h_2^{-1}=g}\chi_\pi(h_1) \chi_\pi(h_1^{-1}) =\frac{(\chi_\pi* \chi_\pi)(g)}{\#G} =\frac{1}{\#G \dim\pi}\chi_\pi(g),$$ where the last equality is by Lemma \ref{lem:conv}
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{thm:frob}]
+the case $k=1$ follows from the Lemma \ref{lem:key} and lemma \ref{lem:sp.char}. The general case follows by taking  convolution power of the case $k=1$ and using  Lemma \ref{lem:conv}.  
+\end{proof}
+\section{The spherical character}\label{sec:sp.char}
+The relative counterpart of the notion of the  character of a representation is given in the following definition:
+\begin{definition} \label{def:sph.char}
+Let $G$ be a finite group {acting} on a finite set $X$. Let $\pi$ be a representation of $G$. 
+\begin{enumerate}
+\item Let $\phi:\pi \to \C[X]$ and $\psi:\pi^* \to \C[X]$ be morphisms of representations. %(or more generally linear maps). 
+Denote by $\phi^t$ and $\psi^t$ the dual maps.
+We define the spherical character {$\chi_\pi^{\phi\otimes\psi}\in \C[X \times X]$} by $$\chi_\pi^{\phi\otimes \psi}(x,y)=\langle\phi^t(\delta_x),\psi^t(\delta_y) \rangle,$$
+ where $\delta_x\in \C[X]=\C[X]^*$ is the Kronecker  delta function supported at $x$.
+%\Yoav{This definition seems to not depend on $\pi$}
+\item This definition extends (by linearity) to the case when $\phi\otimes \psi$ is replaced by any element of $Hom(\pi,\C[X]) \otimes  Hom(\pi^*,\C[X])=End(Hom(\pi,\C[X]))$.
+%\item Define $$\chi_\pi^X:=\chi_\pi^{Id_{Hom(\pi,\C[X])}}.$$
+\end{enumerate}
+\end{definition}
+ \begin{lemma}\label{lem:sp.char.int}
+%\begin{equation}\label{eq:sphchar} \chi_\pi^X(x,y)=\frac{1}{\#G}\sum_{h\text{ s.t. } hx=y}\chi_\pi(h)\end{equation}
+$$\chi_\pi^X:=\chi_\pi^{Id_{Hom(\pi,\C[X])}}.$$
+ \end{lemma}
+\begin{proof}
+For $x\in X$, let $L_\pi^x:\Hom_G (\pi,\C[X]) \to \pi^*$ be the linear map defined by 
+$$\phi\in\Hom_G (\pi,\C[X])\mapsto \left(u\in\pi\mapsto \phi(u)(x)\right).$$
+Note that $\Hom_G (\pi,\C[X])$, $\Hom_G(\pi^*,\C[X])$ are naturally dual to each other by the pairing
+$$\langle \phi,\psi \rangle := \sum_{x\in X} \langle L_\pi^x \phi, L_{\pi^*}^x \psi \rangle
+\qquad \left(\phi\in\Hom_G (\pi,\C[X]);\ \psi\in\Hom_G(\pi^*,\C[X])\right)$$
+therefore we shall identify $\Hom_G (\pi^*,\C[X])$ with $\Hom_G(\pi,\C[X])^*$.
+
+Let $\phi\in\Hom_G (\pi,\C[X])$, $\psi\in\Hom_G(\pi^*,\C[X])$. Then by definition,
+$$\chi_\pi^{\phi\otimes \psi}(x,y)=\langle\phi^t(\delta_x),\psi^t(\delta_y) \rangle=\langle L_\pi^x \phi,L_{\pi^*}^y \psi \rangle=\langle\left(L_{\pi^*}^y\right)^t L_\pi^x \phi, \psi \rangle,$$
+{so $\chi_\pi^{Id_{Hom(\pi,\C[X])}}(x,y)=\tr\left(\left(L_{\pi^*}^y\right)^t L_\pi^x\right)$.}
+
+It is easy to see that $\left(L_{\pi}^x\right)^t:\pi\to\Hom_G(\pi^*,\C[X])$ can be computed by
+$$\forall u\in\pi,f\in\pi^*:
+\left(\left(L_{\pi}^x\right)^t u\right)(f)=\frac{1}{\#G}\sum_{h\in G} f\left(\pi(h)u\right)\delta_{hx}.
+$$
+%First, its range is in $\Hom_G(\pi^*,\C[X])$: Let $u\in\pi, f\in\pi^*, g\in G$. Then
+%\begin{multline*}
+%\left(\left(L_{\pi}^x\right)^t u\right)(\pi^* (g)f)=\frac{1}{\#G}\sum_{h\in %G} f\left(\pi(g^{-1}h)u\right)\delta_{hx}= \\
+%=\frac{1}{\#G}\sum_{h\in G} f\left(\pi(h)u\right)\delta_{ghx}=g\left(\left(L_{\pi}^x\right)^t %u\right)(f)
+%\end{multline*}
+%In addition, it is adjoint to $L_\pi ^x$. Indeed, let $u\in\pi, \phi\in\Hom_G(\pi,\C[X])$, then
+%$$
+%\langle \phi,\left(L_{\pi}^x\right)^t u \rangle = \sum_{z\in X}\left\langle %L_\pi^z \phi,\frac{1}{\#G}\sum_{h\in G}\delta_{hx,z}\pi(h)u\right\rangle=\frac{1}{\#G}\sum_{h\in %G}\left\langle L_\pi^{hx}\phi,\pi(h) u\right\rangle=\langle L_\pi^x \phi,u\rangle.
+%$$
+
+Now, {$\chi_\pi^{Id_{Hom(\pi,\C[X])}}=\tr\left(\left(L_{\pi^*}^y\right)^t L_\pi^x\right)=\tr\left(L_\pi^x\left(L_{\pi^*}^y\right)^t \right)$.} Note that $L_\pi^x\left(L_{\pi^*}^y\right)^t$ is the linear mapping $\pi^*\to\pi^*$ defined by
+$$
+\forall f\in\pi^*: \left(L_\pi^x\left(L_{\pi^*}^y\right)^t\right)f=\left(u\in\pi\mapsto
+\frac{1}{\#G}\sum_{h\in G} \langle u,\left(\pi^*(h)f\right)\rangle\delta_{hy,x}\right)=\frac{1}{\#G}\sum_{h\text{ s.t. }hy=x}\pi^*(h)f
+$$
+{so $$\chi_\pi^{Id_{Hom(\pi,\C[X])}}=\tr\left(L_\pi^x\left(L_{\pi^*}^y\right)^t \right)=\frac{1}{\#G}\sum_{h\text{ s.t. }hy=x}\chi_{\pi^*}(h)=\frac{1}{\#G}\sum_{h\text{ s.t. }hx=y}\chi_{\pi}(h)=\chi_\pi ^X(x,y)$$}
+
+\end{proof}
+%  \begin{lemma}\label{lem:sp.char}
+% Consider the 2-sided action of $G\times G$ on $G$. Let $\pi$ be a representation of $G$. Then 
+% $$ \chi_{\pi\otimes \pi^*}^G(1,g)=\frac{1}{\#G \dim\pi}\chi_\pi(g).$$
+%  \end{lemma}
+% \begin{proof}
+% %By \eqref{eq:sphchar}, we have
+% %\begin{multline*}
+% %\chi_{\pi\otimes\pi^*}^G (1,g) = \sum_{h\in G\times G \text{ s.t. } h\cdot 1=g}\chi_{\pi\otimes\pi^*}(h)=
+% %\sum_{u,v\in G \text{ s.t. } uv^{-1}=g}\chi_\pi (u) \chi_{\pi^*} (v) = \\
+% %=\sum_{v\in G} \chi_\pi (vg) \chi_{\pi^*} (v)=\sum_{v\in G} \chi_\pi (vg) \chi_\pi (v^{-1})=\frac{1}{\dim \pi}\chi_\pi (g)
+% %\end{multline*}
+% %\Yoav{As can be seen, there is a factor here. Assuming the former lemma, there would be an equality if we take instead the left action of $G$ on itself.}
+% 
+% Note that by Schur's lemma, all of the irreducible $G\times G$-subrepresentations of $\C[G]$ are of the form $\pi\otimes\pi^*$ for $\pi$ an irreducible representation of $G$, and any such representation appears with multiplicity 1. Therefore, $\Hom_{G\times G}(\pi\otimes \pi^*,\C[G])=\Hom_{G\times G}(\End(\pi),\C[G])$ is spanned by any nonzero element of it, for example $\phi:\End(\pi)\to \C[G]$ which is defined by
+% $$
+% \phi(A)=\sum_{x\in G} \tr(A \pi(x)^{-1})\delta_x
+% $$
+% and it can easily be seen that $\phi$ is a morphism of representations.
+% Similarly, $\Hom_{G\times G}((\pi\otimes \pi^*)^*,\C[G])=\Hom_{G\times G}(\End(\pi^*),\C[G])$ is spanned by $\psi:\End(\pi^*)\to\C[G]$ which is defined by
+% $$
+% \psi(A)=\sum_{x\in G} \tr(A (\pi^*)(x)^{-1})\delta_x
+% $$
+% Now, $\langle \phi,\psi\rangle=\sum_{x\in G} \tr (\left(\pi(x^{-1})\right)^t \pi^* (x) ^{-1})=\sum_{x\in G} \tr (\Id_{\pi^*})=\#G\cdot\dim\pi$, therefore $\Id_{\Hom_{G\times G}(\pi\otimes\pi^*,\C[G])}=\frac{1}{\#G\cdot\dim\pi}\phi\otimes\psi$, so $\chi_{\pi\otimes \pi^*}^G(1,g)=\frac{1}{\#G \dim\pi}\chi_{\pi\otimes \pi^*}^{\phi\otimes\psi}(1,g)=\frac{1}{\#G \dim\pi}\tr\left(\left(\pi(1)^{-1}\right)^t \pi^* (g)^{-1}\right)=\frac{\chi_\pi (g)}{\#G \dim \pi}$
+% \end{proof}
+% \begin{remark}
+% One can use Lemma ?? as the definition of the spherical character. This will make Lema ?? absolit, will shorten the prove of lemma ?? and will not efect the rest of the paper. However, this will not be competebal with the exisiting litrture, will hide the relatin betwin the notion of the character, and will be harder to generalize to the case of topological non-comact groups.
+%\end{remark}
+
+We reformulate Theorem \ref{thm:main} in terms of the spherical character:
+
+\begin{theorem}\label{thm:main.sph}
+Let $G$ be a finite group that acts on a  finite set $X$. Then:
+\begin{multline*}
+\sum_{\pi \in \irr G}\frac{\dim(\Hom_G(\pi, \C[X]))^m}{\dim \pi^{m+2k-1}} \chi^{X}_\pi(x_{1},x_{2})= \frac{1}{\#G^{m+2k}} \cdot\\\cdot \#\{p_1,\dots p_m \in X,h_1,\dots h_m,a_1,\dots a_k,b_1,\dots b_k \in G|h_i\in G_{p_i},\prod_{i=1}^m h_i \cdot \prod_{i=1}^k [a_i, b_i]\cdot x_1=x_2\}.
+\end{multline*}
+%Here $ \chi^{X}_\pi\in \C[X \times X]$ is the spherical character  of a representation $\pi$ w.r.t. the space $X$ as   defined in  \S \ref{sec:sp.char} below.
+\end{theorem}
+
+\begin{thebibliography}{KKMS73}
+
+\bibitem[AA]{AA} Aizenbud, A.; Avni, N.; {\em Representation growth and rational singularities of the moduli space of local systems}. \href{http://arxiv.org/abs/1307.0371}{Arxiv 1307.0371}, to appear in Inventiones Mathematicae.
+\bibitem[FG06]{FG}  V. Fock, A. Goncharov, {\it Moduli spaces of local systems and higher
+Teichmuller theory.} 
+Publications Mathematiques de l'Institut des Hautes Etudes Scientifiques
+103/1, (2006).
+
+\bibitem[HR08]{HR}
+T. Hausel, F. Rodriguez-Villegas,
+{\it Mixed Hodge polynomials of character varieties.}
+ Invent. Math. 174/3, (2008).
+\bibitem[Jam84]{jam} G.D. James, {\it Representations of general linear groups,} London Math. Soc. Lec. Notes Series, 94 (1984). 
+\bibitem[Kat08]{Kat}
+N. Katz, {\it
+Appendix of \cite{HR}: E-polynomials, zeta-equivalence, and polynomial-count varieties.} Invent. Math. 174/3, (2008).
+\bibitem[Wit91]{Wi} Witten, Edward \emph{On quantum gauge theories in two dimensions.} Comm. Math. Phys. 141 (1991), no. 1, 153--209.
+
+\end{thebibliography}
+
+
+\end{document}
+
+
+\section{Proof of the main results}
+The proof of theorem \ref{thm:main} is based on the following lemma which is the special case of theorem \ref{thm:main} for $k=0$, $m=1$:
+\begin{lemma}[Key Lemma]\label{lem:key}
+Let $G$ be a finite group that acts on a  finite set $X$. Then:
+\begin{equation}\label{eq:key}
+\sum_{\pi \in \irr G}\dim(\Hom(\pi, \C[X]))\cdot \chi_\pi(g) = \#X^g
+\end{equation}
+ \end{lemma}
+  \begin{proof}
+ Consider the representation $\C[X]$. We have  a natural map $$\bigoplus_{\pi \in \irr G} \Hom(\pi, \C[X]) \otimes \pi \to \C[X].$$ By Maschke theorem and the Schur lemma this map is an isomorphism.  Thus $$\chi_{\C[X]}(g)=\sum_{\pi \in \irr G}\dim(\Hom(\pi, \C[X]))\cdot \chi_\pi(g).$$  On the other hand
+
+$$\chi_{\C[X]}(g)=\tr(g|_{\C[X]})=\#X^g.$$
+
+This proves the assertion.
+ \end{proof}
+Using Lemma \ref{lem:sp.char.int}  we can reformulate this lemma in the language of spherical characters:
+  \begin{corollary}\label{cor:key}
+  $$\#G\sum_{\pi \in \irr G}\dim(\Hom(\pi, \C[X]))\cdot \chi^{X}_\pi(x,y) = \#\{p\in X,h\in g|hp=p,hx=y\}$$
+  \end{corollary}
+
+Applying this corollary for the case of the 2-sided action of $G\times G$ on $G$ we obtain the following version of the Frobenius formula: 
+ 
+  \begin{corollary}
+\begin{equation}\label{eq:frob}
+\sum_{\pi \in \irr G}\frac{|G|}{\dim(\pi)}\cdot \chi_\pi(g) ={} \#\{h_1,h_2|[h_1,h_2]=g\}
+\end{equation}
+  \end{corollary}
+  \begin{proof}
+  By corollary \ref{cor:key} and Lemma \ref{lem:sp.char} we have
+  $$\sum_{\pi \in \irr G}\frac{|G|}{\dim(\pi)}\cdot \chi_\pi(g)= \#\{p,h_1,h_2|h_1ph_2^{{-1}}=p,h_1gh_2^{{-1}}=1\}$$
+  We also have 
+  \begin{multline*}
+  \#\{p,h_1,h_2|h_1ph_2^{{-1}}=p,h_1gh_2^{{-1}}=1\}=\#\{p,h_1,h_2|h_1=ph_{2}p^{-1},h_1gh_2^{{-1}}=1\}=\\=\#\{p,h_2|ph_{2}p^{-1}gh_2^{{-1}}=1\}=\#\{p,h_2|g=ph_{2}^{-1}p^{-1}h_2\}.$$
+  \end{multline*}
+  This proves the assertion.
+
+% By the Key Lemma (Lemma ??) we have $$\sum_{\pi \in \irr (G\times G)}\dim(\Hom(\pi, \C[G]))\cdot \chi_\pi((g_1,g_2)) = \#G^{(g_1,g_2},$$
+% where we consider the 2-sided action of $G$ on $G \times G$. This implies:
+% 
+% $$\sum_{\pi \in \irr G} \chi_\pi(g_1),\chi_{\pi^*}(1) = \#G^{(g_1,g_2},$$
+  \end{proof}
+ 
+We will also need a basic fact about convolution of characters. Recall that for two functions $f,g \in \C[G]$, the convolution is defined by $$\left(f \ast g\right)(h)=\sum_{u\in G}f(u)g(u^{-1}h) $$
+
+\begin{lemma}\label{lem:conv}
+For any $\pi,\tau \in \irr G$ we have:
+$$\chi_\pi \ast \chi_\tau=\frac{\delta_{\pi,\tau} |G|}{\dim(\pi)}\chi_\pi$$
+\end{lemma}
+Now we ready to prove the main theorem.
+ \begin{proof}[Proof of theorem \ref{thm:main}]
+ Applying Lemma \ref{lem:conv}, the assertion follows from  convolving both sides of \eqref{eq:key} with themselves $m$ times and with the correspoding sides of \eqref{eq:frob}, $k$ times.
+\end{proof}
+
+ \begin{proof}[Proof of theorem \ref{thm:main.sph}]
+It follows from theorem \ref{thm:main} and Lemma \ref{lem:sp.char.int} \end{proof}
+
+
+
+\section{TQFT interpretation}
+
+\nir{The following is mostly a restatement of the results. We should check whether you can get this TFT as a special case of DW theory with some non-trivial cocycle.}
+
+Let $\Bor$ be the 2-dimensional cobordism category, i.e., the category whose objects are oriented compact one-dimensional manifolds, and whose morphisms are oriented cobordisms.
+
+\begin{definition} The category of marked cobordisms, $\Bor^p$, has the same objects as $\Bor$, the morphisms are $\Bor^p(M_1,M_2)=\Bor(M_1,M_2) \times \left\{ 0,1,\ldots \right\}$, and composition is defined as $(\Sigma_1,n_1)\circ_{\Bor^p}(\Sigma_2,n_2)=(\Sigma_1 \circ_{\Bor} \Sigma_2,n_1+n_2)$.
+\end{definition}
+
+We think of a morphism $(\Sigma,n)$ in $\Bor^p$ as a bordism together with $n$ marked points on $\Sigma$, up to diffeomorphism. Given a finite group $G$ acting on a finite set $X$, we construct a functor from $\Bor ^p$ to the category of vector spaces.
+
+Let $S$ be a surface. Recall that a $G$-local system on $S$ is a $G$-torsor $\mathcal{L} \rightarrow S$. To any $G$-torsor $\mathcal{L}$ we associate the cover $\mathcal{L}_X=\mathcal{L} \times_G X$ of $S$.
+
+\begin{definition} Let $(S,\partial S,p_1,\ldots,p_m)$ be an oriented marked surface with boundary. An $X$-framed $G$-local system on $S$ is a pair $(\mathcal{L},\beta)$, where $\mathcal{L}$ is a $G$-local system on $S\setminus \left\{ p_j \right\}$ and $\beta$ is a section of $\mathcal{L}_X$ in a neighborhood of $\left\{ p_j \right\}$. Denote the collection of all isomorphism classes of $X$-framed $G$-local systems by $\mathcal{X}_{G,X,S}$.
+\end{definition} 
+
+If $\partial S$ has $k$ connected components, we have a map $\Pi_{S}:\mathcal{X}_{G,X,S} \rightarrow \left( G // G \right) ^k$ taking a local system to its holonomies.
+
+\begin{definition} Define a functor $F:\Bor^p \rightarrow \Vect$ as follows: \begin{enumerate}
+\item On objects: $F \left( (S^1)^{\sqcup k} \right)= \left( \mathbb{C}[G]^G \right) ^{\otimes k}$.
+\item On morphisms: Given a morphism $\Sigma$, represent it as a marked surface with boundary $(S,\partial S,p_i)$ and define $F(\Sigma) \in \left( \mathbb{C}[G]^G \right) ^{k}$ to be the function $F(S)(\gamma_i)=| \Pi_{S} ^{-1} (\gamma_i) |$.
+\end{enumerate} 
+\end{definition} 
+
+\begin{proposition} \begin{enumerate}
+\item The map $F$ is a symmetric monoidal functor.
+\item If $\partial S = \emptyset$ and $S$ has $m$ punctures, we have
+\[
+F(S)=\sum_{\pi \in \Irr G} \frac{\dim \left( \Hom(\pi,\mathbb{C}[X] \right) ^m}{(\dim\, \pi)^{-\chi(S\setminus \left\{ p_j \right\})} }
+\]
+\end{enumerate} 
+\end{proposition} 
+
+We have another version of this theorem, in terms of the spherical character (See \S \ref{sec:sp.char} below):
+
+\begin{introtheorem}\label{thm:main.sph}
+Let $G$ be a finite group that acts on a  finite set $X$. Then:
+\begin{multline*}
+\sum_{\pi \in \irr G}\frac{\dim(\Hom(\pi, \C[X]))^m}{\dim \pi^{m+2k-1}} \chi^{X}_\pi(x_{1},x_{2})= \frac{1}{\#G^{m+2k}} \cdot\\\cdot \#\{p_1,\dots p_m \in X,h_1,\dots h_m,a_1,\dots a_k,b_1,\dots b_k \in G|h_i\in G_{p_i},\prod_{i=1}^m h_i \cdot \prod_{i=1}^k [a_i, b_i]\cdot x_1=x_2\}.
+\end{multline*}
+Here $ \chi^{X}_\pi\in \C[X \times X]$ is the spherical character  of a representation $\pi$ w.r.t. the space $X$ as   defined in  \S \ref{sec:sp.char} below.\end{introtheorem}
+
+\section{Acknowledgments}
+
+\end{document}
+
+ \begin{proof}
+ \begin{multline*}
+\sum_{\pi \in irr G}\frac{\dim(\Hom(\pi, \C[X]))^m}{\dim \pi^{m-1}} \chi_\pi(g)=\\=\frac{1}{\#G^{m-1}}  \#\{p_1,\dots p_m \in X,h_1,\dots h_m \in G|h_i\in G_{p_i},\prod_{i=1}^m h_i =g\}.
+\end{multline*}
+
+Now consieder the 2 sided action of $G \times G$ on $G$. Aplieng ?? to this case we get for any $g \in  G \times G$:
+ \begin{multline*}
+\sum_{\pi \in irr (G \times G)}\frac{\dim(\Hom(\pi, \C[G]))^m}{\dim \pi^{m-1}} \chi_\pi(g)=\\=\frac{1}{\#(G\times G)^{m-1}}  \#\{p_1,\dots p_m \in G,h_1,\dots h_m \in G \times G|h_i\in G_{p_i},\prod_{i=1}^m h_i =g\}.
+\end{multline*}
+This implies  for any $g \in  G$ and any $m\in \Z_{>0}$:
+
+ \begin{multline*}
+\sum_{\pi \in \irr G}\frac{\chi_{\pi}(g)}{\dim \pi^{2m-3} } =\sum_{\pi \in \irr G}\frac{\chi_{\pi}(g)\chi_{\pi^*}(1)}{\dim \pi^{m-1} \dim (\pi^*)^{m-1}} =\\=\frac{1}{\#G^{2m-2}}  \#\{p_1,\dots p_m ,a_1,\dots a_m,b_{1},\dots b_{m} \in G |a_ip_ib_i^{-1}=p_i,\prod_{i=1}^m a_i =g,\prod_{i=1}^m b_i =1\}\\=\frac{1}{\#G^{2m-2}}  \#\{p_1,\dots p_m ,b_1,\dots b_{m} \in G |\prod_{i=1}^m p_ib_ip_{i}^{-1} =g,\prod_{i=1}^m b_i =1\}.
+\end{multline*}
+Substituting $m=2$ we get
+ \begin{multline*}
+\sum_{\pi \in \irr G}\frac{\chi_\pi(g)}{\dim \pi} =\frac{1}{\#G^{2}}  \#\{p_1, p_2 ,b_{1},b_{2} \in G |\prod_{i=1}^2 p_ib_ip_{i}^{-1} =g,\prod_{i=1}^2 b_i =1\}=\\=\frac{1}{\#G^{2}}  \#\{p_1, p_2 ,b \in G | p_1bp_{1}^{-1}p_2b^{-1}p_{2}^{-1} =g\}=\frac{1}{\#G^{2}}  \#\{p_1, p_2 ,b \in G | p_1p_{2}^{-1}p_{2}b p_{2}^{-1}p_{2}p_{1}^{-1}p_2b^{-1}p_{2}^{-1} =g\}=\\=\frac{1}{\#G^{2}}  \#\{p_1, p_2 ,b \in G | [p_1p_{2}^{-1},p_{2}b p_{2}^{-1}] =g\}=\frac{1}{\#G^{2}}  \#\{p_{1},x,y \in G | [x,y] =g\}=\\=\frac{1}{\#G^{}}  \#\{x,y \in G | [x,y] =g\}.
+\end{multline*}
+
+Convolving ?? with itself $k$ times and with ??, and aplying Lemma ?? again we get the rquared formula.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Geometric fock-ganch.
+
+The setting for the next ?? definitions is the following: let $\Gamma$ be a finite group acting on a finite set $\Omega$, let $\overline{\Sigma}$ be a compact surface, and let $S \subset \overline{\Sigma}$ be a finite set. Denote $\Sigma=\overline{\Sigma}\smallsetminus S$. For each $s\in S$ choose a contractible neighborhood $U_s \subset \overline{\Sigma}$ of $s$.
+
+\begin{definition} A $\gamma$-local system on 
+\end{definition} 
+
+\begin{definition} Let $\mathcal{L}$ be a $G$-local system on $\Sigma$. An $\Omega$-framing of $\mathcal{L}$ is a choice, for each $s\in S$, of a section of the cover $\mathcal{L}_\Omega$ over $U_s \smallsetminus \left\{ s \right\}$.
+\end{definition} 
+
+\begin{definition} \begin{enumerate} 
+\item The Fock--Goncharov space of $(\overline{\Sigma},S,\Gamma,\Omega)$, denoted $\mathcal{X}_{\overline{\Sigma},S,\Gamma,\Omega}$, is the collection of all isomorphism classes of pairs $(\mathcal{L},\mathcal{F})$, where $\mathcal{L}$ is a $\Gamma$-local system on $\Sigma$ and $\mathcal{F}$ is an $\Omega$-framing of $\mathcal{L}$. 
+\item Fix $q\in \Sigma$. Let $\mathcal{Y}_{\overline{\Sigma},S,\Gamma,\Omega}$ denote the collection of isomorphism classes of triples $(\mathcal{L},\mathcal{F},\alpha)$, where $\mathcal{L}$ is a $\Gamma$-local system on $\Sigma$, $\mathcal{F}$ is an $\Omega$-framing of $\mathcal{L}$, and $\alpha$ is a trivialization of the fiber $\mathcal{L}_q$. \nir{find a good name for this framing}
+\end{enumerate} 
+\end{definition} 
+
+\begin{remark} The spaces ?? from \cite{FG} are the analogs of the spaces ?? defined above, but where $\Gamma$ is replaced by a reductive complex group $G(\mathbb{C})$, and $\Omega$ is either the flag variety $G(\mathbb{C})/B(\mathbb{C})$ or the universal affine bundle over it $G(\mathbb{C})/U(\mathbb{C})$. Taking $\Gamma=G(\mathbb{F}_q)$ and $\Omega=X(\mathbb{F}_q)$ gives the finite-field analog of ??.
+\end{remark} 
+
+\begin{theorem} Let $\overline{\Sigma},S,\Gamma,\Omega$ be as above. Then
+\[
+\left| \mathcal{Y}_{\overline{\Sigma},S,\Gamma,\Omega} \right|=??
+\]
+\end{theorem} 
+
+\begin{corollary} The E-polynomial of the space ?? from \cite{FG} is ??.
+\end{corollary} 
+
+\begin{corollary} Let $\overline{\Sigma},S,\Gamma,\Omega$ be as above. Then,
+\[
+\sum_{(\mathcal{L},\mathcal{F})\in \mathcal{X}_{\overline{\Sigma},S,\Gamma,\Omega}}\frac{1}{|\Aut(\mathcal{L},\mathcal{F})|}=??
+\]
+\end{corollary} 
+ \end{proof}

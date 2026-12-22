@@ -1,0 +1,3107 @@
+%&latex
+\documentclass[10pt,a4paper]{amsart}
+
+%SmoothTransfer_v6 - version created Jan 23, 2011 - revision according to referee remarks of American Journal. %More proofs and explanations, Appendix divided to A and B
+
+%SmoothTransfer_v5 - version created Feb 19, 2010 to submit to American Journal. %Introduction a bit enriched - with motivation and a remark.
+%SmoothTransfer_v4 - version created Jan 14, 2010 to put on the arXiv. Only %MSC 2010 and keywords added.
+%SmoothTransfer_v3 - version that contains some misprint corrections, inversion %formula and singular orbital integrals
+
+\usepackage{amsfonts,amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage[all]{xy}
+
+\usepackage{amssymb,amsthm,amsxtra}
+\usepackage[usenames]{color}
+
+\usepackage{amscd}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathrsfs}
+\usepackage{mathdots}
+
+
+\newtheorem*{theorem*}{Theorem}
+\newtheorem{lemma}{Lemma}[subsection]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{notation}[lemma]{Notation}
+%\newtheorem{result}{Result}[section]
+\newtheorem{property}[lemma]{Property}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{construction}[lemma]{Construction}
+\newtheorem{case}{Case}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem*{conjecture*}{Conjecture}
+
+\newtheorem{thm}[lemma]{Theorem}
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem{lem}[lemma]{Lemma}
+\newtheorem{defn}[lemma]{Definition}
+\newtheorem{notn}[lemma]{Notation}
+\newtheorem{cor}[lemma]{Corollary}
+\newtheorem{exm}[lemma]{Example}
+\newtheorem{exc}[lemma]{Exercise}
+\newtheorem{conj}[lemma]{Conjecture}
+\newtheorem{rem}[lemma]{Remark}
+\newtheorem{conc}[lemma]{Conclusion}
+
+\newtheorem{introtheorem}{Theorem}
+\renewcommand{\theintrotheorem}{\Alph{introtheorem}}
+\newtheorem{introcorollary}[introtheorem]{Corollary}
+\newtheorem{introthm}[introtheorem]{Theorem}
+\newtheorem{introlem}[introtheorem]{Lemma}
+\newtheorem{introremark}[introtheorem]{Remark}
+
+
+
+\oddsidemargin=0cm
+%
+\evensidemargin=0cm
+%\textheight=22cm
+\baselineskip 18pt \textwidth 16cm \sloppy \theoremstyle{plain}
+\newcommand{\ram}{\operatorname{ram}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\www}{\mathfrak{W}}
+\newcommand{\ob}{\operatorname{ ob}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\bc}{\operatorname{bc}}
+\newcommand{\symm}{\mathbb{S}}
+\newcommand{\res}{\operatorname{Res}_{s=1}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\bes}{\mathfrak{B}}
+\newcommand{\eisen}{\mathcal{E}}
+\newcommand{\rest}{\lvert}
+\newcommand{\dd}{\mathfrak{D}}
+\newcommand{\uu}{\mathcal{U}}
+\newcommand{\hh}{\mathcal{H}}
+\newcommand{\ff}{\mathcal{F}}
+\newcommand{\jj}{\mathfrak{J}}
+\newcommand{\pp}{\mathfrak{p}}
+\newcommand{\oo}{\mathcal{O}}
+\renewcommand{\P}{\mathcal{P}}
+\newcommand{\ch}{{\bf 1}}
+\newcommand{\sss}{\mathcal{S}}
+\newcommand{\ww}{\mathcal{W}}
+\newcommand{\bb}{\mathcal{B}}
+\newcommand{\ii}{\mathcal{I}}
+\newcommand{\LL}{\mathcal{L}}
+
+\newcommand{\ccc}{\mathcal{C}}
+\newcommand{\nm}{\operatorname{Nm}}
+\newcommand{\bs}{\backslash}
+\newcommand{\swrtz}{\mathcal{S}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Iso}{\operatorname{Iso}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\kk}{{\bf K}}
+\newcommand{\zz}{\mathbb{Z}}
+\newcommand{\nn}{\mathbb{N}}
+\newcommand{\cc}{\mathbb{C}}
+%\newcommand{\qq}{\mathbb{Q}}$c(D,\psi)$
+\newcommand{\rr}{\mathbb{R}}
+\newcommand{\disc}{\Delta}
+\newcommand{\modulus}{\delta}
+\newcommand{\aaa}{\mathfrak{a}}
+\newcommand{\aut}{\mathcal{A}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\I}{\mathbb{I}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Ht}{H}
+\newcommand{\schwartzp}{C_c^\infty(M_n(F))}
+\newcommand{\schwartz}{C_c^\infty(H_n(E/F))}
+\newcommand{\diff}{\mathfrak{d}}
+\newcommand{\triv}{{\bf 1}}
+\newcommand{\stab}{\operatorname{Stab}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\id}{\operatorname{Id}}
+\newcommand{\re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Ker}{\operatorname{Ker}}
+
+\newcommand{\vrel}{{v_{\operatorname{rel}}}}
+\newcommand{\vaux}{{v_{\operatorname{aux}}}}
+\newcommand{\vcusp}{{v_{\operatorname{cusp}}}}
+\newcommand{\match}[1]{\mathop{\longleftrightarrow}\limits^{#1}}
+\newcommand{\pperp}{\hbox{$\perp\hskip-6pt\perp$}}
+\newcommand{\N}{{\mathbb N}}
+\newcommand{\PP}{{\mathbb P}}
+\newcommand{\Z}{{\mathbb Z}}
+\newcommand{\Q}{{\mathbb Q}}
+\newcommand{\R}{{\mathbb R}}
+\newcommand{\bR}{{\mathbb R}}
+\newcommand{\C}{{\mathbb C}}
+\newcommand{\K}{{\mathbb K}}
+\newcommand{\F}{{\mathbb F}}
+\newcommand{\E}{{\mathcal E}}
+\newcommand{\proofend}{\hfill$\Box$\smallskip}
+\newcommand{\ko}{{\mathcal O}}
+\newcommand{\wx}{{\widetilde x}}
+\newcommand{\wz}{{\widetilde z}}
+\newcommand{\wa}{{\widetilde a}}
+\newcommand{\bz}{{\boldsymbol z}}
+\newcommand{\bp}{{\boldsymbol p}}
+\newcommand{\wy}{{\widetilde y}}
+\newcommand{\wc}{{\widetilde c}}
+\newcommand{\bi}{{\omega}}
+\newcommand{\bx}{{\boldsymbol x}}
+\newcommand{\Log}{{\operatorname{Log}}}
+\newcommand{\pr}{{\operatorname{pr}}}
+\newcommand{\Graph}{{\operatorname{Graph}}}
+\newcommand{\jet}{{\operatorname{jet}}}
+\newcommand{\Tor}{{\operatorname{Tor}}}
+\newcommand{\sqh}{{\operatorname{sqh}}}
+\newcommand{\const}{{\operatorname{const}}}
+\newcommand{\Arc}{{\operatorname{Arc}}}
+\newcommand{\Sing}{{\operatorname{Sing}}}
+\newcommand{\Span}{{\operatorname{Span}}}
+\newcommand{\Aut}{{\operatorname{Aut}}}
+\newcommand{\Int}{{\operatorname{Int}}}
+\newcommand{\Aff}{{\operatorname{Aff}}}
+\newcommand{\Area}{{\operatorname{Area}}}
+\newcommand{\val}{{\operatorname{Val}}}
+\newcommand{\conv}{{\operatorname{conv}}}
+\newcommand{\rk}{{\operatorname{rk}}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\ow}{{\overline w}}
+\newcommand{\ov}{{\overline v}}
+%\newcommand{\Sc}{{\mathcal S}}
+\newcommand{\G}{{\mathcal G}}
+\newcommand{\T}{{\mathcal T}}
+\newcommand{\red}{{\operatorname{red}}}
+\newcommand{\kc}{{\mathcal C}}
+\newcommand{\ki}{{\mathcal I}}
+\newcommand{\kj}{{\mathcal J}}
+\newcommand{\ke}{{\mathcal E}}
+\newcommand{\kz}{{\mathcal Z}}
+\newcommand{\tet}{{\theta}}
+\newcommand{\Del}{{\Delta}}
+\newcommand{\bet}{{\beta}}
+\newcommand{\mm}{{\mathfrak m}}
+\newcommand{\kap}{{\kappa}}
+\newcommand{\del}{{\delta}}
+\newcommand{\sig}{{\sigma}}
+\newcommand{\alp}{{\alpha}}
+\newcommand{\Sig}{{\Sigma}}
+\newcommand{\Gam}{{\Gamma}}
+\newcommand{\gam}{{\gamma}}
+\newcommand{\Lam}{{\Lambda}}
+\newcommand{\lam}{{\lambda}}
+\newcommand{\om}{{\omega}}
+\newcommand{\Fre}{{Fr\'{e}chet \,}}
+\newcommand{\lcctv}{{locally convex complete topological vector }}
+
+\newcommand{\et}{{\'{e}tale }}
+\newcommand{\tG}{{\widetilde{G}}}
+\newcommand{\tH}{{\widetilde{H}}}
+\newcommand{\tO}{{\widetilde{O}}}
+\newcommand{\Fou}{{\mathcal{F}}}
+\newcommand{\abs}[1]{\left|{#1}\right|}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\sprod}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\cC}{{C_c^{\infty}}}
+\newcommand{\cD}{{\mathcal{D}}}
+\newcommand{\g}{{\mathfrak{g}}}
+\newcommand{\h}{{\mathfrak{h}}}
+\newcommand{\z}{{\mathfrak{z}}}
+\newcommand{\cgot}{{\mathfrak{c}}}
+\newcommand{\Supp}{\mathrm{Supp}}
+\newcommand{\uG}{{\underline{G}}}
+\newcommand{\uH}{{\underline{H}}}
+\newcommand{\uX}{{\underline{X}}}
+\newcommand{\uU}{{\underline{U}}}
+\newcommand{\uV}{{\underline{V}}}
+\newcommand{\uW}{{\underline{W}}}
+\newcommand{\uY}{{\underline{Y}}}
+\newcommand{\uZ}{{\underline{Z}}}
+\newcommand{\gd}{\g^{\sigma}}
+\newcommand{\oF}{{\overline{F}}}
+\newcommand{\cO}{{\mathcal{O}}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\gl}{{\mathfrak{gl}}}
+\newcommand{\sll}{{\mathfrak{sl}}}
+\newcommand{\HC}{\operatorname{HC}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Mp}{\operatorname{Mp}}
+%\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Sc}{{\mathcal S}}
+\newcommand{\Lie}{\operatorname{Lie}}
+%\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\on}{\overline{n}}
+\newcommand{\n}{\mathfrak{n}}
+\newcommand{\ou}{\overline{u}}
+\newcommand{\hot}{\widehat{\otimes}}
+\newcommand{\ctp}{\widehat{\otimes}}
+\newcommand{\wO}{\widetilde{\Omega}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\gN}{\mathfrak{N}}
+\newcommand{\Chi}{\mathfrak{X}}
+\newcommand{\ot}{\leftarrow}
+\newcommand{\fS}{\mathfrak{S}}
+\newcommand{\fJ}{\mathfrak{J}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\RamiA}[1]{{#1}}
+\newcommand{\Rami}[1]{{#1}}
+\newcommand{\Dima}[1]{{#1}}
+\newcommand{\RD}[1]{{#1}}
+% \newcommand{\RamiA}[1]{{\color{red}{#1}}}
+% %\newcommand{\Rami}[1]{{\color{red}{#1}}}
+% %\newcommand{\Dima}[1]{{\color{magenta}{#1}}}
+% \newcommand{\Rami}[1]{{\color{blue}{#1}}}
+% \newcommand{\Dima}[1]{{\color{blue}{#1}}}
+% \newcommand{\RD}[1]{{\color{blue}{#1}}}
+
+
+\begin{document}
+
+\author{Avraham Aizenbud}
+%\address{Avraham Aizenbud, Faculty of Mathematics
+%and Computer Science, The Weizmann Institute of Science POB 26,
+%Rehovot 76100, ISRAEL.}
+\address{Avraham Aizenbud,
+Massachusetts Institute of Technology,
+Department of Mathematics,
+Cambridge, MA 02139 USA.}
+\email{aizenr@gmail.com}
+\urladdr{\url{http://math.mit.edu/~aizenr/}}
+
+\author{Dmitry Gourevitch}
+\address{Dmitry Gourevitch,
+Faculty of Mathematics and Computer Science,
+Weizmann Institute of Science,
+POB 26, Rehovot 76100, Israel }
+\email{dmitry.gourevitch@weizmann.ac.il}
+\urladdr{\url{http://www.wisdom.weizmann.ac.il/~dimagur}}
+\date{\today}
+\title[Smooth Transfer (the Archimedean case)]{Smooth Transfer of Kloosterman Integrals\\(the Archimedean case)}
+%\date{\today}
+\keywords{Orbital integral, coinvariants, Schwartz function, Jacquet transform, inversion formula. \\
+\indent 2010 MS Classification: 20G20, 22E30, 22E45.}
+%
+%2010 Mathematics Subject Classification:
+% 20G20         Linear algebraic groups over the reals, the complexes, the quaternions
+% 22E30         Analysis on real and complex Lie groups
+% 22E45         Representations of Lie and linear algebraic groups over real fields: analytic methods
+
+
+\begin{abstract}
+We establish the existence of a transfer, which is compatible with Kloosterman integrals, between Schwartz functions on $\GL_n(\R)$ and
+Schwartz functions on the variety of non-degenerate Hermitian forms.
+Namely, we consider
+an integral of a Schwartz function on $\GL_n(\R)$ along the orbits
+of the two sided action of the groups of upper and lower unipotent
+matrices twisted by a non-degenerate character. This gives a
+smooth function on the torus. We prove that the space of all
+functions obtained in such a way coincides with the space that is
+constructed analogously when $\GL_n(\R)$ is replaced with the variety
+of non-degenerate hermitian forms. We also obtain similar results
+for $\gl_n(\R)$.
+
+The non-Archimedean case is done in \cite{Jac1} and our
+proof is based on the ideas of this work.
+
+However we have to face additional
+%?? serious essential?
+difficulties that appear only in the Archimedean case.
+
+\RD{Those results are crucial for
+the comparison of
+the Kuznetsov trace formula and the relative trace
+formula of \RamiA{
+$GL_n$
+%$GL_n(E)$
+%(where $E$ is a quadratic extension)
+}
+with
+respect to the maximal unipotent subgroup and the unitary group, as done in
+ \cite{Jac3} and \cite{FLO}.}
+
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction}
+%Let E/F be a quadratic extension of local non-Archimedean fields, let  : Fï¿½ !
+%{ï¿½1} be the corresponding quadratic character, and let   : F ! Cï¿½ be a nontrivial
+%character.
+
+Let $N^n$ be the subgroup of upper triangular matrices in $GL_n$
+with unit diagonal, and let $A^n$ be the group of invertible
+diagonal matrices. We define a character $\theta : N^n(\R) \to
+\C^{\times}$ by $$\theta(u) = \exp(i \sum_{k=1}^{n-1} u_{k,k+1}).$$
+
+%The group $N^n(F) \times N^n(F)$ acts
+%on $GL(m, F)$ by $g \mapsto n_1^t g n_2$
+%, and the orbits that intersect $A^n(F)$ form a dense open subset
+%.
+Let $\Sc(GL_n(\R))$ be the space of Schwartz functions on
+$GL_n(\R)$. We define a map $\Omega: \Sc(GL_n(\R)) \to
+C^\infty(A^n)$ by
+$$\Omega(\Phi)(a):=
+\int_
+{(u_1,u_2) \in N^n(\R)\times N^n(\R)}
+\Phi(u_1^t a u_2) \theta(u_1 u_2) du_1 du_2.$$
+
+Similarly, we let $S^n(\C)$ be the space of non-degenerate Hermitian matrices $n \times n$ .
+We define a map $\Omega: \Sc(S^n(\C)) \to C^\infty(A^n)$ by
+$$\Omega(\Psi)(a):=
+\int_
+{u \in N^n(\C)}
+\Psi(\overline{u}^t a u) \theta(u \overline{u}) du.$$
+
+We say that $\Phi \in \Sc(GL_n(\R))$ \textit{matches} $\Psi \in
+\Sc(S^n(\C))$ if for every $a \in A^n(F)$ , we have
+$$\Omega(\Phi)(a) =
+ \gamma(a) \Omega(\Psi)(a),$$
+where
+$$ \gamma(a):= sign(a_1)sign(a_1a_2)...sign(a_1a_2, . . . , a_{n-1}) \text{ for } a = diag(a_1, a_2,..., a_n).$$
+
+The main theorem of this paper is
+
+\begin{introthm} \label{Main}
+For every $\Phi \in \Sc(GL_n(\R))$ there is a matching $\Psi \in \Sc(S^n(\C))$, and conversely.
+\end{introthm}
+We also prove a similar theorem for $\gl_n$.
+
+We also consider non-regular orbital integrals and prove that if
+two functions match then their non-regular orbital integrals are
+also equal (up to a suitable transfer factor). This implies in
+particular that regular orbital integrals are dense in all orbital
+integrals.
+\subsection{Motivation and related works}
+The motivation for this paper comes from the relative trace formula, and its use for comparison of representation theories of different groups. For a background on the relevant relative trace formula and its connection with the problems studied in this paper we refer the reader to \cite{Jac3,FLO}.
+
+Now we will give a brief description of this connection.
+
+The study of $Ad(G)$-invariant distributions on a group $G$ is closely related to the study of representation theory of $G$. One can replace the study of $Ad(G)$-invariant distributions on $G$ by the study of $Ad(G)$-orbital integrals. Similarly, the study of two-sided $H_1 \times H_2$-orbital integrals on $G$ is  closely related to harmonic analysis on $G/H_1$ and on $G/H_2$. Here, $H_1,H_2<G$ are subgroups. Those relations become efficient in view of the trace formula and the relative trace formula.
+
+Therefore in order to compare the harmonic analysis on $G/H_1$ and $G/H_2$ to  harmonic analysis on $G'/H'_1$ and $G'/H'_2$ using the relative trace formula one has to compare the orbital integrals.
+Here, $H'_1,H'_2<G'$ is another triple of groups which is believed to be connected to $H_1,H_2<G$.
+
+The present work is relevant to the comparison of the triple $GL_n(F),N^n(F),N^n(F)$ and the triple $GL_n(E),N^n(E),U(E)$, where $E$ is a quadratic extension of $F$ and $U$ denotes the unitary group.
+Since one has to use the adelic trace formula in order to efficiently relate orbital integrals to harmonic analysis, one has to use the corresponding fundamental lemma, conjectured in \cite{JacYe} and proven in \cite{Ngo1,Ngo2,JacFundLem}.
+
+
+Also, in order to turn the local comparison into an adelic comparison one needs the local comparison over both Archimedean and non-Archimedean local fields. In this paper we consider only the Archimedean case.
+%\subsection{Related works}  $ $\\
+The non-Archimedean
+counterpart of this paper is done in \cite{Jac1,JacSing} and our
+proof is based on the ideas of these works.
+%follows the same lines.
+However we have to face additional
+difficulties that appear only in the Archimedean case.
+%
+%The motivation of this problem is coming from the comparison of
+%the Kuznetsov   trace formula for $GL_n$ and the relative trace
+%formula for a quadratic extension of scalars of $GL_n$ with
+%respect to the maximal unipotent subgroup and the unitary group.
+%This comparison is needed in order to connect unitary periods and
+%base change. The Archimedean case is important if one is
+%interested in unitary groups which are not quasi-split over the
+%Archimedean places. For more details we refer the reader to
+%\cite{Jac1}, \cite{Jac3} and \cite{FLO}
+%For the motivation of this problem we refer the reader to
+%\cite{Jac1}.
+
+In the case of $\GL(2,\R)$, Theorem \ref{Main} was proven in \cite{Jac2Real}, using different methods.
+
+\subsection{A sketch of the proof}  $ $
+
+First we show that the theorem for $\gl_n$ implies the theorem for
+$\GL_n$. Then we prove the theorem for $\gl_n$ by induction. We
+construct certain open sets $O_i \subset \gl_n(\R)$ (for their definition
+see \S\S \ref{SubsecNot}) and use the \textit{intermediate
+Kloosterman integrals} in order to describe $\Omega(\Sc(O_i))$ in
+terms of $\Omega(\Sc(GL_i(\R)))$ and $\Omega(\Sc(gl_{n-i}(\R)))$.
+This gives a smooth matching for $\Sc(O_i)$ by the induction
+hypothesis. We denote $U:= \bigcup O_i$ and $Z:=\gl_n(\R)-U$ and obtain by
+partition of unity smooth matching for $\Sc(U)$.
+
+Then we use an important fact. Namely, if $\Phi$ matches $\Psi$
+then the Fourier transform of $\Phi$ matches the Fourier transform
+of $\Psi$ multiplied by a constant. This is proven in \cite{Jac1}
+in the non-Archimedean case and the same proof holds in the
+Archimedean case. The proof of this fact is based on an explicit
+formula for the Kloosterman integral of the Fourier transform of
+$\Phi$ in terms of the Kloosterman integral of $\Phi$ (see Theorem
+\ref{SecondIng}).  We call the right hand side of this formula the
+Jacquet transform of $\Omega(\Phi)$.
+
+In order to complete the proof of the main theorem we prove the
+following Key Lemma.
+\begin{introlem} \label{IntroKeyLem}
+Let $N^n \times N^n$ act on $\gl_{n}$ by $x \mapsto u_1^t x u_2$. Let $\chi$ denote the character of $N^n \times N^n$ defined by $\chi (u_1,u_2)=\theta(u_1u_2)$.
+
+Then any function in $\Sc(\gl_{n}(\R))$ can be written as a sum $f+g+h$
+s.t. $f$ is a Schwartz function on $U$, the Fourier transform
+of $g$ is a Schwartz function on $U$ and $h$ is a
+function that annihilates any $(N^n \times N^n, \chi)-$
+equivariant distribution on $\gl_{n}(\R)$
+and in particular
+$\Omega(h)=0$.
+\begin{introremark}
+%Our proof of the main theorem gives an recursive  discription of the space $\Omega(\Sc(gl_{n}(\R)))$.
+%namly we prove that this spase is the sum of the spase $\Omega(\Sc(U))$ and its Jacquet transform.
+%the space $\Omega(\Sc(U))$ is the sum of the spases $\Omega(O_i)$ and those spaces can be described in terms of  $\Omega(\Sc(gl_i(\R)))$ and
+%$\Omega(\Sc(gl_{n-i}(\R))).$
+Our proof of the main theorem gives a recursive description of the space
+$\Omega(\Sc(gl_{n}(\R)))$. Namely we prove that this space is the
+sum of the space $\Omega(\Sc(U))$ and its Jacquet transform. The
+space $\Omega(\Sc(U))$ is the sum of the spaces $\Omega(O_i)$ and
+those spaces can be described in terms of $\Omega(\Sc(gl_i(\R)))$
+and $\Omega(\Sc(gl_{n-i}(\R))).$
+\end{introremark}
+
+\end{introlem}
+
+\subsection{The spaces of functions considered}  $ $
+
+Since the proof relies on Fourier transform, in the Archimedean case it would not be appropriate to consider the space of smooth compactly supported functions. Therefore we had to work with Schwartz functions. Theories of Schwartz functions were developed by various authors in various generalities. We chose for this problem the version developed in \cite{AG_Sc,AG_RhamShap} in the generality of Nash (i.e. smooth semi-algebraic) manifolds. In Appendices \ref{AppSchwartz} and \ref{AppCoinv} of the present paper we develop further the tools for working with Schwartz functions from \cite{AG_Sc,AG_RhamShap} and \cite[Appendix B]{AG_HC}, for the purposes of this paper.
+
+
+\subsection{Difficulties that we encounter in the Archimedean case}  $ $
+
+Roughly speaking, most of the additional difficulties in the
+Archimedean case come from the fact that the space of Schwartz
+functions in the Archimedean case is a topological vector space
+unlike the space of Schwartz functions in the non-Archimedean case
+which is just a vector space. Part of those difficulties are
+technical and can be overcome using the theory of nuclear \Fre
+spaces. However there are more essential difficulties in the Key
+Lemma. Namely, in the non-Archimedean case the Key lemma is
+equivalent to the following one
+
+\begin{introlem} \label{NonArchKeyLem}
+Any $(N^n \times N^n, \chi)$-equivariant distribution on
+$\gl_{n}(\R)$ supported on $Z$, whose Fourier transform is also
+supported on $Z$, vanishes.
+\end{introlem}
+Note that even this lemma is harder in the Archimedean since we
+have to deal with transversal derivatives. However, this
+difficulty is overcome using the fact that the transversal derivatives
+are controlled by the action of stabilizer of a point on the
+normal space to its orbit. This actio is rather simple since it
+is an algebraic action of a unipotent group.
+
+The main difficulty, though, is that in the Archimedean case Lemma
+\ref{NonArchKeyLem} in not equivalent to Lemma
+\ref{IntroKeyLem} but only to the following weak version of it
+
+\begin{introlem}
+Any function in $\Sc(\gl_{n}(\R))$ can be approximated by a sum
+$f+g+h$ s.t. $f$ is a Schwartz function on $U$, the Fourier
+transform of $g$ is a Schwartz function on $U$ and $h$ is
+a function that annihilates any $(N^n \times N^n, \chi)-$
+equivariant distribution on $\gl_{n}(\R)$ and in particular
+$\Omega(f)=0$.
+\end{introlem}
+
+We believe that the reason that the Key Lemma holds is a part of a
+general phenomenon. To describe this phenomenon  note that a statement concerning equivariant
+distributions can be reformulated to a statement concerning
+closure of subspaces of Schwartz functions. The phenomenon is that
+in many cases this statement holds without the
+ need to consider the closure. We discuss two manifestations of this phenomenon in \S\S\S \ref{SubSubSecDualUn} and \ref{SubSubSecCoinv},
+ and prove them in appendices \ref{AppCoinv} and \ref{AppDualUn}. The proofs there remind in their spirit the proof of the
+ classical Borel Lemma.
+
+%?? We should rewrite that part to use Borel lemma!
+
+\subsection{Contents of the paper}$ $
+
+In \S \ref{SecPrel} we fix notational conventions and list the basic facts on Schwartz functions and nuclear \Fre spaces that we will use.
+
+In \S \ref{SecProofMain} we prove the main result.
+In \S\S \ref{SubsecNot} we introduce the notation that we will use to discuss our problem, and reformulate the main result in this notation. In \S\S \ref{SubSecMainIng} we introduce the main ingredients of the proof: description of $\Omega(\Sc(O_i))$ using intermediate Kloosterman
+integrals, inversion formula that connects Fourier transform to Kloosterman
+integrals, and the Key lemma. In \S\S \ref{SubSecPfMain} we deduce the main result, Theorem \ref{Main}, from the main ingredients.
+
+In \S \ref{sec_inv_for} we prove the inversion formula.
+
+In \S \ref{SecPfKeyLem} we prove the Key lemma.
+
+In \S \ref{sec:SingOrbitInt} we consider non-regular orbital integrals,  define matching for them and prove that if two functions match then their non-regular orbital integrals also match.
+
+In appendices \ref{AppSchwartz} and \ref{AppCoinv} we give some complementary facts about Nash
+manifolds and Schwartz functions on them and prove an analog of Dixmier - Malliavin Theorem and prove dual versions of special cases of  uncertainty principle and localization principle. Those versions are two manifestations of the phenomenon described above.
+%\RD{?? Appendix B}
+
+\subsection{Acknowledgments}$ $
+
+We would like to thank \textbf{Erez Lapid} for posing this problem to us and for discussing it with us.
+
+We thank \textbf{Joseph Bernstein} and \textbf{Gadi Kozma} for fruitful discussions.
+
+We thank \textbf{Herve Jacquet} for encouraging us and for his useful remarks, and \textbf{Gerard Schiffmann} for sending us the paper \cite{Va}.
+
+Both authors were partially supported by a BSF grant, a GIF grant, and an ISF Center
+of excellency grant. A.A was also supported by ISF grant No. 583/09 and
+D.G. by NSF grant DMS-0635607. Any opinions, findings and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the National Science Foundation.
+
+Part of the work on this paper was done while the authors stayed at the Max-Planck-Institut fur Mathematik in Bonn.
+
+%?? Erez wanted distributions
+
+\section{Preliminaries} \label{SecPrel}
+\subsection{General notation} \label{GenNat}
+
+\begin{itemize}
+%\item In this paper all the algebraic varieties are defined over $F$.
+
+%\item
+%For an algebraic variety $X$ we
+%denote by $X(F)$ the topological space or smooth manifold of $F$ points of $X$.
+
+%\item We consider linear spaces as algebraic varieties and treat
+%them in the same way.
+
+%\item For an algebraic variety $X$ defined over $\R$ we denote by
+%$X_{\C}$ the natural algebraic variety defined over $\R$  such
+%that $X_{\C}(\R)=X(\C)$. Note that over $\C$, $X_{\C}$ is
+%isomorphic to $X \times X$.
+
+%\item For a group or an algebra $A$ we denote by ${\mathcal Z}(A)$
+%the center of $A$.
+%
+\item All the algebraic varieties and algebraic groups we consider in this paper are real.
+
+\item For a group $G$ acting on a set $X$ and a point $x \in X$ we denote by $Gx$ or by $G(x)$ the orbit of $x$, by $G_x$ the stabilizer of $x$ and by $X^G$ the set of $G$-fixed points in $X$.
+
+\item For Lie groups $G$ or $H$ we will usually denote their Lie algebras by $\g$ and $\h$.
+
+\item An action of a Lie algebra $\g$ on a (smooth, algebraic, etc) manifold $M$ is a Lie algebra homomorphism from $\g$ to the Lie algebra of vector fields on $M$.
+Note that an action of a (Lie, algebraic, etc) group on $M$ defines an action of its Lie algebra on $M$.
+
+\item For a Lie algebra $\g$ acting on $M$, an element $\alpha \in \g$ and a point $x \in M$ we denote by $\alpha(x) \in T_xM$ the value at point $x$ of the vector field corresponding to $\alpha$.
+We denote by $\g x \subset T_xM$ or by $\g (x)$ the image of the map $\alpha \mapsto \alpha(x)$ and by $\g_x \subset \g$ its kernel.
+
+
+\item For a Lie algebra (or an associative algebra) $\g$ acting on a vector space $V$ and a subspace  $L \subset
+V$, we denote by $\g L \subset V$ the image of the action map $\g
+\otimes L \to  V$.
+
+\item For a representation $V$ of a Lie algebra $\g$ we denote by $V^{\g}$ the space of $\g$-invariants and by $V_{\g}:=V/\g V$ the space of $\g$-coinvariants.
+
+\item  For manifolds  $L \subset M$ we
+denote by $N_L^M:=(T_M|_L)/T_L $ the normal bundle to $L$ in $M$.
+
+\item Denote by $CN_L^M:=(N_L^M)^*$ the conormal  bundle.
+
+\item For a point
+$y\in L$ we denote by $N_{L,y}^M$ the normal space to $L$ in $M$
+at the point $y$ and by $CN_{L,y}^M$ the conormal space.
+
+\item By bundle we always mean a vector bundle.
+
+\item For a manifold $M$ we denote by $C^{\infty}(M)$ the space of infinitely differentiable functions on $M$, equipped with the standard topology.
+\end{itemize}
+
+\subsection{Schwartz functions on Nash manifolds} \label{Schwartz}$ $
+
+We will require a theory of Schwartz functions on Nash manifolds
+as developed e.g. in \cite{AG_Sc}. %This theory is developed for Nash manifolds.
+Nash manifolds are smooth semi-algebraic manifolds but in the
+present work, except of Appendix \ref{AppSchwartz}, only smooth real
+algebraic manifolds are considered. Therefore the reader can
+safely replace the word {\it Nash} by {\it smooth real algebraic}
+in the body of the paper.
+
+Schwartz functions are functions that decay, together with all
+their derivatives, faster than any polynomial. On $\R^n$ it is the
+usual notion of Schwartz function. For precise definitions of
+those notions we refer the reader to \cite{AG_Sc}. We will use the
+following notations.
+
+\begin{notation}
+Let $X$ be a Nash manifold. Denote by $\Sc(X)$ the \Fre space of
+Schwartz functions on $X$.
+%For any Nash vector bundle $E$ over $X$ we denote by $\Sc(X,E)$
+%the space of Schwartz sections of $E$.
+\end{notation}
+
+We will need several properties of Schwartz functions from
+\cite{AG_Sc}.
+
+\begin{property}[\cite{AG_Sc}, Theorem 4.1.3] \label{pClass}  $\Sc(\R ^n)$ = Classical
+Schwartz functions on $\R ^n$.
+\end{property}
+
+\begin{property}[\cite{AG_Sc}, Theorem 5.4.3] \label{pOpenSet}
+Let $U \subset M$  be an open Nash submanifold, then
+$$\Sc(U) \cong \{\phi \in \Sc(M)| \quad \phi \text{ is 0 on } M
+\setminus U \text{ with all derivatives} \}.$$ In this paper we
+will consider $\Sc(U)$ as a subspace of $\Sc(X)$.
+\end{property}
+
+
+
+\begin{property}[see \cite{AG_Sc}, \S 5]\label{pCosheaf}
+Let $M$ be a Nash manifold. Let $M = \bigcup_{i=1}^n U_i$ be a finite
+cover of $M$ by open Nash submanifolds. Then a function $f$ on $M$ is a Schwartz function if
+and only if it can be written as $f= \sum \limits _{i=1}^n f_i$
+where $f_i \in \Sc(U_i)$ (extended by zero to $M$).
+
+Moreover, there exists a smooth partition of unity $1 =\sum
+\limits _{i=1}^n \lambda_i$ such that for any Schwartz function $f
+\in \Sc(M)$ the function $\lambda_i f$ is a Schwartz function on
+$U_i$ (extended by zero to $M$).
+\end{property}
+
+%\begin{notation}
+%Let $M$ be a Nash manifold. We denote by $D_M$ the Nash bundle of
+%densities on $M$. It is the natural bundle whose smooth sections
+%are smooth measures. For the precise definition see e.g.
+%\cite{AG_Sc}.
+%\end{notation}
+
+\begin{property}[see \cite{AG_Sc}, \S 5] \label{Extension}
+Let $Z \subset M$ be a Nash closed submanifold. Then restriction
+maps  $\Sc(M)$ onto $\Sc(Z)$.
+\end{property}
+
+\begin{property}[\cite{AG_HC}, Theorem B.2.4] \label{NashSub}
+Let $\phi:M \to N$ be a Nash submersion of Nash manifolds. Let $E$
+be a Nash bundle over $N$. Fix Nash measures $\mu$ on $M$ and $\nu$ on $N$.
+
+Then\\
+(i) there exists a unique continuous linear map $\phi_*:\Sc(M) \to
+\Sc(N)$ such that for any $f \in \Sc(N)$ and $g \in \Sc(M)$ we
+have
+$$\int_{x \in N}  f(x)\phi_*g(x) d\nu  = \int_{x \in
+M} (f(\phi(x)))g(x)d\mu.$$ In
+particular, we mean that both integrals converge. \\
+(ii) If $\phi$ is surjective then $\phi_*$ is surjective.
+
+In fact $$\phi_*g(x) = \int_{z \in \phi^{-1}(x)} g(z) d\rho$$ for an appropriate measure $\rho$.
+\end{property}
+
+We will need the following analog of Dixmier - Malliavin theorem.
+\begin{property}\label{PropDixMal}
+Let $\phi:M \to N$ be a Nash map of Nash manifolds. Then
+multiplication defines an onto map $\Sc(M) \otimes \Sc(N)
+\twoheadrightarrow \Sc(M)$.% This gives us an action of Schwartz
+%functions on $M$ on Schwartz functions on $N$.
+\end{property}
+For proof see Theorem \ref{ThmDixMal}.
+
+We will also need the following notion.
+\begin{notn}
+Let $\phi:M \to N$ be a Nash map of Nash manifolds. We call a function $f
+\in C^{\infty}(M)$ \textit{Schwartz along the fibers of $\phi$}
+if for any Schwartz function $g \in \Sc(N)$, we have $(g \circ
+\phi)f \in \Sc(M).$
+
+We denote the space of such functions by $\Sc^{\phi,N}(M)$. If there is no ambiguity we will sometimes denote it by $\Sc^{\phi}(M)$ or by $\Sc^{N}(M)$.
+We
+define the topology on $\Sc^{\phi}(M)$ using the following system
+of semi-norms:
+%to be the weakest topology such that
+for any seminorms $\alpha$ on $\Sc(N)$ and $\beta$ on $\Sc(M)$ we
+define $$\gN_{\beta}^{\alpha}(f):= \sup_{g \in \Sc(N)| \alpha(g)<1}
+\beta(f (g \circ \phi)).$$
+\end{notn}
+
+We will use the following corollary of Property \ref{NashSub}.
+
+\begin{cor} \label{NashSubCor}
+Let $\phi:M \to N$ be a Nash map and $\psi:L \to M$ be a Nash submersion.
+Fix Nash measures on $L$ and $M$.
+Then there is a natural continuous linear map $\phi_*:\Sc^{N}(L) \to
+\Sc^{N}(M).$
+\end{cor}
+%\begin{cor} \label{NashSubCor}
+%Let $\phi:M \to N$ be a Nash map.
+%Let $V \subset N$ be the set of regular values of $\phi$. Let $U:=\phi^{-1}(V)$.
+%Fix Nash measures on $U$ and $V$.
+%Then there is a natural continuous linear map $\phi_*:\Sc^{\phi}(U) \to
+%\Sc^{Id}(V).$
+%\end{cor}
+
+\begin{rem} \label{rem:RelSch}
+Let $\phi:M \to N$ be a Nash map of Nash manifolds. Let $V\subset
+N$ be a dense open Nash submanifold. Let $U:=\phi^{-1}(V)$.
+Suppose that $U$ is dense in $M$. Then we have embeddings
+$$\Sc(M) \hookrightarrow \Sc^{\phi,N}(M) \hookrightarrow \Sc^{\phi,V}(U).$$
+In this paper we will view
+$\Sc(M)$ and $\Sc^{\phi,N}(M)$ as subspaces of $\Sc^{\phi,V}(U)$.
+\end{rem}
+
+%\begin{notn}
+%For a Nash map $\phi:M \to N$ and a Nash bundle $E$ on $M$ we
+%define $\Sc^{\phi}(M,E)$ similarly to $\Sc^{\phi}(M)$.
+%\end{notn}
+
+\subsubsection{Fourier transform}
+%Let $V$ be a finite dimensional real vector space.
+%algebraic representation of $G$ over $F$.
+%From now till the end of the paper we fix an additive character
+%$\kappa$ of $F$ given by $\kappa(x):=e^{2\pi i \re(x)}$.
+
+%\begin{notation}
+%Let $V$ be a finite dimensional real vector space. Let $\psi$ be a
+%non-trivial additive character of $\R$. Let $\mu $ be a Haar
+%measure on $V$. Let $f \in \Sc(V)$ be a function. We denote by
+%$\widehat{f} \in \Sc(V^*)$ the Fourier transform of $f$ defined by
+%$\mu$ and $\psi$.
+%\end{notation}
+\begin{notation}
+Let $V$ be a finite dimensional real vector space.
+Let $B$ be a
+non-degenerate bilinear form on $V$ and $\psi$ be a non-trivial
+additive character of $\R$. Then $B$ and $\psi$ define Fourier
+transform with respect to the self-dual Haar measure on $V$. We
+denote it by $\Fou_{B,\psi}: \Sc(V) \to \Sc(V)$.
+%For any Nash manifold $M$ we also denote by $\Fou_B:\Sc^*(M \times
+%V) \to \Sc^*(M \times V)$ the fiberwise Fourier transform.
+If there is no ambiguity, we will omit $B$ and $\psi$.
+We will also denote by $\Fou_{B,\psi}^*: \Sc^*(V) \to \Sc^*(V)$ the dual map.
+\end{notation}
+
+We will use the following trivial observation.
+
+\begin{lemma}
+Let $V$ be a finite dimensional real vector space. Let a Nash
+group $G$ act linearly on $V$. Let $B$ be a $G$-invariant
+non-degenerate symmetric bilinear form on $V$. Let $\psi$ be a
+non-trivial additive character of $\R$.
+%Let $M$ be a Nash manifold
+%with an action of $G$.
+Then $\Fou_{B,\psi}$ commutes with the
+action of $G$.
+\end{lemma}
+
+\subsubsection{Dual uncertainty principle} \label{SubSubSecDualUn}
+
+\begin{theorem} \label{DualUncerPrel}
+Let $V$ be a finite dimensional real vector space.
+Let $B$ be a
+non-degenerate bilinear form on $V$ and $\psi$ be a non-trivial
+additive character of $\R$. Let $L \subset V$ be a
+subspace. Suppose that $L^\bot \nsubseteqq L$.
+Then $$\Sc(V-L) + \Fou(\Sc(V-L))=\Sc(V).$$
+\end{theorem}
+For proof see Appendix \ref{AppDualUn}.
+
+\begin{rem}
+It is much easier to prove that $$\overline{\Sc(V-L) +
+\Fou(\Sc(V-L))}=\Sc(V)$$ since this is equivalent to the
+fact that there are no distributions on $V$ supported in $L$ with
+Fourier transform supported in $L$.
+\end{rem}
+
+%\begin{theorem} \label{DualUncerPrel}
+%Let $V$ be a linear space, $L \subset V$ and $L' \subset V^*$ be
+% subspaces. Suppose that $(L')_\bot \nsubseteqq L$.
+% %Let $E:= \{f \in
+%% \Sc(V)| \, f \text{ vanishes with all its derivatives on } L\}$ and $E':= \{f \in
+%% \Sc(V^*)| \, f \text{ vanishes with all its derivatives on } L'\}$.
+%Then $$\Sc(V-L) + \widehat{\Sc(V^*-L')}=\Sc(V).$$
+%\end{theorem}
+%For proof see Appendix \ref{AppDualUn}.%%%
+%
+%\begin{rem}
+%It is much easier to prove that $\overline{\Sc(V-L) +
+%\widehat{\Sc(V^*-L')}}=\Sc(V)$ since this is equivalent to the
+%fact that there are no distributions on $V$ supported in $L$ with
+%Fourier transform supported in $L'$.
+%\end{rem}%
+
+\subsubsection{Coinvariants in Schwartz functions}
+\label{SubSubSecCoinv}
+$ $\\
+%{To Right a stronger vertion of the Theorem}
+\begin{thm} \label{thm:NegCoinvPrel}
+Let a connected algebraic group $G$ act on a real algebraic manifold $X$.
+Let $Z$ be a $G$-invariant Zariski closed subset of $X$. Let $\g$ be the Lie algebra of $G$.
+Let $\chi$ be a
+unitary character of $G$.
+Suppose that for any $\z \in Z$ and $k \in \Z_{\geq 0}$ we have
+$$(\chi \otimes \Sym^k(CN_{Gz,z}^X) \otimes ((\Delta_G)|_{G_z}/\Delta_{G_z}))_{\g_z} =0.$$
+Then $$\Sc(X) =\Sc(X-Z)+\g(\Sc(X)\otimes \chi).$$
+\end{thm}
+For proof see Appendix \ref{AppCoinv}.
+
+\begin{cor} \label{cor:NegCoinvPrel}
+Let a unipotent group $G$ act on a real algebraic manifold $X$.
+Let $\chi$ be a
+unitary character of $G$.
+
+%Suppose that there exists a real
+%algebraic group $G'\vartriangleright G$ which acts on $X$ extending the action of $G$.
+Let $Z\subset X$ be a Zariski closed $G$-invariant subset.
+%Suppose that $Z$ lies in a union of a finite number of $G'$-orbits.
+Suppose also that for any point $z\in Z$ the restriction $\chi|_{G_z}$ is non-trivial.
+Then $$\Sc(X)\otimes \chi =\Sc(X-Z)\otimes \chi+\g(\Sc(X) \otimes \chi),$$ where $\g$ is the Lie algebra of
+$G$.
+\end{cor}
+
+\begin{proof}
+The action of $G_z$ on $\Sym^k(CN_{Gz,z}^X) \otimes ((\Delta_G)|_{G_z}/\Delta_{G_z})$ is algebraic and hence if $G$ is unipotent this action is unipotent and therefore if $(\chi)_{\g_z} =0$ then $$(\chi \otimes \Sym^k( CN_{Gz,z}^X) \otimes
+((\Delta_G)|_{G_z}/\Delta_{G_z}))_{\g_z} =0.$$
+\end{proof}
+
+
+
+%\begin{thm} \label{NegCoinvPrel}
+%%Let a real algebraic group $G$ act on a real algebraic manifold
+%%$X$. Let $\chi$ be a unitary character of $G$.
+%%Let $Z\subset X$ be a closed $G$-invariant subset. Suppose that for any point $z
+%%\in Z$ the restriction $\psi|_{G_z}$ is non-trivial.
+%%Suppose that there exists a real algebraic group
+%%$G'\vartriangleright G$ which acts on $Z$ with finite number of
+%%orbits extending the action of $G$.
+%Let a unipotent group $G$ act on a real algebraic manifold $X$.
+%Let $\chi$ be a
+%unitary character of $G$. Suppose that there exists a real
+%algebraic group $G'\vartriangleright G$ which acts on $X$ extending the action of $G$.
+%Let $Z\subset X$ be a Zariski closed $G$-invariant subset. Suppose that $Z$ lies in a union of a finite number of $G'$-orbits.
+%Suppose also that for any point $z\in Z$ the restriction $\chi|_{G_z}$ is non-trivial.
+%Then $$\Sc(X)\otimes \chi =\Sc(X-Z)\otimes \chi+\g(\Sc(X) \otimes \chi),$$ where $\g$ is the Lie algebra of
+%$G$.
+%\end{thm}
+
+%\begin{rem}
+%Note that the statement that $\Sc(X)\otimes \chi =\overline{\Sc(X-Z)\otimes \chi+\g(\Sc(X)\otimes \chi)}$ is
+%equivalent to the statement that any $G$-invariant distribution on $X$
+%which is supported on $Z$ vanishes, which follows from the results of \cite{Va}.
+%\end{rem}
+\begin{rem}
+Note that the statement that $\Sc(X)\otimes \chi =\overline{\Sc(X-Z)\otimes \chi+\g(\Sc(X)\otimes \chi)}$ is
+equivalent to the statement that any $G$-invariant distribution on $X$
+which is supported on $Z$ vanishes, which is a generalization of a result from \cite{Va}.
+\end{rem}
+%??Rami
+
+
+\subsection{Nuclear \Fre spaces} \label{NucFre}$ $
+
+A good exposition on nuclear \Fre spaces can be found in Appendix
+A of \cite{CHM}.
+
+We will need the following well-known facts from the theory of
+nuclear \Fre spaces.
+
+
+\begin{prop}[see e.g. \cite{CHM}, Appendix A]\label{NFSSubQu}
+\item Let $V$  be a nuclear \Fre space and $W$ be a closed subspace. Then both $W$ and $V/W$ are nuclear \Fre
+spaces.
+\end{prop}
+
+%??Rami
+\begin{prop} [see e.g.  \cite{CHM}, Appendix A] \label{prop:ctp_ext}
+\item Let $0 \to V \to W \to U  \to 0$  be an exact sequence of nuclear \Fre spaces. Suppose that the embedding $V \to W$ is closed. Let   $L$  be a nuclear \Fre space. Then the sequence  $0 \to V \ctp L \to W  \ctp L \to U \ctp L \to 0$ is exact and the embedding  $V \ctp L \to W \ctp L$ is closed.
+\end{prop}
+\begin{cor} \label{OntoTensorOnto}
+\item Let $V \to W$  be onto map between nuclear \Fre spaces and $L$  be a nuclear \Fre space. Then the map $V \ctp L\to W \ctp L $ is onto.
+\end{cor}
+%??Rami
+
+\begin{cor}\label{CorOnto}
+Let $\phi_i: V_i \to W_i$ $i=1,2$ be onto maps between nuclear \Fre
+spaces. Then the map $\phi_1 \ctp \phi_2: V_1 \ctp V_2 \to W_1
+\ctp W_2$ is onto.
+\end{cor}
+
+
+
+\begin{prop}[see e.g. \cite{AG_RhamShap}, Corollary 2.6.2]
+\item Let $M$ be a Nash manifold. Then
+$\Sc(M)$ is a nuclear \Fre space.
+\end{prop}
+
+\begin{prop}[Schwartz Kernel Theorem, see e.g. \cite{AG_RhamShap}, Corollary 2.6.3]
+\label{SchKer}
+\item Let $M_i$, $i=1,2$ be Nash manifolds %and $E_i$ be Nash bundles over $M_i$.
+Then $$\Sc(M_1 \times M_2)=\Sc(M_1) \ctp \Sc(M_2).$$
+%Then $$\Sc(M_1 \times M_2,E_1 \boxtimes
+%E_2)=\Sc(M_1,E_1) \ctp \Sc(M_2,E_2),$$ where $E_1 \boxtimes E_2$
+%denotes the exterior product.
+\end{prop}
+
+
+
+\begin{defn}\label{Rotem}
+By a subspace of a topological vector space $V$ we mean a linear subspace $L \subset V$ equipped with a topology such that the embedding $L \subset V$ is continuous.
+
+Note that by Banach open map theorem if $L$ and $V$ are
+nuclear \Fre spaces and $L$ is closed in $V$ then the topology of
+$L$ is the induced topology from $V$.
+
+By an image of a continuous linear map between topological vector
+spaces we mean the image equipped with the quotient topology.
+Similarly for a  continuous linear map between topological vector
+spaces $\phi: V_1 \to V_2$ and a subspace $L \subset V_1$ we
+the image $\phi(L)$  to be equipped
+with the quotient topology.
+
+Similarly a \textbf{sum} of two subspaces will be considered with
+the quotient topology of the direct sum.
+\end{defn}
+
+\begin{rem}\label{SubspaceRem}
+Note that by Proposition \ref{NFSSubQu}, sum of nuclear \Fre spaces and
+image of a nuclear \Fre space are nuclear \Fre spaces.
+
+Note also the operations of taking sum of subspaces and image of subspace commute.
+
+%??Rami
+Finally note that if $L$ and $L'$ are two nuclear \Fre subspaces of a complete locally convex topological vector space $V$ which coincide as linear subspaces then they are the same. Indeed, by Banach open map theorem they are both the same as $L+L'$.
+%??Rami
+\end{rem}
+
+\begin{notn}
+Let $V_i$, $i=1,2$ be \lcctv spaces. Let $L_i \subset V_i$ be
+subspaces. We denote by $\cM_{L_1,L_2}^{V_1,V_2}:L_1 \ctp L_2 \to
+V_1 \ctp V_2$ the natural map.
+\end{notn}
+
+From Corollary \ref{CorOnto} we obtain the following corollary.
+\begin{cor}\label{ImTensorIm}
+Let $V_i$, $i=1,2$ be \lcctv spaces. Let $L_i$, $i=1,2$ be nuclear
+\Fre spaces. Let $\phi_i:L_i \to V_i$ be continuous linear maps.
+Then $$\Im(\phi_1 \ctp \phi_2) =
+\Im(\cM_{\Im(\phi_1),\Im(\phi_2)}^{V_1,V_2}).$$
+\end{cor}
+
+
+\begin{notn}\label{notn:Mu}
+Let $M_i$, $i=1,2$ be smooth manifolds. We denote by
+$\cM_{M_1,M_2}:C^\infty(M_1) \ctp C^\infty(M_2) \to C^\infty(M_1
+\times M_2)$ the product map. For two subspaces $L_i \subset
+C^\infty(M_i)$ we denote by $\cM_{L_1,L_2}:L_1 \ctp L_2 \to
+C^\infty(M_1 \times M_2)$ the composition $\cM_{M_1,M_2} \circ
+\cM_{L_1,L_2}^{C^{\infty}(M_1),C^{\infty}(M_2)}.$
+%
+% of the last map with the
+%map $L_1 \ctp L_2 \to C^\infty(M_1) \ctp C^\infty(M_2)$.
+%Let $M_i$, $i=1,2$ be smooth manifolds and $E_i$ be vector bundles
+%over $M_i$. we denote by $\cM_{M_1,M_2}:C^\infty(M_1,E_1) \ctp
+%C^\infty(M_2,E_2) \to C^\infty(M_1 \times M_2,E_1 \boxtimes E_2)$
+%the product map, for two subspaces $L_i \subset C^\infty(M_i,E_i)$
+%we denote by $\cM_{L_1,L_2}:L_1 \ctp L_2 \to C^\infty(M_1 \times
+%M_2,E_1 \boxtimes E_2)$ the composition of the last map with the
+%map $L_1 \ctp L_2 \to C^\infty(M_1,E_1) \ctp C^\infty(M_2,E_2)$
+\end{notn}
+
+\section{Proof of the main result} \label{SecProofMain}
+\RD{
+\subsection{Notation}\label{SubsecNot}$ $
+
+In this paper we let $D$ be a semi-simple 2-dimensional algebra
+over $\R$, i.e. $D = \C$ or $D= \R \oplus \R$.
+Let $a \mapsto \overline{a}$ denote the non-trivial involution of $D$, i.e. complex conjugate or swap respectively.
+Let $n$ be a
+natural number. Let
+%$\psi:F \to \C^{\times}$
+$\psi:\R \to \C^{\times}$
+be a nontrivial
+character. The following notation will be used throughout the body of the
+paper. In case when there is no ambiguity we will omit from the
+notations the $n$, the $D$ or the $\psi$.
+
+%We denote
+\begin{itemize}
+\item Denote by $H^n(D)$ the space of hermitian matrices of size $n$ with coefficients in $D$.
+
+%\item Denote by $N^n(D)$ the group of upper-unipotent matrices of size $n$. Let it act on in the standard way, as described in the introduction.
+\item Denote $S^n(D):=H(D) \cap GL_n(D)$.
+\item Denote by $\Delta_i^n:H^{n}(D) \to \R$ the  main $i$-minor.
+\RamiA{
+%\item Let $O_i^n(D) \subset H^{n}(D)$ be the subset of matrices with
+%$\Delta_i^{n} \neq 0$.
+%\item Let $U^n(D):= \bigcup_{i=1}^{n-1} O_i$ and $Z^n(D):=H^{n}(D) - U^{n}(D)$.
+}
+\item Let $N^n(D)<GL_n(D)$ be the subgroup consisting  of upper
+unipotent matrices.
+\item Let $\n^n(D)$ denote the Lie algebra of $N^n(D)$.
+\item We define a character $\chi_{\psi} : N^n(D) \to
+\C^{\times}$ by $\chi_{\psi}(x) := \psi(\sum_{i=1}^{n-1}
+(x_{i,i+1} + \overline{ x_{i,i+1}}))$.
+\item  Let the group $N^n(D)$  act on $H^n(D)$ by $x \mapsto
+\ou^t x u$.
+\item Fix a symmetric $\R$-bilinear form $B^n_D$ on $H^n(D)$ by $B(x,y):=
+\tr_{\R}(x w yw)$, where $w:=w_{n}$ is the longest element in the Weyl
+group of $GL_n$.
+\item Denote by $A^n < GL_n(\R)$ the subgroup of diagonal
+matrices. We will also view $A^n$ as a subset of $S^n(D)$.
+
+\item  %Let $\det:S^n(D) \to \R^{\times}$ be the determinant map.
+Define
+$\Omega_{D}^{n,\psi}: \Sc^{\det,\R^{\times}}(S^n(D)) \to C^{\infty}(A^n)$
+by
+$$ \Omega_{D}^{n,\psi}(\Psi)(a):= \int_{N} \Psi(\ou^t a u) \chi(u)du.$$
+Here, $du$ is the standard Haar measure on $N$.
+
+For proof that the integral converges absolutely, depends smoothly on $a$ and defines a continuous map
+$\Sc^{\det}(S^n(D)) \to C^{\infty}(A^n)$ see Proposition \ref{OmegaWell} \RamiA{below}.
+By Remark \ref{rem:RelSch}, $\Omega_{D}^{n,\psi}$ defines in particular a  continuous map $\Sc(H^n(D)) \to C^{\infty}(A^n).$
+
+%\item Denote by $\eps_n^n$ the $m \times n$ matrix whose first row
+%is $(0,...,0,1)$ and the others are zero.
+\RamiA{
+%\item Denote by $N_i^n(D) < N^n(D)$ the subgroup defined by $$N_i^n(D) := %\left \{ \begin{pmatrix}
+%  Id_{i} & * \\
+%  0 & Id_{n-i}
+%\end{pmatrix}
+%\right \}.$$
+%\item %Consider $\Delta_i$ as a map $O_i \to \R^{\times}$.
+%Define $\Omega_{D,i}^{n,\psi}: \Sc^{\Delta_i}(O_i^n(D)) \to \Sc^{\Delta_i,\R^{\times}}(S^i(D) %\times
+%H^{n-i}(D))$, where $S^i \times H^{n-i}$ is considered as a subspace
+%of $H^n$, in the following way
+%$$ \Omega_{D,i}^{n,\psi}(\Psi)(a):= \int_{N_i^n} \Psi(\ou^t a u) \chi(u) %du .$$
+%Here, $du$ is the standard Haar measure on $N_i^n$.
+%
+%For proof that the integral converges absolutely, depends smoothly on $a$ %and defines a continuous map
+%$\Sc^{\Delta_i}(O_i^n(D)) \to \Sc^{\Delta_i}(S^i (D)\times
+%H^{n-i}(D))$ see Proposition \ref{OmegaWell}.
+}
+\item Define a character $\eta_D :\R^{\times} \to \{\pm 1\}$ by
+$\eta_D = 1$ if $D = \R \oplus \R$ and $\eta_D = \sign$ if $D =
+\C$.
+
+\item Define $\sigma:H^n(D) \to \R$ by $\sigma (x) :=
+\prod_{i=1}^{n-1} \Delta^n_i(x)$.
+
+\item Define $\wO_D^{n,\psi}: \Sc^{\det,\R^{\times}}(S^n(D)) \to C^{\infty}(A^n)$
+by
+$$ \wO_D^n(\Psi)(a):= \eta(\sigma(a)) |\sigma(a)|\Omega(\Psi)(a)$$
+
+%?? Maybe transfer the notation for partial orbital integrals to their section.
+\RamiA{
+%\item Define $\wO_{D,i}^{n,\psi}: \Sc^{\Delta_i,\R^{\times}}(O_i^n(D)) \to %\Sc^{\Delta_i,\R^{\times}}(S^i(D) \times
+%H^{n-i}(D))$, in the following way
+%%$$ \wO_{D,i}^{n,\psi}(\Psi)(a):= \eta(\Delta_i(a)) |\Delta_i(a)|  \Omega_{i}^{n} %% .$$
+%$$ \wO_{D,i}^{n,\psi}(\Psi)(a):= \eta(\Delta_i^n(a))^{n-i}|\Delta_i^n(a)|^{n-i} % \Omega_{D,i}^{n}  .$$
+%%Here, $du$ is the standard Haar measure on $N_i^n$.
+%%\item Define $\Omega_{D,-}^n: \Sc^{\det}(S^n(D)) \to C^{\infty}(A^n)$
+%%by
+%%$$ \Omega_D^n(\Psi)(a):= \int_{N} \Psi(\ou^t a u) \overline{\theta}(u\ou)du.$$
+%%Analogously we define $\widetilde{\Omega_D}_{-}^n$. %,$\Omega_{i,-}^n(D)$ %and $\widetilde{\Omega}_{i,-}^n(D)$.
+}
+%\item We define $\Omega_D^{n_1,...,n_k,\psi}:\Sc^{\det \times ... \times \det}(S^{n_1}(D) \times ... \times S^{n_k}(D)) \to C^{\infty}(A^{n_1} \times ...
+%\times A^{n_k})$ in a similar way to $\Omega_D^{n,\psi}$.
+%Analogously we define $\wO_D^{n_1,...,n_k,\psi}$.
+%$\Omega_{D,-}^{n_1,...,n_k}$ and
+%$\widetilde{\Omega}_{D,-}^{n_1,...,n_k}$.
+%
+
+\end{itemize}
+
+
+\begin{prop} \label{OmegaWell}$ $\\
+\RamiA{
+%(i)
+}
+ The integral $\Omega_{D}^{n,\psi}$ converges absolutely and defines a continuous map
+$$\Omega_{D}^{n,\psi}:\Sc^{\det}(S^n(D)) \to C^{\infty}(A^n).$$
+\RamiA{
+%(ii) The integral $\Omega_{D,i}^{n,\psi}$ converges absolutely and defines %a continuous map
+%$$\Omega_{D,i}^{n,\psi}:\Sc^{\Delta_i}(O_i^n(D)) \to \Sc^{\Delta_i}(S^i %(D)\times
+%H^{n-i}(D)).$$
+}
+\end{prop}
+
+\begin{proof}$ $\\
+%(i) Consider the action map $N \times A \to S$. Note that it is an open embedding and denote its image by $V$.
+%We consider the standard Haar measures on $A$ and $N$, and their multiplication on $V$.
+%Consider the projections: $\alpha:V \to N$ and $\beta:V \to A$.  Define $\Omega': \Sc^{\beta,A}(V) \to \Sc^{Id}(A)$ by $\Omega'(f)=\beta_*(\Upsilon f)$.
+%Now, $\Omega$ is given by the following composition
+%$$\Sc^{\det,\R^{\times}}(S) \subset \Sc^{\det,\R^{\times}}(V) \overset{\Omega'}{\to} \Sc^{\det,\R^{\times}}(A)\subset %C^{\infty}(A).$$
+\RamiA{
+%(i)
+}
+Consider the map $\beta:H^{n} (D)\to \R^n$ defined by $\beta=(\Delta_1,...,\Delta_n)$. Consider $A^{n}$ to be embedded in $\R^n$ by $(t_1,...t_n) \mapsto (t_1,t_1t_2,...,t_1t_2...t_n)$. Let $V:=\beta^{-1}(A^{n}) \subset H^{n} (D).$ Let $p_n:\R^n\to \R$ denote the projection on the last coordinate.
+Note that the action map defines an isomorphism  $N^{n} (D) \times A^{n} \to V$. Let $\alpha:V \to N^{n}(D)$ denote the projection.
+Let $\Chi \in \Sc^{Id}(V)$ be defined by $\Chi(v):=\chi(\alpha(v))$.
+Define $\Omega': \Sc^{\beta,A}(V) \to \Sc^{Id}(A)$ by $\Omega'(f):=\beta_*(\Chi f)$.
+Now, $\Omega_{D}^{n,\psi}$ is given by the following composition
+$$\Sc^{\det,\R^{\times}}(S)
+\subset
+ \Sc^{\beta,p_n^{-1}(\R^{\times})}(S)
+\subset \Sc^{\beta,A}(V) \overset{\Omega'}{\to}
+ \Sc^{Id}(A) \subset C^{\infty}(A).$$
+\RamiA{
+%(ii) Consider $S^{i} (D)\times H^{n-i}(D)$ as a subset in $H^n(D)$. Denote %it by $B$. Consider the action map $N_i(D) \times B \to H(D)$. Note that %it is an open embedding and its image is $O_i(D)$.
+%We consider the standard Haar measures on $B$ and $N_i(D)$, and their multiplication %on $O_i(D)$.
+%Consider the projections: $\alpha_i:O_i(D) \to N_i(D)$ and $\beta_i:O_i(D) %\to B$. Let $\Chi_i \in \Sc^{Id}(O_i(D))$ be defined by $\Chi_i(v):=\chi(\alpha_i(v))$. %Consider $(\beta_i)_*:\Sc^{\Delta_i,\R^{\times}}(O_i(D)) \to \Sc^{\Delta_i,\R^{\times}}(B)$.
+%Now, $\Omega_i(f)=(\beta_i)_*(\Chi_i f)$.
+%%$\Omega_i': \Sc^{\Delta_i,\R^{\times}}(O_i) \to \Sc^{\Delta_i,\R^{\times}}(B)$ %by
+%%Now, $\Omega$ is given by the following composition
+%%$$\Sc^{\det,\R^{\times}}(S) \subset \Sc^{\det,\R^{\times}}(V) \overset{\Omega'}{\to} %\Sc^{\det,\R^{\times}}(A)\subset C^{\infty}(A).$$
+%%
+%%Consider the map $\phi:H \to \R^n$ defined by $\phi(h):=(\Delta_1(h),...,\Delta_n(h)$.
+%%Note that $\phi|_{A^n}$ is an open embedding and we will consider $A^n$ %to be embedded in $\R^n$ through $\phi$.
+%%by Corollary{NashSubCor}.
+}
+\end{proof}
+
+The main theorem (Theorem \ref{Main}) can be reformulated now in the
+following way:
+
+\begin{thm} \label{ReformMain} $ $\\
+(i) $ \widetilde{\Omega}^n_{\R \oplus \R}(\Sc(H(\R \oplus \R))) =
+\widetilde{\Omega}^n_{\C}(\Sc(H( \C))).$\\ %Moreover, for any open set
+%$U \subset \Sc(H(\R \oplus \R))$, the set
+%
+%$\widetilde{\Omega}_{\C}^{-1}(\widetilde{\Omega}_{\R \oplus
+%\R}(U))$ is open in $\Sc(H( \C))$ and for any open set $W \subset
+%\Sc(H(\C))$, the set $\widetilde{\Omega}_{\R \oplus
+%\R}^{-1}(\widetilde{\Omega}_{\C}(W))$ is open in $\Sc(H( \R \oplus
+%\R))$.\\
+%Moreover, there exist continuous linear maps $\phi: \Sc(H(\R
+%\oplus \R)) \to \Sc(H( \C))$ and $\psi:\Sc(H(\C)) \to \Sc(H( \R
+%\oplus \R))$ such that $\widetilde{\Omega}_{\R \oplus \R} \circ
+%\psi = \widetilde{\Omega}_{\C}$ and $\widetilde{\Omega}_{\C} \circ
+%\phi = \widetilde{\Omega}_{\R \oplus \R}$.\\
+%Moreover, the quotient topology on $ \widetilde{\Omega}_{\R \oplus
+%\R}(\Sc(H(\R \oplus \R)))$ coincides with the quotient topology on
+%$\widetilde{\Omega}_{\C}(\Sc(H( \C))).$\\
+ (ii) $ \widetilde{\Omega}^n_{\R \oplus \R}(\Sc(S(\R \oplus \R))) =
+\widetilde{\Omega}^n_{\C}(\Sc(S( \C))).$ %Moreover, the quotient
+%topology on $ \widetilde{\Omega}_{\R \oplus \R}(\Sc(S(\R \oplus
+%\R)))$ coincides with the quotient topology on
+%$\widetilde{\Omega}_{\C}(\Sc(H( \C))).$
+%Moreover, for any open set
+%$U \subset \Sc(S(\R \oplus \R))$, the set
+%%
+%$\widetilde{\Omega}_{\C}^{-1}(\widetilde{\Omega}_{\R \oplus
+%\R}(U))$ is open in $\Sc(S( \C))$ and for any open set $W \subset
+%\Sc(S(\C))$, the set $\widetilde{\Omega}_{\R \oplus
+%\R}^{-1}(\widetilde{\Omega}_{\C}(W))$ is open in $\Sc(S( \R \oplus
+%\R))$.
+%Moreover, there exist continuous linear maps $\phi': \Sc(S(\R
+%\oplus \R)) \to \Sc(S( \C))$ and $\psi':\Sc(S(\C)) \to \Sc(S( \R
+%\oplus \R))$ such that $\widetilde{\Omega}_{\R \oplus \R} \circ
+%\psi = \widetilde{\Omega}_{\C}$ and $\widetilde{\Omega}_{\C} \circ
+%\phi = \widetilde{\Omega}_{\R \oplus \R}$.
+\end{thm}
+%\begin{rem}
+%note that by Banach open map theorem it is enough to check the euo
+%\end{rem}
+}
+\subsection{Main ingredients} \label{SubSecMainIng} $ $
+
+In this subsection we list three main ingredients of the proof of the main theorem.
+
+\subsubsection{Intermediate Kloosterman Integrals}\label{IntKloosInt}
+
+\RamiA{
+First, let us introduce the intermediate Kloosterman integrals and some related notation.
+\begin{notation}$ $
+\begin{itemize}
+\item Let $O_i^n(D) \subset H^{n}(D)$ be the subset of matrices with
+$\Delta_i^{n} \neq 0$.
+\item Let $U^n(D):= \bigcup_{i=1}^{n-1} O_i(D)$ and $Z^n(D):=H^{n}(D) - U^{n}(D)$.
+\item Denote by $N_i^n(D) < N^n(D)$ the subgroup defined by $$N_i^n(D) := \left \{ \begin{pmatrix}
+  Id_{i} & * \\
+  0 & Id_{n-i}
+\end{pmatrix}
+\right \}.$$
+\item %Consider $\Delta_i$ as a map $O_i \to \R^{\times}$.
+Define $\Omega_{D,i}^{n,\psi}: \Sc^{\Delta_i}(O_i^n(D)) \to \Sc^{\Delta_i,\R^{\times}}(S^i(D) \times
+H^{n-i}(D))$, where $S^i \times H^{n-i}$ is considered as a subspace
+of $H^n$, in the following way
+$$ \Omega_{D,i}^{n,\psi}(\Psi)(a):= \int_{N_i^n} \Psi(\ou^t a u) \chi(u) du .$$
+Here, $du$ is the standard Haar measure on $N_i^n$.
+
+For proof that the integral converges absolutely, depends smoothly on $a$ and defines a continuous map
+$\Sc^{\Delta_i}(O_i^n(D)) \to \Sc^{\Delta_i}(S^i (D)\times
+H^{n-i}(D))$ see Proposition \ref{OmegaWellP} below.
+\item Define $\wO_{D,i}^{n,\psi}: \Sc^{\Delta_i,\R^{\times}}(O_i^n(D)) \to \Sc^{\Delta_i,\R^{\times}}(S^i(D) \times
+H^{n-i}(D))$, in the following way
+%$$ \wO_{D,i}^{n,\psi}(\Psi)(a):= \eta(\Delta_i(a)) |\Delta_i(a)|  \Omega_{i}^{n} % .$$
+$$ \wO_{D,i}^{n,\psi}(\Psi)(a):= \eta(\Delta_i^n(a))^{n-i}|\Delta_i^n(a)|^{n-i}  \Omega_{D,i}^{n}  .$$
+%Here, $du$ is the standard Haar measure on $N_i^n$.
+%\item Define $\Omega_{D,-}^n: \Sc^{\det}(S^n(D)) \to C^{\infty}(A^n)$
+%by
+%$$ \Omega_D^n(\Psi)(a):= \int_{N} \Psi(\ou^t a u) \overline{\theta}(u\ou)du.$$
+%Analogously we define $\widetilde{\Omega_D}_{-}^n$. %,$\Omega_{i,-}^n(D)$ and $\widetilde{\Omega}_{i,-}^n(D)$.
+
+\item We define $\Omega_D^{n_1,...,n_k,\psi}:\Sc^{\det \times ... \times \det}(S^{n_1}(D) \times ... \times S^{n_k}(D)) \to C^{\infty}(A^{n_1} \times ...
+\times A^{n_k})$ in a similar way to $\Omega_D^{n,\psi}$.
+Analogously we define $\wO_D^{n_1,...,n_k,\psi}$.
+
+\end{itemize}
+\end{notation}
+
+%\begin{prop} \label{OmegaWellP}
+%The integral $\Omega_{D,i}^{n,\psi}$ converges absolutely and defines a
+%continuous
+%map
+%$$\Omega_{D,i}^{n,\psi}:\Sc^{\Delta_i}(O_i^n(D)) \to \Sc^{\Delta_i}(S^i
+%(D)\times
+%H^{n-i}(D)).$$
+%\end{prop} \label{OmegaWellP}
+%\begin{proof}
+%Consider $S^{i} (D)\times H^{n-i}(D)$ as a subset in $H^n(D)$. Denote it %by $B$. Consider the action map $N_i(D) \times B \to H(D)$. Note that it %is an open embedding and its image is $O_i(D)$.
+%We consider the standard Haar measures on $B$ and $N_i(D)$, and their multiplication %on $O_i(D)$.
+%Consider the projections: $\alpha_i:O_i(D) \to N_i(D)$ and $\beta_i:O_i(D) %\to B$. Let $\Chi_i \in \Sc^{Id}(O_i(D))$ be defined by $\Chi_i(v):=\chi(\alpha_i(v))$. %Consider $(\beta_i)_*:\Sc^{\Delta_i,\R^{\times}}(O_i(D)) \to \Sc^{\Delta_i,\R^{\times}}(B)$.
+%Now, $\Omega_i(f)=(\beta_i)_*(\Chi_i f)$.
+%by
+%\Sc^{\det,\R^{\times}}(A)\subset C^{\infty}(A).$$
+%\end{proof}
+As before, in case when there is no ambiguity we will omit from the
+notations the $n$, the $D$ or the $\psi$. In particular, we will omit  the $D$ and the $\psi$ till the end of this subsubsection.
+
+\begin{prop} \label{OmegaWellP}
+The integral $\Omega_{i}^{n}$ converges absolutely and defines a continuous map
+$$\Omega_{i}^{n}:\Sc^{\Delta_i}(O_i^n) \to \Sc^{\Delta_i}(S^i \times
+H^{n-i}).$$
+\end{prop}
+\begin{proof}
+Consider $S^{i} \times H^{n-i}$ as a subset in $H^n$. Denote it by $B$. Consider the action map $N_i \times B \to H$. Note that it is an open embedding and its image is $O_i$.
+We consider the standard Haar measures on $B$ and $N_i$, and their multiplication on $O_i$.
+Consider the projections: $\alpha_i:O_i \to N_i$ and $\beta_i:O_i \to B$. Let $\Chi_i \in \Sc^{Id}(O_i)$ be defined by $\Chi_i(v):=\chi(\alpha_i(v))$. Consider $(\beta_i)_*:\Sc^{\Delta_i,\R^{\times}}(O_i) \to \Sc^{\Delta_i,\R^{\times}}(B)$.
+Now, $\Omega_i(f)=(\beta_i)_*(\Chi_i f)$.
+%by $$\Sc^{\det,\R^{\times}}(A)\subset C^{\infty}(A).$$
+\end{proof}
+}
+
+
+
+\begin{prop} \label{FirstIng}
+$ $\\
+(i) The map $\widetilde{\Omega}_i^n$ defines an onto map
+$\Sc(O_i^n) \to
+\Sc(S^i\times H^{n-i})$.\\ %Moreover, this map has a continuous linear section. \\
+(ii) $\widetilde{\Omega}^n = \widetilde{\Omega}^{i,n-i} \circ \widetilde{\Omega}_i^n$.
+\end{prop}
+\begin{proof}
+(i) follows from Property \ref{NashSub}, since the map $\beta_i$ from the proof of Proposition \RamiA{\ref{OmegaWellP}} is a surjective submersion.\\
+(ii) is straightforward.
+\end{proof}
+
+
+\begin{prop}
+$ \widetilde{\Omega}^{m,n}(\Sc(S^m\times H^{n}))=\Im
+\cM_{\widetilde{\Omega}^{m}(\Sc(S^{m})),\widetilde{\Omega}^{n}(\Sc(H^{n}))}$. \RD{ For the definition of $\cM$ see Notation \ref{notn:Mu}.}
+\end{prop}
+\begin{proof}
+\RD{
+Let $I: \Sc(S^m) \hot \Sc(H^{n}) \cong \Sc(S^m\times H^{n})$ denote the isomorphism given by the Schwartz kernel theorem (see Property \ref{SchKer}).
+
+Clearly $\widetilde{\Omega}^{m,n}(\Sc(S^m\times H^{n}))=
+\Im (\widetilde{\Omega}^{m,n} \circ I)$.
+
+Note that
+$$\widetilde{\Omega}^{m,n}\circ I =
+\cM_{A_m,A_n} \circ
+\widetilde{\Omega}^{m}|_{\Sc(S^m)} \hot
+\widetilde{\Omega}^{n}|_{\Sc(H^{n})} .$$
+
+%Note that
+%$$\widetilde{\Omega}^{m,n}|_{\Sc(S^m\times H^{n})}=
+%\widetilde{\Omega}^{m}|_{\Sc(S^m)} \hot
+%\widetilde{\Omega}^{n}|_{\Sc(H^{n})} \circ \cM_{S^m,H^{n}}.$$
+
+By
+Corollary \ref{ImTensorIm},
+$$ \Im(\widetilde{\Omega}^{m}|_{\Sc(S^m)} \hot
+\widetilde{\Omega}^{n}|_{\Sc(H^{n})}) = \Im
+\cM_{\widetilde{\Omega}^{m}(\Sc(S^{m})),\widetilde{\Omega}^{n}(\Sc(H^{n}))}^{C^{\infty}(A^m),C^{\infty}(A^n)}  $$
+
+Now,
+\begin{multline*}
+\widetilde{\Omega}^{m,n}(\Sc(S^m\times H^{n}))=\Im(\cM_{A_m,A_n} \circ
+\widetilde{\Omega}^{m}|_{\Sc(S^m)} \hot
+\widetilde{\Omega}^{n}|_{\Sc(H^{n})})=\\
+=\Im(\cM_{A_m,A_n} \circ \cM_{\widetilde{\Omega}^{m}(\Sc(S^{m})),\widetilde{\Omega}^{n}(\Sc(H^{n}))}^{C^{\infty}(A^m),C^{\infty}(A^n)}) = \Im \cM_{\widetilde{\Omega}^{m}(\Sc(S^{m})),\widetilde{\Omega}^{n}(\Sc(H^{n}))}.
+\end{multline*}}
+
+\end{proof}
+From the last two propositions we obtain the following corollary.
+\begin{cor}  \label{FirstIngCor}
+$\widetilde{\Omega}^n (\Sc(O_i^n)) = \Im
+\cM_{\widetilde{\Omega}^{n-i}(\Sc(S^{n-i})),\widetilde{\Omega}^{i}(\Sc(H^{i}))}$.
+\end{cor}
+
+\subsubsection{Inversion Formula}\label{IngInvFor}
+
+
+
+
+\begin{thm}[Jacquet]\label{SecondIng}
+\begin{multline*}
+\widetilde{\Omega}^{\overline{\psi}}_D(\Fou(f))(diag(a_1,...,a_n))=\\=
+\RD{c(\psi,D)}^{n(n-1)/2}\int...\int
+\widetilde{\Omega}^{\psi}_D (f)(diag(p_1,..p_n)) \psi(-\sum_{i=1}^n
+a_{n+1-i} p_i +\sum_{i=1}^{n-1} 1/(a_{n-i} p_i) ) dp_n ... dp_1.
+\end{multline*}
+%
+Here,
+\RD{$\RamiA{c}(\psi,D)$} is a constant, we will discuss it in \S\S \ref{Sec_wil}. The integral here is just an iterated integral. In particular we
+mean that the integral converges as an iterated integral.
+\end{thm}
+The proof is essentially the same as in the p-adic case (see \cite[Section 7]{Jac1}).
+For the sake of completeness we repeat it in \S \ref{sec_inv_for}.
+
+\RD{
+\begin{cor}\label{cor:JacTrans}
+Let $\Psi \in \Sc(H(\R \oplus \R))$ and $\Psi \in \Sc(H(\C))$. Suppose that
+$$\widetilde{\Omega}^{\psi}_{\R \oplus \R}(\Psi) =
+\widetilde{\Omega}^{\psi}_{\C}(\Phi).$$
+Then
+$$c(\psi,\R \oplus \R)^{-n(n-1)/2}\widetilde{\Omega}^{\overline{\psi}}_{\R \oplus \R}(\Fou(\Psi)) =
+c(\psi,\C)^{-n(n-1)/2}\widetilde{\Omega}^{\overline{\psi}}_{\C}(\Fou(\Phi)).$$
+\end{cor}
+Later we will see that $c(\psi,\R \oplus \R)=1$.
+}
+
+\subsubsection{Key Lemma}\label{IngKeyLem}
+
+\begin{lemma}[Key Lemma]\label{KeyLem}
+Consider the actions of $N$ and $\n$ on $\Sc(H)$ to be the standard actions twisted by $\chi$.
+Then
+% given by$(u(f))(x)=\chi(u)f(u^{-1}x)$.
+% ?? now our acion is right action, but we think about left action!
+$$\Sc(H)=\Sc(U)+\Fou(\Sc(U))+\n \Sc(H).$$
+\end{lemma}
+For proof see \S \ref{SecPfKeyLem}.
+
+
+\subsection{Proof of the main result} \label{SubSecPfMain}$ $
+
+We prove Theorem \ref{ReformMain} by induction. The base $n=1$ is obvious. Thus, from now on
+we assume that $n \geq 2$ and that Theorem \ref{ReformMain}
+holds for all dimensions smaller than $n$.
+
+
+%\begin{prop}
+%$$ \widetilde{\Omega}_{\R \oplus \R}^{k,l}(\Sc(H^k(\R \oplus \R)
+%\times S^l(\R \oplus \R) )) =
+%\widetilde{\Omega}^{k,l}_{\C}(\Sc(H^k( \C))\times S^l(\C)).$$
+%%
+%%Moreover, for any open set $U \subset
+%%\Sc(H^k(\R \oplus \R) \times S^l(\R \oplus \R) )$, the set
+%%$\widetilde{\Omega}^{k,l}_{\C}^{-1}(\widetilde{\Omega}^{k,l}_{\R
+%%\oplus \R}(U))$ is open in $\Sc(H^k(\C) \times S^l(\C) )$ and for
+%%any open set $W \subset \Sc(H^k(\C) \times S^l(\C) )$, the set
+%%$\widetilde{\Omega}^{k,l}_{\R \oplus
+%%\R}^{-1}(\widetilde{\Omega}_{\C}(W))$ is open in $\Sc(H^k(\R
+%%\oplus \R) \times S^l(\R \oplus \R) )$.
+%%For any $k,l <n$ there exist $\phi:\Sc(H^k(\R \oplus \R) \times
+%%S^l(\R \oplus \R) \to \Sc(H^k(\C) \times S^l(\C)$ and $\psi:
+%%\Sc(H^k(\C) \times S^l(\C) \to \Sc(H^k(\R \oplus \R) \times S^l(\R
+%%\oplus \R)$ such that $\widetilde{\Omega}_{\R \oplus \R}^{k,l}
+%%\circ \psi = \widetilde{\Omega}_{\C}^{k,l}$ and
+%%$\widetilde{\Omega}_{\C}^{k,l} \circ \phi = \widetilde{\Omega}_{\R
+%%\oplus \R}^{k,l}$.
+%\end{prop}
+
+%\begin{proof}
+%Let $L:= \widetilde{\Omega}_{\R \oplus \R}^{k}(\Sc(H^k(\R \oplus
+%\R)))$ with the quotient topology and $K:= \widetilde{\Omega}_{\R
+%\oplus \R}^{l}(\Sc(S^l(\R \oplus \R) ))$ with the quotient
+%topology. Consider the map
+%%
+%$$(\widetilde{\Omega}_{\R \oplus
+%\R}^{k})|_\Sc(H^k(\R \oplus \R)) \otimes (\widetilde{\Omega}_{\R
+%\oplus \R}^{l})|_\Sc(S^l(\R \oplus \R) ) : \Sc(H^k(\R \oplus \R))
+%\widehat{\otimes} \Sc(S^l(\R \oplus \R) ) \to C^{\infty}(A^k)
+%\widehat{\otimes} C^{\infty}(A^l).$$
+%%
+%It decomposes in the following way
+%%
+%$$ \Sc(H^k(\R \oplus
+%\R)) \widehat{\otimes} \Sc(S^l(\R \oplus \R) ) \overset{\Phi}{\to}
+%L \hot K \overset{\Psi}{\to} C^{\infty}(A^k) \widehat{\otimes}
+%C^{\infty}(A^l).$$
+%%
+%By Lemma \ref{TensorOntoOnto}, $\Phi$ is onto. Hence
+%$$\\Im \widetilde{\Omega}_{\R \oplus \R}^{k}|_{\Sc(H^k(\R \oplus \R)} \hot
+%\widetilde{\Omega}_{\R \oplus \R}^{l}|_\Sc(S^l(\R \oplus \R) )
+%  = \Im \Psi.$$
+%%
+%Let $m$ be the natural map $$m: C^{\infty}(A^k) \widehat{\otimes}
+%C^{\infty}(A^l) \to C^{\infty}(A^{k} \times A^{l}).$$ Note that
+%%
+%$$\widetilde{\Omega}^{k,l}|_{\Sc(H^k(\R \oplus \R) \times S^l(\R
+%\oplus \R) )} = m \circ (\widetilde{\Omega}^{k}|_{\Sc(H^k(\R
+%\oplus \R))} \widehat{\otimes} \widetilde{\Omega}^{l}|_{\Sc(S^l(\R
+%\oplus \R))}.$$
+%%
+%Therefore
+%$$\widetilde{\Omega}_{\R \oplus \R}^{k,l}(\Sc(H^k(\R \oplus \R)
+%\times S^l(\R \oplus \R) )) = m(\Psi(L \hot K)).$$
+%%
+%Similarly $$\widetilde{\Omega}^{k,l}_{\C}(\Sc(H^k( \C))\times
+%S^l(\C)) = m(\Psi'(L' \hot K')),$$ where $L':=
+%\widetilde{\Omega}_{\C}^{k}(\Sc(H^k(\C)))$ with the quotient
+%topology and $K:= \widetilde{\Omega}_{\C}^{l}(\Sc(S^l(\C) ))$. By
+%the induction hypothesis $L=L'$ and $K=K'$ as linear spaces. By
+%Banach open map theorem this implies that $L=L'$ and $K=K'$ as NFS
+%spaces. Therefore
+%$$ \widetilde{\Omega}_{\R \oplus \R}^{k,l}(\Sc(H^k(\R \oplus \R)
+%\times S^l(\R \oplus \R) )) =
+%\widetilde{\Omega}^{k,l}_{\C}(\Sc(H^k( \C))\times S^l(\C)).$$
+%%Follows from the induction assumption, and the facts that $\Sc(X)
+%%\widehat{\otimes} \Sc(Y) = \Sc(X \times Y)$ and under such
+%%identification $\widetilde{\Omega}^{k,l} = m \circ
+%%(\widetilde{\Omega}^{k} \widehat{\otimes} \widetilde{\Omega}^{l})$
+%%where $m$ is the natural map $m: C^{\infty}(A^k) \widehat{\otimes}
+%%C^{\infty}(A^l) \to C^{\infty}(A^{k} \times A^{l})$.
+%\end{proof}
+
+%\begin{cor}
+%$$\widetilde{\Omega}_{\R \oplus \R}(\Sc(O_i(\R
+%\oplus \R))) = \widetilde{\Omega}_{\C}(\Sc(O_i(\C))).$$
+%\end{cor}
+
+%\begin{proof}
+%Follows from the the previous Proposition and Proposition
+%\ref{FirstIng}.
+%\end{proof}
+
+\begin{prop}
+$$\widetilde{\Omega}_{\R \oplus \R}(\Sc(O_i(\R
+\oplus \R))) = \widetilde{\Omega}_{\C}(\Sc(O_i(\C))).$$
+\end{prop}
+\begin{proof}
+Follows  from Corollary \ref{FirstIngCor} and the induction
+hypothesis.
+\end{proof}
+
+
+\begin{cor}
+$$\widetilde{\Omega}_{\R \oplus \R}(\Sc(U(\R \oplus \R))) =
+\widetilde{\Omega}_{\C}(\Sc(U(\C))).$$
+\end{cor}
+\begin{proof}
+Follows from the the previous proposition and partition of unity
+(property \ref{pCosheaf}).
+\end{proof}
+
+
+\begin{cor}
+Part (i) of Theorem \ref{ReformMain} holds. Namely, $
+\widetilde{\Omega}_{\R \oplus \R}(\Sc(H(\R \oplus \R))) =
+\widetilde{\Omega}_{\C}(\Sc(H( \C))).$
+\end{cor}
+\begin{proof}
+By the previous Corollary and \RD{the inversion formula (see Corollary \ref{cor:JacTrans})},
+%Theorem \ref{SecondIng},
+$$\widetilde{\Omega}_{\R \oplus \R}(\Fou(\Sc(U(\R \oplus \R)))) =
+\widetilde{\Omega}_{\C}(\Fou(\Sc(U(\C)))).$$
+%
+Clearly, $\widetilde{\Omega}_{\R \oplus \R}(\n \Sc(H(\R \oplus
+\R)))=\widetilde{\Omega}_{\C}(\n \Sc(H(\C)))=0$. Hence, by Remark \ref{SubspaceRem}
+%\begin{multline*}
+$$\widetilde{\Omega}_{\R \oplus \R}(\Sc(U(\R \oplus \R))+\Fou(\Sc(U(\R \oplus \R)))+\n \Sc(H(\R \oplus \R)))\\
+=\widetilde{\Omega}_{\C}(\Sc(U(\C))+\Fou(\Sc(U(\C)))+\n \Sc(H(\C))),$$
+%\end{multline*}
+where we again consider the actions of $N$ and $\n$ on $\Sc(H)$ to be twisted by $\chi$.
+Therefore, by the Key Lemma
+%
+$$ \widetilde{\Omega}_{\R \oplus \R}(\Sc(H(\R \oplus
+\R))) = \widetilde{\Omega}_{\C}(\Sc(H( \C))).$$
+\end{proof}
+It remains to prove part (ii) of Theorem \ref{ReformMain}.
+\begin{proof}[Proof of part (ii) of Theorem \ref{ReformMain}]
+%$ \widetilde{\Omega}_{\R \oplus \R}(\Sc(S(\R \oplus \R))) =
+%\widetilde{\Omega}_{\C}(\Sc(S( \C))).$
+By Property \ref{PropDixMal}, %put it in prelim.
+$$\Sc(S(\R \oplus \R))= \Sc(\R^{\times})\Sc(S(\R \oplus \R)),$$
+and hence
+$$\Sc(S(\R \oplus \R))= \Sc(\R^{\times})\Sc(H(\R \oplus \R)),$$
+where the action of $\Sc(\R^{\times})$ on $\Sc(H(\R \oplus \R))$
+is given via $\det : H(\R \oplus \R) \to \R$.
+
+Hence $$\widetilde{\Omega}_{\R \oplus \R}(\Sc(S(\R \oplus \R))) =
+\Sc(\R^{\times}) \widetilde{\Omega}_{\R \oplus \R}(\Sc(H(\R \oplus
+\R))).$$ By part (i) $$\Sc(\R^{\times}) \widetilde{\Omega}_{\R
+\oplus \R}(\Sc(H(\R \oplus \R))) = \Sc(\R^{\times})
+\widetilde{\Omega}_{\C}(\Sc(H(\C))).$$ As before,
+$$\Sc(\R^{\times})
+\widetilde{\Omega}_{\C}(\Sc(H(\C))) =
+\widetilde{\Omega}_{\C}(\Sc(\R^{\times})\Sc(H(\C)))=
+\widetilde{\Omega}_{\C}(\Sc(S(\C))).$$
+\end{proof}
+%Rami
+\begin{rem}
+One can give an alternative proof, that does not use \RamiA{Dixmier - Malliavin theorem (Property \ref{PropDixMal})}, in the following way.
+Define maps $\widetilde{\Omega}':
+\Sc(H \times \R^{\times}) \to C^\infty(A \times \R^{\times})$
+similarly to $\widetilde{\Omega}$, and not involving the second coordinate.
+From (i), using \S
+\ref{NucFre}, we get that $\Im \widetilde{\Omega}'_\C= \Im
+\widetilde{\Omega}'_{\R \oplus \R}$. Using the graph of $\det$ we
+can identify $S$ with a closed subset of $H \times \R^{\times}$
+and $A$ with a closed subset of $A \times \R^{\times}$. By
+Property \ref{Extension}, the restriction map $\Sc(H \times
+\R^{\times}) \to \Sc(S)$ is onto and hence
+$\widetilde{\Omega}(\Sc(S))=\Im res \circ \widetilde{\Omega}'$,
+where $res:C^\infty(A \times \R^{\times}) \to C^\infty(A)$ is the
+restriction. This implies (ii).
+
+In fact, this alternative proof of (ii) is obtained from the previous proof by replacing Property \ref{PropDixMal}
+with its weaker version that states
+(in the notation of property \ref{PropDixMal}) that the map
+$\Sc(M) \ctp \Sc(N) \to \Sc(M)$ is onto. This is much simpler
+version since it follows directly from Property \ref{Extension} and Proposition \ref{SchKer}.
+%and the fact that one can extend Schwartz function from a closed subset (by property \ref{Extension}).
+\end{rem}
+\section{Proof of the inversion formula}\label{sec_inv_for}
+\RD{In this section we adapt the proof of Theorem \ref{SecondIng} given in \cite{Jac1} to  the Archimedean  case.   The proof is by induction. The induction step is based on analogous formula for the intermediate Kloostermann integral which is based on the Weil formula.
+
+In \S\S \ref{Sec_fou} we give notations for various Fourier transforms on $H$. In \S\S \ref{Sec_wil} we recall the Weil formula and consider its special case which is relevant for us. In \S\S \ref{Sec_Jac} we introduce the Jacquet transform and the intermediate Jacquet transform which appears on the right hand side of the inversion formulas. In \S\S\ref{Sec_par} we prove the intermediate inversion formula. In \S\S \ref{Sec_inv} we prove the  inversion formula.
+\subsection{Fourier transform}\label{Sec_fou}
+\begin{itemize}
+\item We denote by $\Fou':=\Fou'_{H^n}: \Sc(H^n)\to \Sc(H^n)$ the Fourier transform w.r.t. the trace form \RamiA{(and the character $\psi$)}.
+\item Note that $\Fou_{H^n}=ad(w) \circ \Fou'_{H^n}= \Fou'_{H^n} \circ ad(w)$.
+\item We denote by $\Fou'_{H^i \times H^{n-i}}: \Sc(H^n)\to \Sc(H^n)$ the partial Fourier transform w.r.t. the trace form on $H^i \times H^{n-i}$.
+\item We denote by $(H^i \times H^{n-i})^{\bot'} \subset H^n $ the orthogonal compliment to $H^i \times H^{n-i}$ w.r.t. the trace form.
+\item We denote by $\Fou'_{(H^i \times H^{n-i})^{\bot'}} : \Sc(H^n)\to \Sc(H^n)$ the partial Fourier transform w.r.t. the trace form on $(H^i \times H^{n-i})^{\bot'}$.
+\item Note that $\Fou'_{H^n}= \Fou'_{(H^i \times H^{n-i})^{\bot'}} \circ \Fou'_{{H^i \times H^{n-i}}}= \Fou'_{{H^i \times H^{n-i}}} \circ \Fou'_{(H^i \times H^{n-i})^{\bot'}}$.
+
+\end{itemize}
+\subsection{The Weil formula} \label{Sec_wil}$ $\\
+%\RamiA{} Let $\psi$ be a non-trivial additive character of $\R$.
+Recall the one dimensional Weil formula:
+
+\begin{prop}\label{prop:WeilFor}
+Let $ a \in \R^\times$. Consider the function $\xi:D \to \R$ defined by $\xi(x)=\psi(a x \bar{x})$ as a distribution on $D$.
+Then $\Fou^*(\xi)=\zeta$, where $\zeta$ is a distribution defined by the function $\zeta(x)=|a|^{-1} \eta_{D}(a)c(D,\psi)\psi(-x \bar{x}/a)$.
+\end{prop}
+One can take this as a definition of the constant $c(D,\psi)$.
+
+The following proposition is proven by a straightforward computation.
+\begin{prop}\label{prop:WeilCor} $ $\\
+(i) $c(\R \oplus \R,\psi)=1$\\
+(ii) $c(\C,\psi)^2=-1$\\
+(iii) $c(\C,\psi)c(\C,\overline{\psi})=1$
+\end{prop}
+
+Proposition \ref{prop:WeilFor} gives us the following corollary.
+
+\begin{cor}
+Let $V$ be a free module over $D$ equipped with a volume form. We have a natural Fourier transform $\Fou^*:\Sc^*(V) \to \Sc^*(V^*).$ Let $Q$  be a hermitian form on $V$. Consider the function $\xi:V \to \R$ defined by $\xi(v)=\psi(Q(v))$ as a distribution on $V$. Let $Q^{-1}$ be a hermitian norm on $V^*$ which is the inverse of $Q$. Let $\det(Q)$ be the determinant of $Q$ with respect to the volume form on $V$. Let $\zeta$ be a distribution defined by the function $$\zeta(x)=|\det(Q)|^{-1}(\eta_{D}(\det(Q)c(D,\psi))^{\dim V}\psi(-Q^{-1}(x)).$$ Then $\Fou^*(\xi)=\zeta.$ \end{cor}
+\begin{cor} \label{wil_cor}
+Let $(A,B) \in S^i\times S^{n-i}$. Consider the function $\xi:(H^i \times H^{n-i})^{\bot'} \to \R$ defined by $\xi \left[\begin{pmatrix}0 & \bar u^{t} \\
+u & 0 \\
+\end{pmatrix} \right]=\psi(BuA\bar u^{t})$ as a distribution on $V$. Consider also the function $\zeta:(H^i \times H^{n-i})^{\bot'} \to \R$ defined by $$\zeta \left[\begin{pmatrix}0 & \bar u^{t} \\
+u & 0 \\
+\end{pmatrix} \right]=(\eta(\det A)/|\det A|)^{n-i} (\eta(\det B)/|\det B|)^{i} c(D,\psi)^{(n-i)i}\psi(B^{-1}\bar u^{t} A^{-1} u)$$ as a distribution on $V$.
+
+Then $( \Fou'_{(H^i \times H^{n-i})^{\bot'}})^*(\xi)=\zeta.$
+\end{cor}
+
+\subsection{Jacquet transform}\label{Sec_Jac}
+\RamiA{
+\begin{defn}
+%\RamiA{}Let $\psi$ be a non-trivial additive character of $\R$.
+Let $0 \leq i \leq n.$
+\begin{itemize}
+%\item
+% we denote $\Fou_{H^{n-i},\psi}:\Sc^{\Delta_i,\R^{\times}}(S^i \times
+%H^{n-i}) \to \Sc^{\Delta_i,\R^{\times}}(S^i \times
+%H^{n-i})$ the partal fourer transform w.r.t. the fixed quadratic form on %$H^{n-i}$ and the chacter $\psi$
+\item We define $\cJ_{i,n-i}':C^\infty(S^i \times
+S^{n-i}) \to C^\infty(S^{i} \times
+S^{n-i})$ by $\cJ_{i,n-i}'(f)(A,B)=f(A,B)\psi(wB^{-1}w \eps A^{-1} \eps^t)$. Here $\eps$
+is the matrix with $n-i$ rows and $i$ columns whose first row is the row
+$(0, 0, . . . , 0, 1)$
+and all other rows are zero.%,  and $\tilde{\eps}=\eps^t.$
+\item We define
+%$\cT_{i}':C^\infty(S^i \times S^{n-i}) \to C^\infty(S^{n-i} \times S^{i})$
+$\cT_{{i,n-i}}:C^\infty(S^i \times
+S^{n-i}) \to C^\infty(S^{n-i} \times
+S^{i})$ by $\cT_{i,n-i}(f)(A,B)=f(B,A)$.
+
+\item We denote by $\fJ_{i,n-i}$ the space $\Sc^{\Delta_i,\R^{\times}}(S^i \times
+H^{n-i}) \cap \Fou_{H^{n-i}}^{-1} (\cT_{{i,n-i}}
+^{-1}(\cJ_{{i,n-i}}'^{-1} (\Sc^{\Delta_{n-i},\R^{\times}}(S^{n-i} \times
+H^{i}))
+))
+$.
+\item We define the partial Jacquet transform $\cJ_{{i,n-i}}: \fJ_{i,n-i} \to \Sc^{\Delta_{n-i},\R^{\times}}(S^{n-i} \times
+H^{i}))$ by $$\cJ _{{i,n-i}} :=\Fou_{H^{i}} \circ \cT_{{i,n-i}} \circ \cJ'_{{i,n-i}} \circ \Fou_{H^{n-i}}|_{\fJ_{i,n-i}}.$$
+\item Denote by $\overline{A^{n}}$ the set of diagonal matrices in $H$.
+\item We denote $\Fou_n : \Sc^{\Delta_{n-1}}(\overline{A^{n}}) \to \Sc^{\Delta_{n-1}}(\overline{A^{n}})$ the Fourier transform w.r.t. the last co-ordinate.
+\item We define $${\cJ_n^{(i)}}':\Sc^{\Delta_{n-1}}(\overline{A^{n}}) \to C^{\infty}(A^{n})$$
+by $${\cJ_n^{(i)}}'(f)(a_1,...,a_n)=f(a_1,...,a_{i-1},a_n,a_{i}..,a_{n-1})\psi(1/a_n a_{n-1}).$$
+
+\item We define $\cJ_n^{(i)}:\Sc^{\Delta_{n-1}}(\overline{A^{n}}) \to C^{\infty}(A^{n})$ by $\cJ_n^{(i)}={\cJ_n^{(i)}}' \circ \Fou_n$ for $i<n$. % and by $\cJ_n^{(n)}=\Fou_n$
+
+\item We define inductively a sequence of subspaces $\fJ_n^{[i]} \subset C^{\infty}(A^{n})$
+and operators $\cJ_n^{[i]}: \fJ_n^{[i]} \to C^{\infty}(A^{n})$ in the following way $\fJ_n^{[1]}= \Sc^{\Delta_{n-1}}(\overline{A^{n}})$, $\cJ_n^{[1]}= \Fou_n$, $\fJ_n^{[i]}= \Sc^{\Delta_{n-1}}(\overline{A^{n}}) \cap (\cJ_n^{(i)})^{-1}(\fJ_n^{[i-1]})$ and $\cJ_n^{[i]}= \cJ_n^{[i-1]} \circ \cJ_n^{(n+1-i)}.$
+\item We define the Jacquet space $\fJ := \fJ_n$ to be $\fJ_n^{[n]}$ and the Jacquet transform $\cJ := \cJ_n:\fJ \to C^{\infty}(A^{n})$ to be $\cJ_n^{[n]}.$
+
+\end{itemize}
+\end{defn}
+
+\subsection{The partial inversion formula}\label{Sec_par} $ $\\
+In this subsection we prove an analog of Proposition 8 of \cite{Jac1}, namely
+\begin{prop}\label{prop_par_inv}$ $
+\\
+(i) $\wO^\psi_i(\Sc(H)) \subset \fJ_{i,n-i}$
+\\
+(ii) $\cJ_{i,n-i} \circ \wO_i^\psi|_{\Sc(H)} =  c(D,\psi)^{n(n-i)}\wO_{n-i}^{\bar \psi} \circ \Fou_{H} $
+\end{prop}
+This proposition is equivalent to the following one
+\begin{prop} \label{prop_par_inv2}
+$$ \cJ'_{{i,n-i}} \circ \Fou_{H^{n-i}}\circ\wO_{i,n-i}^\psi|_{\Sc(H)}=  c(D,\psi)^{n(n-i)}\cT_{{i,n-i}}
+^{-1}\circ(\Fou_{H^{i}} )^{-1}\circ\wO_{n-i}^{\bar \psi} \circ \Fou.$$
+\end{prop}
+
+For its proof we will need some auxiliary results.
+\begin{lemma}
+Let $f \in {\Sc(H)}$ be a Schwartz  function. Then
+$$\wO_i^\psi(f)(A,B)=\eta(\det(A))^{n-i} |\det(A)|^{-(n-i)} \int_{} f \left[ \begin{pmatrix}A & X \\
+\bar X^t &B+ X^t A^{-1}X\\
+\end{pmatrix} \right]\psi[\tr(\eps A^{-1} X)+\tr( \bar X^{t} A^{-1 }\eps^t)]dX$$
+\end{lemma}
+The proof is straightforward.
+%This lemma gives as the following two corollaries
+\begin{cor} \label{cor:par_trans}
+Let $f \in {\Sc(H)}$ be a Schwartz  function. Then
+\begin{multline*}\Fou_{H^{n-i}}\circ\wO_i^\psi(f)(A,w_{n-i}Cw_{n-i})=
+\eta(\det(A))^{n-i} |\det(A)|^{-(n-i)}
+\\
+\int f \left[ \begin{pmatrix}A & X \\
+\bar X^t &B\\
+\end{pmatrix}\right] \psi[\tr(\eps A^{-1} X)+\tr( \bar X^{t}  A^{-1 } \eps^t)+\tr(C X^t A^{-1}X)-Tr(CB)]dX dB\end{multline*}
+\end{cor}
+\begin{notation}
+$ $\\
+(i)
+Let $\xi_{A,B} \in \Sc^*(H)$ be the distribution defined by $$\xi_{A,B}(f)= \cJ'_{{i,n-i}} \circ \Fou_{H^{n-i}}\circ\wO_i^\psi(f)(A,B).$$
+(ii)
+Let $\zeta_{A,B} \in \Sc^*(H)$ be the distribution defined by $$\zeta_{A,B}(f)= \cT_{{i,n-i}}
+^{-1}\circ(\Fou_{H^{i}} )^{-1}\circ\wO_{n-i}^{\bar \psi}(f)(A,B).$$
+\end{notation}
+
+\begin{proof}[Proof of Proposition \ref{prop_par_inv2}]
+We have to show that $$\xi_{A,B}=  c(D,\psi)^{n(n-i)}\Fou(\zeta_{A,B})$$
+Let $f \in {\Sc(H)}$ be a Schwartz  function. Denote $m:=n-i.$ By Corollary \ref{cor:par_trans}
+\begin{multline*}\xi_{A,C}(f)=\eta(\det(A))^{n-i} |\det(A)|^{-(n-i)}\psi(w_{n-i}C^{-1}w_{n-i} \eps A^{-1} {\eps^t})
+\\
+\int f \left[ \begin{pmatrix}A & X \\
+\bar X^t &B\\
+\end{pmatrix}\right] \psi[\tr(\eps A^{-1} X)+\tr( \bar X ^{t} A^{-1} \eps^t)+\tr(w_{n-i}Cw_{n-i} X^t A^{-1}X)-Tr(w_{n-i}Cw_{n-i}B)]dX dB
+\end{multline*}
+and
+\begin{multline*}
+\zeta_{A,C}(f)=
+\eta(\det(C))^{i} |\det(C)|^{-i} \times
+\\
+\int_{} f \left[ \begin{pmatrix}C & X \\
+\bar X^t &B\\
+\end{pmatrix}\right] \psi[-\tr(\eps C^{-1} X+ \bar X^{t}  C^{-1 } \eps^t+w_{i}Aw_{i} X^t C^{-1}X-w_{i}Aw_{i}B)]dX dB.
+\end{multline*}
+
+Therefore
+\begin{multline*}
+ad(w_n)(\zeta_{A,C})(f)=
+\eta(\det(C))^{i} |\det(C)|^{-i} \times
+\\
+\int_{} f \left[ \begin{pmatrix}B & X \\
+\bar X^t &w_{m}Cw_{m}\\
+\end{pmatrix}\right] \psi[-\tr(\eps C^{-1} w_{m}\bar X^{t}w_{m}+w_{m} X w_{m} C^{-1 } \eps^t+A_{} X w_{m}C^{-1}w_{m}\bar X^t- AB)]dX dB.
+%\Dima I put \tr out of paranthesys so that the integral will be inside one line.
+\end{multline*}
+Thus
+% \begin{multline*}
+% \Fou'_{H^i \times H^m} (ad(w_n)(\zeta_{A,C}))(f)=
+% \eta(det(C))^{i} |det(C)|^{-i} \times
+% \\
+% \int_{} f \left[ \begin{pmatrix}A & X \\
+% \bar X^t &Bw_{m}Cw_{m}\\
+% \end{pmatrix}\right] \psi[-\tr(\eps C^{-1} w_{m}\bar X^{t}w_{m}+w_{m} X w_{m} C^{-1 } \eps^t+A_{} X w_{m}C^{-1}w_{m}\bar X^t+w_{m}Cw_{m}B)]dX dB.
+% %\Dima I put \tr out of paranthesys so that the integral will be inside one line.
+% \end{multline*}
+
+
+\begin{multline*}
+\Fou'_{H^i \times H^m} (ad(w_n)(\zeta_{A,C}))(f)=
+\eta(\det(C))^{i} |\det(C)|^{-i} \times
+\\
+\int_{} f \left[ \begin{pmatrix}A & X \\
+\bar X^t &B\\
+\end{pmatrix}\right] \psi[-\tr(\eps C^{-1} w_{m}\bar X^{t}w_{m}+w_{m} X w_{m} C^{-1 } \eps^t+A_{} X w_{m}C^{-1}w_{m}\bar X^t+w_{m}Cw_{m}B)]dX dB.
+%\Dima I put \tr out of paranthesys so that the integral will be inside one line.
+\end{multline*}
+
+
+Therefore by Corollary \ref{wil_cor}  $$\Fou'_{(H^i \times H^m)^{\bot'}} (\Fou'_{H^i \times H^m} (ad(w_n)(\zeta_{A,C})))(f)=  c(D,\psi)^{n(n-i)}\xi_{A,C}(f).$$
+\end{proof}
+%
+% %\begin{notation}
+% %we Denote $\Fou_i':=(\Fou_{H^{i}} )^{-1}\circ \Fou_{H}$
+% %\end{notation}
+%
+% \begin{cor} Let $f \in {\Sc(H)}$ be a Schwartz  function. Then
+%
+% \begin{multline*}
+% (\Fou_{H^{i},\psi} )^{-1}\circ\wO_{n-i}^{\bar \psi}  (f)(A,w_{n-i}Cw_{n-i})=\\
+% =\eta(det(A))^{i} |det(A)|^{-(i)} \int_{} f \left[ \begin{pmatrix}A & X \\
+% \bar X^t &B\\
+% \end{pmatrix} \right]\psi[-\tr(X^t A^{-1}XB)-\tr(\eps A^{-1} X)-\tr( \bar X A^{-1 }\tilde \eps)]dX\right]
+% \end{multline*}
+% \end{cor}
+%
+%
+%
+% \begin{cor} Let $f \in {\Sc(H)}$ be a Schwartz  function. Then
+%
+% \begin{multline*}
+% \cT_{i}^{-1}\circ(\Fou_{H^{i},\psi} )^{-1}\circ\wO_{n-i}^{\bar \psi}  (f)(A,B)=\\
+% =\eta(det(A))^{n-i} |det(A)|^{-(n-i)} \int_{} \Fou''_i(f) \left[ \begin{pmatrix}A & X \\
+% \bar X^t &B\\
+% \end{pmatrix} \right]\psi[-\tr(X^t A^{-1}XB)-\tr(\eps A^{-1} X)-\tr( \bar X A^{-1 }\tilde \eps)]dX\right]
+% \end{multline*}
+% \end{cor}
+%
+% \begin{multline*}
+% \wO_{n-i}^{\bar \psi} \circ \Fou(f)(wAw,wBw)=\\
+% =\eta(det(A))^{i} |det(A)|^{-i} \int_{}  \Fou'_i(\Fou''_i(f)) \left[ \begin{pmatrix}B+ X^t A^{-1}X & X \\
+% \bar X^t &A\\
+% \end{pmatrix} \right]\psi[-\tr(\eps A^{-1} X)-\tr( \bar X A^{-1 }\tilde \eps)]dX= \\
+% =\eta(det(A))^{i} |det(A)|^{-i} \int_{} Sh_{- X^t A^{-1}X} (\Fou'_i(\Fou''_i(f))) \left[ \begin{pmatrix}B & X \\
+% \bar X^t &A\\
+% \end{pmatrix} \right]\psi[-\tr(\eps A^{-1} X)-\tr( \bar X A^{-1 }\tilde \eps)]dX.
+% \end{multline*}
+% where $Sh_{X}(f)\left[ \begin{pmatrix}A & B \\
+%  C &D\\
+% \end{pmatrix} \right]$
+% defained by $f\left[ \begin{pmatrix}A-X & B \\
+%  C &D\\
+% \end{pmatrix} \right].$ Therfor \begin{multline*}
+% (\Fou_{H^{i},\psi} )^{-1} \circ \wO_{n-i}^{\bar \psi} \circ \Fou(f)(wAw,B)=
+% \\
+% =\eta(det(A))^{i} |det(A)|^{-i} \int_{} \Fou'_i^{-1} Sh_{- X^t A^{-1}X} (\Fou'_i(\Fou''_i(f))) \left[ \begin{pmatrix}B & X \\
+% \bar X^t &A\\
+% \end{pmatrix} \right]\psi[-\tr(\eps A^{-1} X)-\tr( \bar X A^{-1 }\tilde \eps)]dX=
+% \\
+% = \eta(det(A))^{i} |det(A)|^{-i} \int_{} \Fou'_i^{-1} Sh_{- X^t A^{-1}X} (\Fou'_i(\Fou''_i(f))) \left[ \begin{pmatrix}B & X \\
+% \bar X^t &A\\
+% \end{pmatrix} \right]\psi[-\tr(\eps A^{-1} X)-\tr( \bar X A^{-1 }\tilde \eps)]dX=
+% \\.
+% \end{multline*}
+%
+%
+%
+% \begin{proof}[proof of proposition ?]
+% We have to show that $$ \cJ'_{i} \circ \Fou_{H^{n-i},\psi}\circ\wO_i^\psi|_{\Sc(H)}=(\Fou_{H^{i},\psi} %)^{-1}\circ\wO_{n-i}^{\bar \psi}|_{\Sc(H)} \circ \Fou.$$
+% Let $\f \in {\Sc(H)}$ be a Schwartz  function. Than
+% %
+% \begin{multline*}
+% \Fou_{H^{n-i},\psi}\circ\wO_i^\psi|_{\Sc(H)}(f)(A,B)= \\
+% = \int_{B \in H^{n-i}} \left ( \int_{U \in Mat_{n-i}(\C)} f \left(\begin{pmatrix}1 & 0 \\
+% \bar U^t & 1 \\
+% \end{pmatrix}
+% \begin{pmatrix}A & 0 \\
+%  0 & C \\
+% \end{pmatrix}
+% \begin{pmatrix}1 & U \\
+%  0 & 1 \\
+% \end{pmatrix}
+% \right ) \psi(\tr(\eps U)+\tr( \bar U^{t} \tilde \eps)) dU  \right ) \ %dB
+%\end{multline*}
+\subsection{Proof of the inversion formula} \label{Sec_inv}$ $\\
+The inversion formula (Theorem \ref{SecondIng}) is equivalent to the following theorem.
+\begin{thm}  \label{SecondIng2}
+$ $
+\\
+(i) $\wO^{n,\psi}(\Sc(H)) \subset \fJ$.
+\\
+(ii) $\cJ_{} \circ \wO^{n,\psi}|_{\Sc(H)} =  c(D,\psi)^{n(n-1)/2}\wO^{n,\bar \psi} \circ \Fou_{H}$.
+\end{thm}
+
+The proof is by induction.
+We will need the following straightforward lemma.
+
+\begin{lem}\label{ind_step}
+ The induction hypotheses implies that\\
+ (i) $\wO^{1,n-1,\psi}({\Sc^{\Delta_1}(S^1\times H^{n-1})}) \subset \fJ_n^{[n-1]}$ \\
+ (ii) $$
+\wO^{1,n-1,\bar \psi}\circ\Fou_{H^{n-1},\psi} = c(D,\psi)^{(n-1)(n-2)/2}\cJ_n^{[n-1]} \wO^{1,n-1,\psi}|_{\Sc^{\Delta_1}(S^1\times H^{n-1})}$$
+\end{lem}
+
+\begin{proof}[Proof of Theorem \ref{SecondIng2}]
+First let us prove  (i).
+It is easy to see that
+\begin{equation}\label{eq0}
+\wO^{1,n-1,\psi}|_{\Sc^{\Delta_1}(S^1\times H^{n-1})} \circ \cT_{n-1,1} \circ \cJ'_{n-1,1}|_{ \Fou_{H^{1}}(\fJ_{n-1,1})}={\cJ_n^{(i)}}' \circ\wO^{1,n-1,\psi} |_{ \Fou_{H^{1}}(\fJ_{n-1,1})}
+\end{equation}
+This implies that
+\begin{equation}\label{eq1}
+\wO^{1,n-1,\psi}|_{\Sc^{\Delta_1}(S^1\times H^{n-1})} \circ \cT_{n-1,1} \circ \cJ'_{n-1,1}\circ \Fou_{H^{1}}\circ \wO^{n,\psi}_{n-1}|_{\Sc(H)}={\cJ_n^{(i)}}' \circ \Fou_{n} \circ\wO^{1,n-1,\psi} \circ \wO^{n,\psi}_{n-1}|_{\Sc(H)}
+\end{equation}
+
+By Proposition \ref{FirstIng} this implies
+\begin{equation}\label{eq2}
+\wO^{1,n-1,\psi}|_{\Sc^{\Delta_1}(S^1\times H^{n-1})} \circ \cT_{n-1,1} \circ \cJ'_{n-1,1}\circ \Fou_{H^{1}}\circ \wO^{n,\psi}_{n-1}|_{\Sc(H)}={\cJ_n^{(i)}}' \circ \Fou_{n} \circ \wO^{n,\psi}|_{\Sc(H)}
+\end{equation}
+This together with Lemma \ref{ind_step}  implies (i).
+
+Now let us prove (ii). By Propositions \ref{FirstIng}
+and \ref{prop_par_inv} we have
+%\begin{equation} \label{eq3}
+\begin{multline} \label{eq3}
+\wO^{n,\bar \psi} \circ \Fou_{H}=\wO^{1,n-1,\bar \psi}\circ \wO^{n,\bar \psi}_{1}\circ \Fou_{H}=  c(D,\psi)^{(n-1)}\wO^{1,n-1,\bar \psi}\circ\cJ_{n-1,1} \circ \wO_{n-1}^{n,\psi}|_{\Sc(H)}=\\= c(D,\psi)^{(n-1)}\wO^{1,n-1,\bar \psi}\circ\Fou_{H^{n-1}} \circ \cT_{n-1,1} \circ \cJ'_{n-1,1} \circ \Fou_{H^{1}}\circ \wO_{n-1}^{n,\psi}|_{\Sc(H)}
+\end{multline}
+%\end{equation}
+
+(ii) follows now from (\ref{eq2}), (\ref{eq3}), and Lemma \ref{ind_step}.
+\end{proof}}
+}
+\section{Proof of the Key Lemma} \label{SecPfKeyLem}
+%Fix $n \geq 2$. In this section we fix a semi-simple algebra $D$
+%over $F$ of dimension 2. We denote by $H:=H^n(D/F)$ the space
+%hermitian matrices of size $n$. Denote $\Delta_i:H \to F$ be the
+%main $i$-minor. Let $O_i \subset H$ be the subset of matrices with
+%$\Delta_i \neq 0$. Let $Z := Z_n(D/F):=H - \cup O_i$. Let
+%$N_n:=N_n(D)<GL_n(D)$ be the subgroup consisting  of upper
+%unipotent matrices. We define a character $\theta : N_n(F) \to
+%\C^{\times}$ by $\theta(x) := \psi(\sum (x_{i,i+1} + \overline{
+%x_{i,i+1}}))$. Let the group $N_n \times N_n$  act on $H$ by $g
+%\mapsto \on^t x n$. Fix a symmetric $F$-bilinear form on $H$ by
+%$B(x,y):= \tr_F(x w yw)$, where $w$ is the longest element in the
+%Weyl group.
+%
+%In this section we prove the following lemma.
+%
+%\begin{lemma}[Key Lemma]\label{KeyLem2}
+%Suppose that $\xi \in \Sc^*(H)^{N,\psi}$ such that $\Supp\xi,
+%\Supp\widehat{\xi} \subset Z.$  Then $\xi =0$.
+%\end{lemma}
+\setcounter{lemma}{0}
+
+We will use the following notation and lemma.
+\RD{
+\begin{notation}
+Denote
+%$$Z':= \{x
+%\in Z | x_{ij} = 0 \text{ for  }i+j < n+1  \text{ and }
+%x_{i,n+1-i} = x_{j,n+1-j} \in \R \text{ for any } 1 \leq i,j \leq n
+%\} .$$
+
+\begin{multline*}
+Z':=\left\{
+\begin{pmatrix}
+  0 &  \cdots & 0&a \\
+  \vdots& \iddots  & \iddots & * \\
+  0 &a & \iddots & \vdots \\
+  a & * & \cdots & *
+\end{pmatrix} \text{ s.t. }a\in \R
+\right\} \cap H =\\\\=
+\{x
+\in Z | x_{ij} = 0 \text{ for  }i+j < n+1  \text{ and }
+x_{i,n+1-i} = x_{j,n+1-j} \in \R \text{ for any } 1 \leq i,j \leq n
+\}
+\subset Z
+\end{multline*}
+
+Denote also $U':=H -Z'$.
+\end{notation}}
+
+%\begin{lemma}\label{RelSuppZ'}
+%Every $\xi \in \Sc^*_H(Z)^{N,\psi}$ is supported in $Z'$.
+%\end{lemma}
+%
+%To prove this lemma we will use the following definition and
+%lemma.
+
+
+\begin{notation}
+We call a matrix $x \in H$ \textit{relevant} if $\chi|_{N_x} \equiv
+1$, and irrelevant otherwise.
+\end{notation}
+%\Rami{we will use the following lema}
+
+\begin{lemma}[\cite{Jac1}, \S3, \S5] \label{lem:RelForm}
+Every relevant orbit in $H^n(D)$ has a unique representative of the form
+\begin{equation} \label{eq:RelForm0}
+\begin{pmatrix}
+  a_1 w_{m_1} & 0 & \cdots & 0 \\
+  0 & a_2 w_{m_2} & \cdots  & 0 \\
+  \vdots & \vdots & \ddots & \vdots \\
+  0 & 0 & \cdots & a_n w_{m_n}
+\end{pmatrix}
+\end{equation}
+where $m_1+...+m_j=n$, $a_1,...,a_j \in \bR$, and if $\det(g)=0$ then $\Delta_{n-1}(g) \neq 0$.
+\end{lemma}
+For the sake of completeness we will repeat the proof here.
+%For the proof of this lemma see \cite[\S2, pp124-125 and \S 5, pp. 138-139]{Jac1}.
+\begin{proof}
+%Let $g \in  H^n(D)$ be relevant.
+Step 1. Proof for $S^n(\R \oplus \R)$\\%the case $D= \R \oplus \R$, $\det(g) \neq 0$
+Let $W_n$ denote the group of permutation matrices.
+By Bruhat decomposition, every orbit has a unique representative of the form $wa$ with $w \in W_n$ and $a \in A^n$.
+If this element is relevant, then for every pair of positive roots $(\alp_1, \alp_2)$ such that
+$w\alp_2 = - \alp_1$, and for $u_{i} \in  N_{\alp_i}(\R)$ (where $N_{\alp_i}$ denotes the one-dimensional subgroup of N corresponding to ${\alp_i}$) we have
+\begin{equation} \label{eq:rel}
+u_1^t wa u_2 = wa  \Rightarrow \chi(u_1,u_2) = 0.
+\end{equation}
+%
+This condition implies that $\alp_1$ is simple if and only if $\alp_2$ is simple. Thus $w$
+and its inverse have the property that if they change a simple root to a negative one,
+then they change it to the opposite of a simple root. Let $S$ be the set of simple roots $\alp$
+such that $w \alp$ is negative. Then $S$ is also the set of simple roots $\alp$ such that $w^{-1}\alp$ is
+negative and $wS = âˆ’S$. Let $M$ be the standard Levi subgroup determined by $S$. Thus
+$S$ is the set of simple roots of $M$ for the torus $A$, $w$ is the longest element of the Weyl group of $M$,
+and $w^2 = 1$. This being so, if $\alp_2$ is simple, then condition (\ref{eq:rel}) implies $\alp_2(a) = 1$.
+Thus $a$ is in the center of $M$. Hence $wa$ is of the form (\ref{eq:RelForm0}).
+
+Step 2. Proof for $S^n(\C)$.\\
+Every orbit has a unique representative of the form $wa$ with
+$w \in W_n$, and diagonal $a \in  GL_n(\C)$ (for proof see e.g. \cite[Lemma 4.1(i)]{Spr}, for the involution $g \mapsto w_n\overline{g}^{-t}w_n$, where $w_n \in W_n$ denotes the longest element). Since $wa \in S$, we have $w = w^t$ and hence $w^2 = 1$  and $waw = \overline{a}$.
+
+Suppose that $\alp$ is a simple
+root such that $w\alp = - \bet$ where $\bet$ is positive. For $u_{\alp}\in N_{\alp}$, define
+$$u_{\bet}  := w \overline{a}^{-1} \ou_{\alp}^{-t} \overline{a} w  \in N_{\bet}.$$
+%by $\ou_{\bet}^twau_{\alp} = wa.$
+Then
+$$\ou_{\bet}^twau_{\alp} = wa = \ou_{\alp}^twau_{\bet}.$$
+There exists an element $u_{\alp + \bet} \in N_{\alp + \bet}$ (i.e. $u_{\alp + \bet} = 1 $ if ${\alp + \bet}$ is not a root) such that
+$u: = u_{\alp + \bet}u_{\alp}u_{\bet}$ satisfies
+$\ou^t wa u = wa$.
+If $wa$ is relevant, this relation implies
+$\chi(u_{\alp}u_{\bet}) = 1$.
+
+Thus $\beta$ is simple. Since $w^2 = 1$, we
+see that, as before, there is a standard Levi subgroup $M$ such that w is the longest
+element in its Weyl group, and $a \in Z(M)\cap A^n$.
+
+Step 3. Proof for $H^n(D) - S^n(D)$.\\
+Let $s \in H^n(D)$ with $\det(s)=0$ be relevant. Then $s = u^twb$ with $u \in N(D)$, $w \in W_n$ and $b$ upper triangular. If a column of $s$ of index $i<n$ would be zero, then the row with index $i$ would also be zero, and hence $s$ would be irrelevant. Hence $b_{1,1}\neq 0$ and acting on $s$ by $N(D)$ we can bring $b$ to the form
+$ b = \begin{pmatrix}
+  b' & 0 \\
+  0 & 0
+\end{pmatrix},$
+where $b'$ is diagonal and invertible.
+In particular, the last row of $b$ is zero. We may replace $s$ by $wb\ou^{-1}$.  The last row of $b\ou^{-1}$ is again zero. Since the rows of $wb\ou^{-1}$ with index less than $n$ cannot be zero, $w$ must have the form
+$ w = \begin{pmatrix}
+  w' & 0 \\
+  0 & 0
+\end{pmatrix}.$ The theorem follows now from the 2 previous cases.
+\end{proof}
+
+
+
+Since $Z$ and $Z'$ are $N$-invariant we obtain
+\begin{cor}%[Key Lemma]
+Every relevant $x \in Z$ lies in $Z'$.
+\end{cor}
+
+%\begin{lemma}%[Key Lemma]
+%Let $x \in H$ be such that $x_{ij} = 0 \text{ for }i+j < n+1$.
+%Suppose that $x$ is relevant. Then $x_{i,n+1-i} = x_{j,n+1-j} \in
+%F$ for any $1 \leq i,j \leq n$.
+%\end{lemma}
+%
+%
+%\begin{proof}%[Key Lemma]
+%Let $w$ denote the Weyl element (i.e. the longest element in the
+%Weyl group). Then $wx \in B$ and $wx$ is relevant if and only if
+%$x$ is. Let $z$ denote the diagonal part of $wx$. Then $z$ is
+%relevant if and only if $x$ is.  Now, if $z$ is relevant then
+%$\theta(z(Id + E_{i,i+1})) = \theta((Id + E_{i,i+1})z)$ for any
+%$i$. Therefore, $z_{i,i}=z_{i+1,i+1}$ for any $i$ which means that
+%$z$ is a scalar and hence all "anti-diagonal" elements of $x$ are
+%equal.
+%\end{proof}
+
+
+Using Corollary
+\ref{cor:NegCoinvPrel} we obtain
+\begin{cor}\label{RelSuppZ'}
+Recall that we consider the action of $N$ on $\Sc(H)$ to be the standard action twisted by $\chi$. Then
+$\Sc(U')=\Sc(U) + \n \Sc(U').$
+\end{cor}
+
+%\begin{proof}%[Proof of Lemma \ref{RelSuppZ'}]
+%It is enough to show that $ \Sc^*_{H}(Z - Z')^{N,\psi}=0$.
+%This corollary follows from the previous lemma and
+%the fact that the
+% Borel subgroup $B$ acts on $H$ with finite number of orbits, and
+% $N$ is normal in $B$, using
+% %Theorem \ref{NegCoinvPrel}
+%\Dima{
+%Corollary \ref{cor:NegCoinvPrel}.
+%\Dima{We do not need $B$ here any more}.
+%
+%Since the Borel group $B$ acts on $H$ with finite number of
+%orbits, %and $N$ is normal in $B$ By
+%Lemma \ref{Orbitwise} implies that it is enough to show that for
+%any $x \in Z - Z'$ we have
+%$$ (\Sym^k(N_{Nx,x}^H))^{N_x,\psi \Delta N \Delta^{-1}N_x} =0.$$ % Maybe inverse ratio
+%Since the groups $N$ and $N_x$ are unipotent, $\Delta N
+%\Delta^{-1}N_x = 1$ and the action of $N_x$ on
+%$(\Sym^k(N_{Nx,x}^H))$ is unipotent.
+%
+%By the previous Lemma, $\psi|_{N_x}$ is non-trivial. Hence
+%$$ (\Sym^k(N_{Nx,x}^H))^{N_x,\psi \Delta N \Delta^{-1}N_x} =0$$
+%and hence $ \Sc^*_{H}(Z - Z')^{N,\psi}=0$.
+%\end{proof}
+
+\begin{lemma}
+$Z' \nsupseteq Z'^{\bot}$.
+\end{lemma}
+\begin{proof}
+For $n>2$ this is obvious since $\dim Z' < \frac{n^2}{2} =
+\frac{\dim H}{2}$.
+
+For $n=2$, $\dim Z' = \frac{n^2}{2} = \frac{\dim H}{2}$. Hence it
+is enough to show that $Z' \neq (Z')^{\bot}$. Now
+$$B \left (\begin{pmatrix}
+  0 & a \\
+  a & b
+\end{pmatrix}   , \begin{pmatrix}
+  0 & c \\
+  c & d
+\end{pmatrix}  \right ) = 2 ac ,$$
+which is not identically 0.
+\end{proof}
+
+\begin{cor}\label{Cor2}
+$\Sc(H)=\Sc(U')+\Fou(\Sc(U')).$
+\end{cor}
+\begin{proof}
+Follows from the previous lemma and Theorem \ref{DualUncerPrel}.
+\end{proof}
+
+\begin{proof}[Proof of the Key Lemma (Lemma \ref{KeyLem})]
+By Corollaries \ref{RelSuppZ'} and \ref{Cor2},
+\begin{multline*}
+\Sc(H) = \Sc(U')+\Fou(\Sc(U'))= \Sc(U) + \n \Sc(U') +
+\Fou(\Sc(U) + \n \Sc(U')) =\\= \Sc(U) + \n \Sc(U') +
+\Fou(\Sc(U)) + \n \Fou(\Sc(U')) =\\
+=  \Sc(U) + \Fou(\Sc(U)) +
+\n(\Sc(U')+\Fou(\Sc(U'))) \subset \Sc(U) + \Fou(\Sc(U)) +
+\n(\Sc(H)).
+\end{multline*}
+
+The opposite inclusion is obvious.
+\end{proof}
+
+
+\section{Non-regular Kloostermann integrals} \label{sec:SingOrbitInt}
+\setcounter{lemma}{0}
+\RD{
+In this section we define Kloostermann integrals over relevant non-regular orbits. We prove that if two functions match  then their non-regular Kloostermann integrals also equal, up to a matching factor.
+In the non-Archimedean case this was done in  \cite{JacSing} and our proof follows the same lines.
+
+We also deduce that if all regular Kloostermann integrals of a function vanish then all Kloostermann integrals of this function vanish. In the non-Archimedean case this was also proven  in \cite{JacSing} and earlier and in a different way in  \cite{JacDense}.
+
+
+Recall that $g\in H^n(D)$ is called relevant if the character $\chi$ is trivial on the stabilizer $N(D)_g$ of $g$.
+For every relevant $g\in H^n(D)$ and every $\Psi \in \Sc^{\det,\R^{\times}}(S^n(D)) $
+we define
+$$ \Omega_{D}^{n,\psi}(\Psi,g):= \int_{N/N_g} \Psi(\ou^t a u) \chi(u)du.$$
+%Here, $du$ is the standard Haar measure on $N$.
+%?? We should think whether we want to define \widetilde{Omega}, or define transfer factors.
+Recall the description of relevant orbits given in Lemma \ref{lem:RelForm}:
+every relevant orbit in $H^n(D)$ has a unique element of the form
+\begin{equation} \label{eq:RelForm}
+g = \begin{pmatrix}
+  a_1 w_{m_1} & 0 & \cdots & 0 \\
+  0 & a_2 w_{m_2} & \cdots  & 0 \\
+  \vdots & \vdots & \ddots & \vdots \\
+  0 & 0 & \cdots & a_n w_{m_n}
+\end{pmatrix},
+\end{equation}
+where $m_1+...+m_j=n$, $a_1,...,a_j \in \bR$, and if $\det(g)=0$ then $\Delta_{n-1}(g) \neq 0$.
+In particular, $H^n(\C)$ and $H^n(\R \oplus \R)$ have the same set of representatives of regular orbits.
+%\end{lemma}
+%This lemma follows from the Bruhat decomposition by straightforward computations.
+%\Dima{?? I really did the computations. DO we want me to write them?
+
+\begin{notation} \label{not:gamma}
+We define the transfer factor $\gamma$ to all $g$ of the form (\ref{eq:RelForm}) by
+\begin{itemize}
+\item For a scalar $a \in H^{1} \text{ we let } \gamma(a,\psi) := 1$
+% sign(a)$
+
+
+\item
+$\gamma(a w_n,\psi) = \gamma(-a^{-1}w_{n-1}, \overline{\psi})c(\C,\psi)^{n(n-1)/2}\sign(\det(-a^{-1}w_{n-1}))$
+\item
+For $g = \begin{pmatrix}
+  x & 0 \\
+  0 & y
+\end{pmatrix}  \text{ let }  \gamma(g,\psi) := \gamma(x,\psi)\gamma(y,\psi) \sign(\det(x))^i$ where $y$ is an $i \times i$ matrix.
+
+\end{itemize}
+
+Note that this definition extends the definition of transfer factor $\gamma$ that was given in the introduction for $g \in A^n$.
+\end{notation}}
+
+\begin{remark}
+ Since $c(\C,\psi)^2=-1$ and $c(\C,\psi) c(\C,\overline{\psi}) =1$, we have $\gamma(a w_{n+8},\psi) = \gamma(a w_n,\psi)$ and for $1 \leq n \leq 8,$ $\gamma(a w_n,\psi)$ is determined by the sequence
+$$ 1, \,\, c(\C,\psi) \sign(-a), \,\, \sign(a),\,\, 1, \,\, -1, \,\,  c(\C,\psi) \sign(-a), \,\, \sign(-a), \,\, 1.$$
+In particular $\gamma(g,\psi)$ is always a fourth root of unity.
+\end{remark}
+%\end{notation}
+
+\begin{theorem}\label{thm:SingMatching}
+ Let $\Phi \in \Sc^{\det,\R^{\times}}(H^n(\R \oplus \R )) $ and $\Psi \in \Sc^{\det,\R^{\times}}(H^n(\C))$.
+Suppose that $$ \Omega_{\R\oplus \R}^{n,\psi}(\Phi)= \gamma \Omega_{\C}^{n,\psi}(\Psi).$$
+Then for any $g$ of the form (\ref{eq:RelForm}) we have $$\Omega_{\R\oplus \R}^{n,\psi}(\Phi,g)= \gamma(g,\psi) \Omega_{\C}^{n,\psi}(\Psi,g).$$
+\end{theorem}
+For proof see \S\S\ref{subsec:PfSingMatching}.
+
+By substituting $0$ in place of $\Phi$ or $\Psi$ we obtain the following corollary
+%\begin{theorem}\label{thm:SingDensity}
+\begin{cor}[Density]\label{cor:SingDensity}
+Let $\Phi \in \Sc^{\det,\R^{\times}}(H^n(D)) $. Suppose that $ \Omega_{D}^{n,\psi}(\Phi)=0$. Then $\Omega^{n,\psi}_{D}(\Phi,g)= 0$ for any relevant $g \in D$.
+%\end{theorem}\
+\end{cor}
+%For proof see \S\S\ref{subsec:PfSingDensity}.
+
+For the proof of
+%both theorems
+Theorem \ref{thm:SingMatching}
+we will need the following lemma, which is a more elementary version of the inversion formula.
+
+\begin{lemma}\label{lem:SimpInv}
+Let $n>1$. For any $\Phi \in \Sc(H^n(D))$, define the function
+$f_{\Phi}$ on $\R^{\times}$ by $f_{\Phi}(a):=\Omega^{n,\psi}_D(\Phi,aw_n)$. Then $f_{\Phi} \in \Sc(\R^{\times})$ and
+
+% $$f_{\Phi}(a):=|a|^{-n^2+1}\int \Omega_D^{n,\overline{\psi}}(\Fou(\Phi), %\begin{pmatrix}
+%        -a^{-1}w_n & 0\\
+%         0 & b
+%       \end{pmatrix}) db.$$
+$$f_{\Phi}(a)=|a|^{-n^2+1}\int \Omega_D^{n,\overline{\psi}}(\Fou(\Phi), \begin{pmatrix}
+       -a^{-1}w_{n-1} & 0\\
+        0 & b
+      \end{pmatrix}) db.$$
+\end{lemma}
+%?? Do we need another c(\psi,D) in the formula ?
+
+\subsection{Proof of Lemma \ref{lem:SimpInv}}\label{subsec:PfSimpInv} $ $
+\begin{notation}
+$ $
+\begin{itemize}
+\item We denote $V:=\{\{a_{i,j}\}\in H|a_{i,j}=0 \text{ if }i+j\leq n+1\}\subset H$. %?? It was <
+\item Note that $V^\bot=\{\{a_{i,j}\}\in H|a_{i,j}=0 \text{ if }i+j < n +1 \}\subset H$. %?? It was <n
+\item We denote $e:=\{e_{i,j}\}\in H.$ where $e_{i,j}=\delta_{i+j,n}$.
+\end{itemize}
+The following two lemmas follow from change of variables.
+\begin{lemma} \label{lem:FirstInt}
+We have
+$$f_{\Phi}(a)=|a|^{(n-n^2)/2}\int_{v \in V} \Phi(aw_n+v) \psi(<a^{-1}e,v>) dv$$
+\end{lemma}
+\begin{lemma} \label{lem:SecInt}
+We have
+% $$|a|^{-n^2+1}\int \Omega_D^{n,\bar \psi}(\Fou(\Phi), \begin{pmatrix}
+%        -a^{-1}w_{n-1} & 0\\
+%         0 & b
+%       \end{pmatrix}) db=|a|^{(n-n^2)/2}\int_{v \in V^{\bot}} \Fou(\Phi)(-a^{-1} e+v) \psi(<a^{}w,v>) dv.$$
+%
+%
+% $$|a|^{-n^2+1}\int \Omega_D^{n,\bar \psi}(\Phi, \begin{pmatrix}
+%        -a^{-1}w_{n-1} & 0\\
+%         0 & b
+%       \end{pmatrix}) db=|a|^{(n-n^2)/2}\int_{v \in V^{\bot}} \Phi(-a^{-1} e+v) \psi(<a^{}w,v>) dv.$$
+%
+% $$\int \Omega_D^{n,\bar \psi}(\Phi, \begin{pmatrix}
+%        -a^{-1}w_{n-1} & 0\\
+%         0 & b
+%       \end{pmatrix}) db=|a|^{(n-n^2)/2+n^{2}-1}\int_{v \in V^{\bot}} \Phi(-a^{-1} e+v) \psi(<a^{}w,v>) dv.$$
+%
+% $$\int \Omega_D^{n, \psi}(\Phi, \begin{pmatrix}
+%        -a^{-1}w_{n-1} & 0\\
+%         0 & b
+%       \end{pmatrix}) db=|a|^{(n-n^2)/2+n^{2}-1}\int_{v \in V^{\bot}} \Phi(-a^{-1} e+v) \psi(<-a^{}w,v>) dv.$$
+%
+% $$\int \Omega_D^{n, \psi}(\Phi, \begin{pmatrix}
+%        a^{}w_{n-1} & 0\\
+%         0 & b
+%       \end{pmatrix}) db=|a|^{-(n-n^2)/2-n^{2}+1}\int_{v \in V^{\bot}} \Phi(a^{} e+v) \psi(<a^{}^{-1}w,v>) dv.$$
+
+$$\int \Omega_D^{n, \psi}(\Phi, \begin{pmatrix}
+       a^{}w_{n-1} & 0\\
+        0 & b
+      \end{pmatrix}) db=|a|^{-(n+n^2)/2+1}\int_{v \in V^{\bot}} \Phi(a^{} e+v) \psi(<a^{-1}w,v>) dv.$$
+
+
+\end{lemma}
+
+
+\end{notation}
+\begin{lemma}
+The function $f_{\Phi}$ is in  $\Sc(\R^{\times})$.
+\end{lemma}
+\begin{proof}
+Let $W=\Span(w_n)\oplus V$. Let $\Xi=\Phi|_{W}\in\Sc(W)$. Let $\hat \Xi_V \in\Sc(\Span(w_n)\oplus V^*)$ be the partial Fourier transform of $\Xi$ w.r.t. $V$. For any $a \in \R^{\times} $ let $\phi(a)\in V^*$ be the functional defined by $\phi(a)(v)= \langle ae,v\rangle$. Consider the closed embedding $\varphi:\R^{\times} \to  \Span(w_n)\oplus V^*$ defined by $\varphi(a)=(a,\phi(a^{-1}))$. Now by Lemma \ref{lem:FirstInt}, $f_\Phi=\hat \Xi_V \circ \varphi \in \Sc(\R^{\times})$.
+\end{proof}
+\begin{proof}[Proof of Lemma \ref{lem:SimpInv}]
+It is left to prove that
+$$f_{\Phi}(a)=|a|^{-n^2+1}\int \Omega_D^{n,\overline{\psi}}(\Fou(\Phi), \begin{pmatrix}
+       -a^{-1}w_{n-1} & 0\\
+        0 & b
+      \end{pmatrix}) db.$$
+%
+Let $\delta_{ae+V}\in \Sc(H)$ and $\delta_{aw_n+V^{\bot}} \in \Sc(H)$ be the Haar measures on ${ae+V}$ and $aw_n+V^{\bot}$ correspondingly. Let $f_a,g_a\in C^\infty(H)$ be defined by $f_a(x)=\psi(<ae,x>)$ and $g_a(x)=\psi(<aw_n,x>).$ By Lemmas \ref{lem:FirstInt} and \ref{lem:SecInt} the assertion follows from the fact that $$\delta_{ae+V}g_{-a^{-1}}=\Fou^*(\delta_{-a^{-1}w_n+V^{\bot}}f_a).$$
+
+\end{proof}
+\subsection{Proof of Theorem \ref{thm:SingMatching}}\label{subsec:PfSingMatching} $ $
+
+We prove the theorem by induction on $n$. From now on we suppose that it holds for every $r<n$.
+
+\begin{lemma} \label{lem:LinSingMatchEnough}
+ It is enough to prove Theorem \ref{thm:SingMatching} for the case $\Phi \in \Sc(H^n(\R \oplus \R )) $ and $\Psi \in \Sc(H^n(\C))$.
+\end{lemma}
+\begin{proof}
+ Suppose that there exist %. Namely, suppose that there exist matching
+$\Phi \in \Sc^{\det,\R^{\times}}(H^n(\R \oplus \R )) $ and $\Psi \in \Sc^{\det,\R^{\times}}(H^n(\C))$ that form a counterexample for  Theorem \ref{thm:SingMatching}. We have to show that then there exist $\Phi ' \in \Sc(H^n(\R \oplus \R )) $ and $\Psi '\in \Sc(H^n(\C))$ that also form a counterexample.
+
+We have $ \Omega_{\R\oplus \R}^{n,\psi}(\Phi)=\gamma\Omega_{\C}^{n,\psi}(\Psi)$ but $\Omega_{\R\oplus \R}^{n,\psi}(\Phi,g)\neq \gamma(g,\psi) \Omega_{\C}^{n,\psi}(\Psi,g)$ for some $g$.
+Let $f \in C_c^{\infty}(\R)$ such that $f(\det(g))=1.$
+Let $f':= f \circ \det$, and define $\Phi' :=f' \Phi$ and $\Psi':=f' \Psi$.
+Note that $\Phi'$ and $\Psi'$ are Schwartz functions and form a counterexample since determinant is invariant under the action of $N$.
+\end{proof}
+
+%From now on fix
+
+
+
+\begin{lemma} \label{lem:SingMatchBlock}
+Let $\Phi \in \Sc(H^n(\R \oplus \R )) $ and $\Psi \in \Sc(H^n(\C))$ such that
+%$ \Omega_{\R\oplus \R}^{n,\psi}(\Phi)=\gamma(g,\psi)\Omega_{\C}^{n,\psi}(\Psi)$.
+$\Omega_{\R\oplus \R}^{n,\psi}(\Phi)=\gamma\Omega_{\C}^{n,\psi}(\Psi)$.
+ Let $g=\begin{pmatrix}
+       x & 0\\
+        0 & y
+      \end{pmatrix},$ where $x \in S^{i}(D)$ and $y \in H^{n-i}(D)$. Then $\Omega_{\R\oplus \R}^{n,\psi}(\Phi,g)= \gamma(g,\psi) \Omega_{\C}^{n,\psi}(\Psi,g).$
+\end{lemma}
+This lemma follows from the induction hypotheses using intermediate Kloostermann integrals, i.e. integration over $N_i^n(D)$ (cf. \S\S \ref{IntKloosInt}).
+
+\begin{lemma}\label{lem:VerySingMatch}
+Let $\Phi \in \Sc(H^n(\R \oplus \R )) $ and $\Psi \in \Sc(H^n(\C))$ such that $\Omega_{\R\oplus \R}^{n,\psi}(\Phi)=\gamma\Omega_{\C}^{n,\psi}(\Psi)$.
+Let $g=aw_n$ where $a \in \R^{\times}$. Then $\Omega_{\R\oplus \R}^{n,\psi}(\Phi,g)=\gamma(g,\psi) \Omega_{\C}^{n,\psi}(\Psi,g).$
+\end{lemma}
+\Rami{
+\begin{proof}
+Indeed
+\begin{multline*}
+\Omega_{\R\oplus \R}^{n,\psi}(\Phi,g)= |a|^{-n^2+1}\int \Omega_{\R\oplus \R}^{n,\overline{\psi}}(\Fou(\Phi), \begin{pmatrix}
+       -a^{-1}w_{n-1} & 0\\
+        0 & b
+      \end{pmatrix}) db =\\=
+       |a|^{-n^2+1}\int c(\psi,\C)^{-n(n-1)/2} \gamma(\begin{pmatrix}
+       -a^{-1}w_{n-1} & 0\\
+        0 & b
+      \end{pmatrix}
+,\overline{\psi}) \Omega_{\C}^{n,\overline{\psi}}(\Fou(\Psi), \begin{pmatrix}
+       -a^{-1}w_{n-1} & 0\\
+        0 & b
+      \end{pmatrix}) db
+      =\\
+              =c(\psi,\C)^{-n(n-1)/2} \gamma(-a^{-1}w_{n-1}
+,\overline{\psi})\sign(\det(-a^{-1}w_{n-1})) \Omega_{\C}^{n,\psi}(\Psi,g)
+=\gamma(g,\psi) \Omega_{\C}^{n,\psi}(\Psi,g).
+\end{multline*}
+\Dima{Here, the first and the third equality follow from Lemma \ref{lem:SimpInv}, while the second equality follows from the previous lemma (Lemma \ref{lem:SingMatchBlock}) and the inversion formula (see Corollary \ref{cor:JacTrans}). The last equality holds by definition of $\gamma$ (Notation \ref{not:gamma}).}
+%This lemma follows from the previous one
+\end{proof}
+}
+
+The theorem follows now from the last 3 lemmas. %??and Lemma \ref{lem:RelForm}.
+
+% \subsection{Proof of Theorem \ref{thm:SingDensity}}\label{subsec:PfSingDensity} $ $
+%
+% Like in the previous subsection, it is enough to prove that if $\Phi \in \Sc(H^n(D))$ and $\Omega(\Phi)=0$ then
+% $\Omega(\Phi,g)=0$ for any relevant $g \in \Sc(H^n(D))$. Again, we prove the theorem by induction on $n$ and the induction hypothesis implies that $\Omega(\Phi,g)=0$ for any block matrix $g \in S^{i}(D)\times H^{n-i}(D)$ and any $\Phi \in \Sc(H^n(D))$ that satisfies $\Omega(\Phi)=0$.
+%
+% Now let    $\Phi$ be like this. We have to show that $\Omega(\Phi,aw_n)=0$ for any $a \in \R^{\times}$.
+% By the inversion formula (Theorem \ref{SecondIng}) $\Omega^{\overline{\psi}}(\Fou(\Phi))=0$.
+% The theorem follows now from Lemma \ref{lem:SimpInv} and the induction hypothesis.
+
+%\begin{lemma}%[Key Lemma]
+%Suppose that $x \in H$ is irrelevant. Then
+%$$ \Sc^*_H(Nx)^{N,\psi} = 0. $$
+%\end{lemma}
+
+
+% Let us give a proof for the benefit of the reader
+
+%This lemma follows by induction from the following one.
+%
+%\begin{lemma}%[Key Lemma]
+%Let $x \in H$ be such that $x_{ij} = 0 \text{ for }i+j < n+1$.
+%Suppose that $x$ is relevant. Then $x_{i,n+1-i} = x_{j,n+1-j} \in
+%F$ for any $1 \leq i,j \leq n$.
+%\end{lemma}
+%
+%
+%\begin{proof}%[Key Lemma]
+%Let $w$ denote the Weyl element (i.e. the longest element in the
+%Weyl group). Then $wx \in B$ and $wx$ is relevant if and only if
+%$x$ is. Let $z$ denote the diagonal part of $wx$. Then $z$ is
+%relevant if and only if $x$ is.  Now, if $z$ is relevant then
+%$\theta(z(Id + E_{i,i+1})) = \theta((Id + E_{i,i+1})z)$ for any
+%$i$. Therefore, $z_{i,i}=z_{i+1,i+1}$ for any $i$ which means that
+%$z$ is a scalar and hence all "anti-diagonal" elements of $x$ are
+%equal.
+%\end{proof}
+\appendix
+\section{Schwartz functions on Nash manifolds} \label{AppSchwartz}
+\setcounter{lemma}{0}
+
+In this appendix we give some complementary facts about Nash
+manifolds and Schwartz functions on them and prove Property \ref{PropDixMal} and Theorems
+ \ref{thm:NegCoinvPrel} and \ref{DualUncerPrel} from the
+preliminaries.
+
+
+
+\begin{theorem}[Local triviality of Nash manifolds]\label{LocTriv}
+\label{loctriv} Any Nash manifold can be covered by finite number
+of open submanifolds Nash diffeomorphic to $\R^n$.
+\end{theorem}
+For proof see \cite[Theorem I.5.12]{Shi}.
+
+\begin{theorem} \label{NashTube}[Nash tubular neighborhood]
+Let $M$ be a Nash manifold and $Z \subset M$ be closed Nash
+submanifold. Then there exists an finite cover $Z = \cup Z_i$ by open Nash submanifolds of $Z$,
+and open embeddings $N_{Z_i}^M \hookrightarrow M$ that are
+identical on the zero section.
+\end{theorem}
+
+This follows from e.g. \cite[Corollary 3.6.3]{AG_Sc}.
+
+\begin{notation}
+We fix a system of semi-norms on $\Sc(\R^n)$ in the following way:
+$$\gN_{k}(f):= \max_{\{\alpha \in \Z_{\geq 0}^n\, | \, |\alpha| \leq k\}} \max_{\{\beta \in \Z_{\geq 0}^n\, | \, |\beta| \leq k\}} \sup_{x \in \R^n}| x^{\alpha} \frac{\partial^{|\beta|}}{(\partial x)^\beta} f|.$$
+\end{notation}
+
+\begin{notation}
+For any Nash vector bundle $E$ over $X$ we denote by $\Sc(X,E)$
+the space of Schwartz sections of $E$.
+\end{notation}
+
+The properties of Schwartz functions on Nash manifolds listed in
+the preliminaries hold also for Schwartz sections of Nash bundles.
+
+\begin{remark}\label{rem:push}
+One can put the notion of push of Schwartz functions in a more invariant setting.
+Let $\phi:X \to Y$ be a morphism of Nash manifolds. Let $E$ be a bundle on $Y$. Let $E'$ be a bundle on $X$ defined by $E':=\phi^*(E \otimes D_Y^{-1})\otimes D_X$, where $D_X$ and $D_Y$ denote the bundles of densities on $X$ and $Y$. Then we have a well defined map $\phi_*:\Sc(X,E') \to \Sc(Y,E)$.
+\end{remark}
+
+\subsection{Analog of Dixmier-Malliavin theorem}$ $
+
+
+In this subsection we prove Property \ref{PropDixMal}. Let us remind its formulation.
+%Rami
+\begin{thm}\label{ThmDixMal}
+Let $\phi:M \to N$ be a Nash map of Nash manifolds. Then
+multiplication defines an onto map $\Sc(M) \otimes \Sc(N)
+\twoheadrightarrow \Sc(M)$.% This gives us an action of Schwartz
+%functions on $M$ on Schwartz functions on $N$.
+\end{thm}
+First let us remind the formulation of the classical Dixmier-Malliavin theorem.
+\begin{thm}[see \cite{DM}]
+Let a Lie group $G$ acct continuously on a \Fre space $E$. Then $C^\infty_c(G) E=E^\infty,$ where $E^\infty$ is the subspace of smooth vectors in $E$ and $C^\infty_c(G)$ acts on $E$ by integrating the action of $G$.
+\end{thm}
+\begin{cor}\label{DMcor}
+Let $L \subset V$ be finite dimensional linear spaces, and let $L$ act on $V$ by translations. Then $\Sc(L) * \Sc(V)=\Sc(V)$, where $*$ means convolution.
+\end{cor}
+
+\begin{proof}[Proof of Theorem \ref{ThmDixMal}]
+Step 1. The case $N= \R^{n},\, M=\R^{n+k}, \, \phi$ is the projection.\\
+Follows from Corollary \ref{DMcor} after applying Fourier transform.
+
+Step 2. The case $N= \R^{n},\, M=\R^{k}, \, \phi$ -  general.\\
+Identify $N$ with the graph of $\phi$ in $N \times M$. The assertion follows now from the previous step using Property \ref{Extension}.
+
+Step 3. The general case.\\
+Follows from the previous step using partition of unity (Property \ref{pCosheaf})  and local triviality of Nash manifolds (Theorem \ref{loctriv}).
+\end{proof}
+
+%Rami
+%----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+%----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+%----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+\subsection{Dual uncertainty principle}\label{AppDualUn}
+
+%Fourier Transform}
+
+%\begin{theorem} \label{DualUncer}
+%Let $V$ be a linear space, $L \subset V$ and $L' \subset V^*$ be
+% subspaces. Suppose that $(L')_\bot \nsubseteqq L$. Let $E:= \{f \in
+% \Sc(V)| \, f \text{ vanishes with all its derivatives on } L\}$ and $E':= \{f \in
+% \Sc(V^*)| \, f \text{ vanishes with all its derivatives on } L'\}$.
+%Then $$E + \widehat{E'}=\Sc(V).$$
+%\end{theorem}
+
+\begin{notation}
+Let $V$ be a finite dimensional real vector space. Let $\psi$ be a
+non-trivial additive character of $\R$. Let $\mu $ be a Haar
+measure on $V$. Let $f \in \Sc(V)$ be a function. We denote by
+$\widehat{f} \in \Sc(V^*)$ the Fourier transform of $f$ defined by
+$\mu$ and $\psi$.
+\end{notation}
+
+In this subsection we prove the following generalization of Theorem \ref{DualUncerPrel}.
+
+\begin{theorem} \label{DualUncer}
+Let $V$ be a linear space, $L \subset V$ and $L' \subset V^*$ be
+ subspaces. Suppose that $(L')_\bot \nsubseteqq L$.
+ %Let $E:= \{f \in
+% \Sc(V)| \, f \text{ vanishes with all its derivatives on } L\}$ and $E':= \{f \in
+% \Sc(V^*)| \, f \text{ vanishes with all its derivatives on } L'\}$.
+Then $$\Sc(V-L) + \widehat{\Sc(V^*-L')}=\Sc(V).$$
+\end{theorem}
+
+The following lemma is obvious.
+\begin{lem}
+There exists $f \in \Sc(\R)$ such that $f$ vanishes at 0 with all
+its derivatives and $\Fou(f)(0)=1$.
+\end{lem}
+
+\begin{cor}
+Let $L$ be a quadratic space. Let $V:=L \oplus \R$ be enhanced
+with the obvious quadratic form. Let $g \in \Sc(L)$. Then there
+exists $f \in \Sc(V)$ such that $f \in \Sc(V-L)$ and $\Fou(f)|_L=g$.
+\end{cor}
+
+\begin{cor}
+Let $L$ be a quadratic space. Let $V:=L \oplus \R e$ be enhanced
+with the obvious quadratic form. Let $g \in \Sc(L)$. Let
+$i$ be a natural number. Then there exists $f \in \Sc(V)$ such that $f \in \Sc(V-L)$,
+$\frac{\partial^i \Fou(f)}{(\partial e)^i}|_L=g$ and
+$\frac{\partial^i \Fou(f)}{(\partial e)^j}|_L=0$ for any $j<i$.
+\end{cor}
+
+\begin{cor}
+Let $L$ be a quadratic space. Let $V:=L \oplus \R e$ be enhanced
+with the obvious quadratic form. Let $g \in \Sc(L)$. Then for all $i$ and $\eps$ there exists $f \in \Sc(V)$ such that
+$\gN_{i-1}(f) < \eps$, %(we have to denote \gN_{i}(f) in the preliminaries)
+$f \in \Sc(V-L)$,  $\frac{\partial^i
+\Fou(f)}{(\partial e)^i}|_L=g$ and $\frac{\partial^i
+\Fou(f)}{(\partial e)^j}|_L=0$ for any $j<i$.
+\end{cor}
+\begin{proof}
+Let $f \in \Sc(V)$ be s.t. $f \in \Sc(V-L)$, $\frac{\partial^i
+\Fou(f)}{(\partial e)^i}|_L=g$ and $\frac{\partial^i
+\Fou(f)}{(\partial e)^j}|_L=0$ for any $j<i$.
+
+Let $f^t \in \Sc(V)$ defined by $f^t(x+\alpha e_1)=t^{i+2} f(x+t
+\alpha e_1)$. It is easy to see that $\frac{\partial^i
+\Fou(f)}{(\partial e)^i}|_L=g$ and $\frac{\partial^i
+\Fou(f)}{(\partial e)^j}|_L=0$ for any $j<i$. Also it is easy to
+see that $\lim \limits _{t\to 0} \gN_{i-1}(f^t)=0.$ This implies the assertion.
+\end{proof}
+
+
+\begin{cor}
+Let $L$ be a quadratic space. Let $V:=L \oplus \R e$ be enhanced
+with the obvious quadratic form. Let $\{g_i\}_{i=0}^{\infty} \in
+\Sc(L)$. Then there exists $f \in \Sc(V)$ such that $f$ vanishes
+on $L$ with all its derivatives and $\frac{\partial^i
+\Fou(f)}{(\partial e)^i}|_L=g_i$.
+\end{cor}
+
+\begin{proof}
+Define 3 sequences of functions $f_i,h_i \in S(V),g_i' \in S(L)$
+recursively in the following way: $f_0=0$.
+$g_i'=g_i-\frac{\partial^i \Fou(f_{i-1})}{(\partial e)^i}|_L$. Let
+$h_i\in \Sc(V)$ s.t. $h_i \in \Sc(V-L)$, $\gN_{i-1}(h_i) < 1/2^i$,
+$\frac{\partial^i \Fou(h_i)}{(\partial e)^i}|_L=g_i'$ and
+$\frac{\partial^i \Fou(h_i)}{(\partial e)^j}|_L=0$ for any $j<i$.
+Define $f_i=f_{i-1}+h_i$.
+
+Clearly $f:=\lim \limits _{i \to \infty} f_i$ exists and satisfies the
+requirements.
+\end{proof}
+
+
+
+\begin{cor}
+Let $L$ be a quadratic space. Let $V:=L \oplus \R e$ be enhanced
+with the obvious quadratic form.
+
+%Let $E:=\{ f\in \Sc(V)| \, f
+%\text{ vanishes on }L \text{ with all its derivatives}\}$.
+
+Then $\Sc(V-L) + \Fou(\Sc(V-L)) = \Sc(V).$
+\end{cor}
+
+\begin{proof}
+Let $f \in \Sc(V)$. Let $f' \in  \Sc(V-L)$ s.t. $\frac{\partial^i
+\Fou(f')}{(\partial e)^i}|_L=\frac{\partial^i \Fou(f)}{(\partial
+e)^i}|_L$. Let $f''= f-f'$. Clearly $f'' \in  \Fou(\Sc(V-L))$.
+\end{proof}
+
+\begin{cor}
+Let $V$ be a linear space, $L \subset V$ and $L' \subset V^*$ be
+ subspaces of codimension $1$. Suppose that $(L')_\bot \nsubseteqq L$.
+ %Let $E:= \{f \in
+% \Sc(V)| \, f \text{ vanishes with all its derivatives on } L\}$ and $E':= \{f \in
+% \Sc(V^*)| \, f \text{ vanishes with all its derivatives on } L'\}$.
+Then $$\Sc(V-L) + \widehat{\Sc(V^*-L')}=\Sc(V).$$
+\end{cor}
+
+\begin{proof}
+Choose a non-degenerate quadratic form on $V$ s.t. $L \bot
+(L')_\bot$. This form gives an identification $V \to V^*$ which
+maps $L$ to $L'$. Now the corollary follows from the previous
+corollary.
+\end{proof}
+
+Now we are ready to prove Theorem \ref{DualUncer}.
+
+\begin{proof}[Proof of Theorem \ref{DualUncer}]
+Let $M \supset L$ be a sub-space in $V$ of  codimension $1$ s.t.
+$M^\bot \nsubseteqq L'$. Let $M' \supset L'$ be a sub-space in
+$V^*$ of  codimension $1$ s.t. $M^\bot \nsubseteqq M'$. The
+theorem follows now from the previous corollary.
+\end{proof}
+
+\section{Coinvariants in Schwartz functions}\label{AppCoinv}$ $
+
+%----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+%----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+%----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+%----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+\setcounter{lemma}{0}
+
+\begin{defn}
+Let a Nash group $G$ act on a Nash manifold $X$. A {\bf tempered $G$-equivariant bundle} $E$ over $X$ is a Nash bundle $E$ with an equivariant structure $\phi:a^*(E) \to p^*(E)$ (here $a:G\times X\to X$ is the action map and  $p:G\times X\to X$ is the projection) such that $\phi$
+corresponds to a tempered section of the bundle $\Hom(a^*(E), p^*(E))$ (for the definition of tempered section see e.g. \cite{AG_Sc}), and for any element $\alpha$ in the Lie algebra of $G$ the derivation map $a(\alpha):C^\infty(X,E) \to C^\infty(X,E)$ preserves the sub-space of Nash
+sections of $E$.
+\end{defn}
+
+In this subsection we prove the following generalization of Theorem \ref{thm:NegCoinvPrel}.
+\begin{thm} \label{NegCoinv}
+Let a connected algebraic group $G$ act on a real algebraic manifold $X$.
+Let $Z$ be a $G$-invariant Zariski closed subset of $X$. Let $\g$ be the Lie algebra of $G$.
+Let $E$ be a  tempered $G$-equivariant bundle over $X$.
+Suppose that for any $z \in Z$ and $k \in \Z_{\geq 0}$ we have
+$$(E|_z \otimes \Sym^k(CN_{Gz,z}^X) \otimes ((\Delta_G)|_{G_z}/\Delta_{G_z}))_{\g_z} =0.$$
+Then $$(\Sc(X,E)/\Sc(X-Z,E))_\g=0.$$
+\end{thm}
+% This theorem implies Theorem \ref{NegCoinvPrel}  since  the action of $G_z$ on $\Sym^k(CN_{Gz,z}^X) \otimes ((\Delta_G)|_{G_z}/\Delta_{G_z})$ is algebraic and hence if $G$ is unipotent this action is unipotent and therefore if $(E|_z)_{\g_z} =0$ then $$(E|_z \otimes \Sym^k( CN_{Gz,z}^X) \otimes
+% ((\Delta_G)|_{G_z}/\Delta_{G_z}))_{\g_z} =0.$$
+
+For the proof of this theorem we will need some auxiliary results.
+\begin{lem}\label{gr0all0}
+Let $V$ be a representation of a Lie algebra $\g$. Let $F$ be a finite $\g$-invariant filtration of $V$. Suppose $gr_F(V)_\g=0$. Then $V_\g=0$.
+\end{lem}
+The proof is evident by induction on the length of the filtration.
+\begin{lem}\label{gr0all0_inf}
+Let $V$ be a representation of a finite dimensional Lie algebra $\g$. Let $F_i$ be a countable decreasing $\g$-invariant filtration of $V$. Suppose $\bigcap F^i(V)=0$, $F^0(V)=V$ and that the canonical map $V \to \lim \limits_\ot(V/F^i(V))$ is an isomorphism. Suppose also that $gr_F^i(V)_\g=0$. Then $V_\g=0$.
+\end{lem}
+This lemma is standard and we included its proof for the sake of completeness.
+\begin{proof}
+We have to prove that the map $\g \otimes V \to V$ is onto. Let $v \in V$. We will construct in an inductive way a sequence of vectors $w_i \in \g \otimes V/F^i(V)$ s.t. their image under the action map $\g \otimes V/F^i(V) \to V/F^i(V)$ coincides with the image of $v$ under the quotient map $V \to V/F^i(V)$. Define $w_0=0$. Suppose we have already defined $w_n$ and we have to define $w_{n+1}$. Let $w_{n+1}'$ be an arbitrary lifting of $w_{n}$ to $\g \otimes V/F^{n+1}(V).$ Let $v_{n+1}'$ be the image of $w_{n+1}'$
+under the action map $\g \otimes V/F^{n+1}(V) \to V/F^{n+1}(V)$ and let $v_{n+1}$ be the image of
+ $v$ under the quotient map $V \to V/F^{n+1}(V)$. Let $dv=v_{n+1}-v_{n+1}'$. Clearly $dv$ lies in $F^{n}(V)/F^{n+1}(V).$ Let $dw$ be its lifting to $\g \otimes (F^{n}(V)/F^{n+1}(V)).$ Denote $w_{n+1}=w_{n+1}'+dw.$
+
+Since $\g$ is finite dimensional, the canonical map $\g \otimes V \to \lim\limits _\ot \g \otimes  (V/F^i(V))$ is an isomorphism. Therefore there exists a unique $w \in \g \otimes V$ s.t. its image in $\g \otimes  (V/F^i(V))$ is $w_i$. Thus the image of $w$ under the map $\g \otimes V \to V$ is $v$.
+\end{proof}
+\begin{notation}
+Let $Z$ be a locally closed semi-algebraic subset of a Nash manifold $X$. Let $E$ be a Nash bundle over $X$. Denote $$\Sc_X(Z,E):=\Sc(X-(\overline{Z}-Z),E)/\Sc(X-\overline{Z},E).$$
+Here we identify $\Sc(X-\overline{Z},E)$ with a closed subspace of $\Sc(X-(\overline{Z}-Z),E)$ using the description of
+Schwartz functions on an open set (property \ref{pOpenSet}).
+\end{notation}
+
+\RD{
+\begin{lem}
+Let $Y$ be a locally closed semi-algebraic subset of a Nash manifold $X$. Let $U\subset X$ be an open semi-algebraic subset of $X$ that includes $Y$. Then extension by zero defines an isomorphism
+%$S_U(Y) \to S_X(Y)$
+$\Sc_U(Y) \to \Sc_X(Y)$.
+\end{lem}
+\begin{proof}
+Replacing $X$ by $X-(\overline{Z}-Z)$ and $U$ by $U-(\overline{Z}-Z)$ we may assume that $Z$ is closed in $X$ (and in $U$). Clearly the extension by zero defines an injection $e:\Sc_U(Y) \to \Sc_X(Y)$. In order to show that the extension map is onto we have to show that $\Sc(X)=\Sc(U)+\Sc(X-Y)$. This follows from partition of unity (Property \ref{pCosheaf}).
+%
+%This lemma follows from partition of unity (property \ref{pCosheaf}) and %property \ref{pOpenSet}.
+%?? more proof ??
+
+\end{proof}
+
+\begin{cor}\label{strat_fil}
+Let $X$ be a Nash manifold and $Z \subset X$ be a locally closed semi-algebraic subset. Let $E$ be a Nash bundle over $X$. Let $S_i$ be a finite stratification of $Z$ by locally closed semi-algebraic subsets, i.e.
+$Z_i:=\bigcup_{j=1}^iS_i$ is closed in $Z$ for every $i$. Then $\Sc_X(Z,E)$ has a canonical descending filtration s.t. $$gr_i(\Sc_X(Z,E)) \cong \Sc_X(S_{i},E)).$$
+\end{cor}
+\begin{proof}
+Replacing $X$ by $X-(\overline{Z}-Z)$ we may assume that $Z$ is closed.
+Let $\Sc_X(Z,E)_i:=\Sc(X - Z_{i-1},E)/\Sc(X-Z,E) \subset \Sc_X(Z,E).$
+Then
+$gr_i(\Sc_X(Z,E))=\Sc_X(Z,E)_i/\Sc_X(Z,E)_{i+1}= \Sc(X - Z_{i-1},E)/\Sc(X - Z_{i},E)$ and $\Sc_X(Z_{i},E) = \Sc(X,E)/\Sc(X-Z_{i},E)$. Taking $U=X - Z_{i-1}$ and $Y=S_i$ in the previous lemma we get
+$\Sc(X - Z_{i-1},E)/\Sc(X - Z_{i},E) \cong \Sc(X,E)/\Sc(X-Z_{i},E)$ and hence $gr_i(\Sc_X(Z,E)) \cong \Sc_X(Z_{i},E)).$
+\end{proof}
+}
+
+\begin{lem}
+Let X be a Nash manifold and $Z \subset X$ be Nash submanifold. Then $\Sc_X(Z)$ has a canonical countable decreasing filtration satisfying
+%$\bigcap V^i=0$
+$\bigcap (\Sc_X(Z))^i=0$
+s.t. $gr_i(\Sc_X(Z,E)) \cong \Sc(Z,\Sym^i(CN_Z^X)\otimes E).$
+\end{lem}
+\begin{proof}
+It follows from the proof of Corollary 5.5.4. in \cite{AG_Sc}.
+
+%?? \Dima{This does not sound well!}
+\end{proof}
+
+\begin{lem} [E. Borel] \label{Borel_lem}
+Let X be a Nash manifold and $Z \subset X$ be Nash submanifold. Then
+the natural map  $$\Sc_X(Z,E) \to \lim_\ot(\Sc_X(Z,E))/\Sc_X(Z,E))^i)$$
+is an isomorpihsm.
+\end{lem}
+\begin{proof}
+Step 1. Reduction to the case when $X$ is a total space of a bundle over $Z$.\\
+It follows immediately from the existence of Nash tubular neighborhood  (Theorem \ref{NashTube}).
+
+Step 2. Reduction to the case when $Z=\R^n$ is standardly embedded inside $X=\R^{n+k}$.\\
+It follows immediately from local triviality of Nash manifolds (Theorem \ref{LocTriv}) and partition of unity (Property \ref{pCosheaf}).
+
+Step 3. Proof for the case when $Z=\R^n$ standardly embedded inside $X=\R^{n+k}$.\\
+It is the same as the proof of the classical Borel Lemma.
+\end{proof}
+
+\begin{definition}
+We call an action of a Nash group $G$ on a Nash manifold $X$ factorisable if the map $\phi_{G,X}:G \times X \to X \times X$ defined by $(g,x) \mapsto (gx,x)$ has a Nash image and is a submersion onto it.
+\end{definition}
+
+\begin{thm} [Chevalley] \label{strat_fac}
+Let a real algebraic group act on a real algebraic variety $X$. Then there exists a finite $G$-invariant smooth stratification $X_i$ of $X$ s.t. the action of $G$ on $X_i$ is factorizable.
+\end{thm}
+\begin{proof}
+By the classical  Chevalley Theorem there exists a Zariski open subset $ U \subset G \times X$ s.t. the map $\phi_{G,X}|_{U}$ is a submersion to its smooth image. Let $X_0 \subset X$ be the projection of $U$ to $X$. It is easy to see that $\phi_{G,X}|_{ G \times X_0}$  is a
+submersion to its smooth image. The theorem now follows by Noetherian induction.
+\end{proof}
+
+\begin{thm} \label{fac_co_inv}
+Let a Nash group $G$ act factorizably on a Nash manifold $X$ and $E$ be a tempered $G$-equivariant bundle over $X$. Suppose that for any $x \in X$ we have $$((E|_x \otimes ((\Delta_G)|_{G_x}/\Delta_{G_x})))_{\g_x} =0.$$  Then $$(\Sc(X,E))_\g=0.$$
+\end{thm}
+For the proof see section \ref{pf_fac_co_inv} below.
+
+Now we ready to prove Theorem \ref{NegCoinv}.
+\begin{proof}[Proof of Theorem \ref{NegCoinv}]$ $\\
+Step 1. Reduction to the case when the action of $G$ on $Z$ is factorizable.\\
+%It follows from Theorem \ref{strat_fac}, Corollary  \ref{strat_fil} and Lemma \ref{gr0all0}.
+\Dima{
+By Theorem \ref{strat_fac}, in the general case there is a stratification $Z=\bigcup_{i=1}^n S_i$ such that the action on each strata $S_i$ is factorizable. By Corollary  \ref{strat_fil}, the associated graded parts of this filtration are isomorphic to $\Sc_X(Z_{i},E)$. The reduction follows now from Lemma \ref{gr0all0}.}
+
+Step 2. Reduction to the case when the action of $G$ on $Z$ is factorizable and $Z=X$.\\
+It follows from \Dima{the Borel Lemma (Lemma \ref{Borel_lem}) and Lemma \ref{gr0all0_inf}.}
+%Theorems \ref{Borel_lem} and \ref{gr0all0_inf}.
+
+
+Step 3. Proof for the case that the action of $G$ on $Z$ is factorizable and $Z=X$.\\
+It follows from Theorem \ref{fac_co_inv}.
+\end{proof}
+\subsection{Proof of Theorem \ref{fac_co_inv}}\label{pf_fac_co_inv}$ $
+
+
+
+\subsubsection{ A sketch of the proof}
+
+\Rami{
+The proof is rather technical, so let us start with a brief description of the main steps of the proof.
+First we give a geometric description of the space of co-invariants of an action of a Nash group $G$ on the space of Schwartz sections of a $G$-equivariant bundle, see Corollary \ref{coinv_g} below. In the notation of Theorem \ref{fac_co_inv} this corollary describes  $\g \Sc(X,E).$
+
+Then we try to generalize this description to the case of Nash family of groups (see Definition \ref{def:fam_gro} below) and furthermore to the case of Nash family of Nash torsors, i.e. a family of spaces which will become groups after a choice of a point in each space (see Definition \ref{def:fam_tor} below). Unfortunately we can not generalize Corollary  \ref{coinv_g} completely for this case, but we can easily obtain its partial analog (see Corollary \ref{fem_coinv_inc2} below).
+
+Now we attach to our situation a family of torsors parameterized by an appropriate subset of $X \times X$. Namely for each pair of points in $X$ we consider the subset of $G$ consisting of elements which connect those points.
+
+Then we use our descriptions of the spaces of co-invariants and conclude that in order to show the vanishing of $\g$ co-invariants of $\Sc(X,E)$ it is enough to show vanishing of co-invariants of a certain family of finite dimensional representations of the family of torsors described above.
+
+This follows from the conditions of the theorem using Lemma \ref{ven_co_inv} below.
+}
+
+\subsubsection{A description of the space of co-invariants}
+
+\begin{notation}
+Let $\phi:X \to Y$ be a map of (Nash) manifolds.\\
+(i) Denote $D_Y^X:=D_\phi :=\phi^*(D_Y^*)\otimes D_X$.\\
+(ii) Let $E \to Y$ be a (Nash) bundle. Denote $\phi^?(E)=\phi^*(E)\otimes D_Y^X$.
+\end{notation}
+\begin{rem}
+Note that\\
+(i)  If $\phi$ is a submersion then for all $y \in Y$ we have $D_Y^X|_{\phi^{-1}(y)} \cong D_{\phi^{-1}(y)}$.\\
+(ii) If $\phi$ is a submersion then by Remark \ref{rem:push} we have a well defined map $\phi_*: \Sc^*(X,\phi^?(E)) \to \Sc^*(Y,E).$\\
+(iii) If a Lie group $G$ acts on a smooth manifold $X$ and $E$ is a $G$-equivariant vector bundle (i.e. we have a map $p^*(E) \to a^*(E)$, where $p:G \times X \to X$ is the projection and $a:G \times X \to X$ is the action) then we also have a natural map $p^?(E) \to a^?(E).$ If $G$, $X$ and $E$ are Nash and the actions of $G$ on $X$ and $E$ are Nash then the map $p^?(E) \to a^?(E)$ is Nash. If the action of $G$ on $E$ is tempered then the  map $p^?(E) \to a^?(E)$ corresponds to a tempered section of  $\Hom(p^?(E),a^?(E))$.
+\end{rem}
+
+\begin{notation}
+Let $G$ be a Nash group. We denote
+$$\Sc(G,D_G)_0:=\{ f \in \Sc(G,D_G) | \int_G f=0\}.$$
+%\Rami{$$\Sc(G,D_G)_0:=\{ f \in \Sc(G,D_G) | \int_G f d\mu=0\}.$$
+%here $d\mu$ denotes an arbitrary Haar measure
+%}
+\end{notation}
+
+\begin{lem}\label{g_coinv_simp}
+Let $G$ be a connected Nash group and $\g$ be its Lie algebra. Then
+$\g \Sc(G,D_G) = \Sc(G,D_G)_0.$
+\end{lem}
+For the proof we will need the following lemma which is a special case of \cite[Theorem 3.1.8]{AG_RhamShap}.
+%|Dima{?? explain}
+\begin{lem}\label{der1}
+Let $X$ be an $n$-dimensional connected orientable Nash manifold. Let $0\leq i \leq n$ and let $\Omega^{i}_X$ denote the bundle of differential $i$-forms on $X$. Then the image of the De-Rham differential
+$d:\Sc(X,\Omega^{n-1}_X)\to \Sc(X,\Omega^{n}_X)$ is of co-dimension $1$.
+\end{lem}
+%\Dima{?? This is (special case of) Theorem 3.1.8 in the journal version.}
+
+\begin{proof}[Proof of lemma \ref{g_coinv_simp}]
+The inclusion
+$\g \Sc(G,D_G) \subset \Sc(G,D_G)_0$ is evident.
+It remains to prove that $\g \Sc(G,D_G)$ is of co-dimension $1$
+\Dima{in $\Sc(G,D_G)$}.
+
+The proof of this fact is analogous to the proof  of Proposition 4.0.11 in \cite{AG_RhamShap}. For the sake of completeness, let us perform it.
+Since $G$ is orientable we will identify $\Omega^{n}_G$ with $D_G$. By lemma \ref{der1} it is enough to prove that the image of the derivation map $\phi:\g \otimes \Sc(G,D_G) \to \Sc(G,D_G)$ coincides with the image of $d:\Sc(X,\Omega^{n-1}_X)\to \Sc(X,\Omega^{n}_X)$ .
+ %Let us prove now
+Note the the map $\psi:\g \otimes \Sc(G,D_G) \to \Sc(X,\Omega^{n-1}_X)$ defined by $\psi(\alpha,\omega)=i_\alpha(\omega)$ is surjective.
+By the homotopy formula for Lie derivative,
+ %(see e.g. \cite{Arnold??}),
+ for any $\alpha \in \g$ and any $\omega \in  \Sc(G,\Omega^{n}_G)$ we have $\alpha \omega= d (i_\alpha(\omega))$. Therefore $\phi= d \circ \psi.$ This proves that $Im \phi= Im d$.
+%Fix  an invariant top differential form $\omega$.
+%conceder the map $\phi:\g \otims \Sc(G,D_G) \to \Sc(G,Omega^{n-1}_G)
+%The theorem follows now from the fact that $\dim \Sc(G,D_G)_{\g}=1$, which is proved in the same way as Proposition 4.0.11 in \cite{AG_RhamShap}.
+\end{proof}
+
+\begin{notation}
+Let $G$ be a Nash group, $X$ be a Nash manifold and $E$ be a Nash bundle over $X$. Let $p:G\times X \to X$ be the projection. Denote by $\Sc(G \times X,p^?(E))_{0,X}$ the kernel of the map $$p_*:\Sc(G \times X,p^?(E)) \to \Sc(X,E).$$ In cases when there is no ambiguity we will denote it just by $\Sc(G \times X,p^?(E))_{0}.$
+\end{notation}
+%\begin{notation}
+%Let $X,Y$ be Nash manifolds and $E$ be a Nash bundle over $X$. Let $p:Y\times X \to X$ be the projection. Denote by $\Sc(Y \times X,p^?(E))_{0,X}$ the kernel of the map %$p_*:\Sc(Y \times X,p^?(E)) \to \Sc(X,E)$. In cases when there is no ambiguity we will denote it just by $\Sc(Y \times X,p^?(E))_{0}.$
+%\end{notation}
+
+
+\begin{lem}
+Let $G$ be a Nash group, $X$ be a Nash manifold and $E$ be a Nash bundle over $X$. Let $p:G\times X \to X$ be the projection.  Then $$\Sc(G \times X,p^?(E))_{0,X}\cong \Sc(G,D_G)_0 \ctp \Sc(X,E).$$
+\end{lem}
+\begin{proof}
+The sequence $$0\to \Sc(G,D_G)_0 \to \Sc(G,D_G) \to \C \to 0$$ is exact. Therefore by Proposition \ref{prop:ctp_ext}
+the  sequence $$0\to \Sc(G,D_G)_0 \ctp \Sc(X,E) \to \Sc(G,D_G) \ctp \Sc(X,E) \to \Sc(X,E) \to 0$$
+is also exact.
+ Thus it is enough to show that the map $\Sc(G,D_G) \ctp \Sc(X,E) \to \Sc(X,E)$ corresponds to the map $p_*:\Sc(G \times X,p^?(E)) \to \Sc(X,E)$ under the identification $\Sc(G,D_G) \ctp \Sc(X,E) \cong \Sc(G \times X,p^?(E))$. Since those maps are continuous it is enough to check that they are the same on the image of $\Sc(G,D_G) \otimes \Sc(X,E)$, which is
+evident.
+\end{proof}
+
+\begin{cor}
+Let $G$ be a Nash group, $X$ be a Nash manifold and $E$ be a Nash bundle over $X$. Let $\g$ be the Lie algebra of $G$. Let $p:G\times X \to X$ be the projection. Let $G$ act on $\Sc(G \times X,p^?(E))$ by acting on the $G$ coordinate. Then
+$\g \Sc(G \times X,p^?(E)) = \Sc(G \times X,p^?(E))_{0,X}.$
+\end{cor}
+\begin{proof}
+%The corollary follows from the last two lemmas using Proposition \ref{prop:ctp_ext}.
+\Rami{
+By Lemma \ref{g_coinv_simp}, the derivation map $\phi:\g \otimes \Sc(G,D_G) \to \Sc(G,D_G)_0$ is surjective. Thus by Proposition \ref{prop:ctp_ext} so is the derivation map  $\phi':\g \otimes \Sc(G,D_G) \ctp  \Sc(X,E) \to \Sc(G,D_G)_0 \ctp  \Sc(X,E)$. Therefore by the last lemma the derivation map $\phi'':\g \otimes \Sc(G \times X,p^?(E))  \to \Sc(G \times X,p^?(E))_{0,X}$ is surjective too.
+}
+\end{proof}
+
+\begin{cor}\label{coinv_g}
+Let $G$ be a connected Nash group and $\g$ be its Lie algebra. Let $G$ act on a Nash manifold $X$ and let $E$ be a tempered $G$-equivariant bundle over $X$. Let $p:G\times X \to X$ be the projection. Let $a:G\times X \to X$ be the action map.
+
+%Then $\g \Sc(X,E)$ is the image $a_*(\Sc(G \times X,a^?(E))_0)$ where $\Sc(G \times X,a^? (E))_0$ denotes the  image of $\Sc(G \times X, p^?(E))_0$ under the
+%identification  $\Sc(G \times X,p^?(E)) \cong  \Sc(G \times X,a^?(E))$.
+\Rami{
+Then $\g \Sc(X,E)$ is the image $a_*(\Sc(G \times X,a^?(E))_{0,X,a})$ where $\Sc(G \times X,a^? (E))_{0,X,a}$ denotes the  image of $\Sc(G \times X, p^?(E))_{0,X}$ under the identification  $\Sc(G \times X,p^?(E)) \cong  \Sc(G \times X,a^?(E))$.
+}
+\end{cor}
+\begin{proof}
+Let $G$ act on $\Sc(G \times X,p^?(E))$ by acting on the $G$ coordinate.  The identification  $\Sc(G \times X,p^?(E))
+ \cong  \Sc(G \times X,a^?(E))$  gives us an action of $G$ on $\Sc(G \times X,a^?(E))$. It is easy to see that  $a_*:\Sc(G \times X,a^?(E)) \to \Sc(X, E)$ is a morphism of
+$G$-representations. By property  \ref{NashSub} $a_*$ is surjective. Therefore $(\g \Sc(X,E)) = a_*((\g \Sc(G \times X,a^?(E))).$  The assertion follows now by the previous corollary.
+\end{proof}
+
+\subsubsection{Nash family of groups}
+
+\begin{definition} \label{def:fam_gro}
+A \textbf{Nash family of groups} over a Nash manifold $X$ is a surjective submersion $G \to X$, a Nash map $m: G \times_X G\to G$ and a Nash section $e:X \to G$ s.t. for any $x \in X$ the map $m|_{G|_x \times G|_x}$ gives a group structure on the fiber $G|_x$ and $e(x)$ is the unit of
+this group.
+\end{definition}
+\begin{definition}
+A \textbf{Nash family of Lie algebras} over a Nash manifold $X$ is a Nash bundle $\g \to X$, a Nash section $m$ of the bundle $\Hom(\g \otimes \g,\g)$ s.t. for any $x \in X$ the map $m(x): \g|_x \otimes \g|_x \to \g|_x$ gives a Lie algebra structure on the fiber $\g|_x$ .
+\end{definition}
+\begin{definition}
+A Nash family of Lie algebras of a Nash family of groups  $G$ over a Nash Manifold $X$ is the bundle $e^{*}(N_{e(X)}^G)$ equipped with the natural structure of a Nash family of Lie algebras. We will denote it by $\Lie(G)$.
+\end{definition}
+
+\begin{notation}
+Let $G$ be a Nash family of groups over a Nash manifold $X$. Let $E$ be  a bundle over $X$. Let $p:G \to X$ be the projection. Denote by
+%$\Sc(G ,p^?(E) )_{0,G}$
+\Rami{$\Sc(G ,p^?(E))_{0,X}$}
+the kernel of the map $p_*:\Sc(G,p^?(E))) \to \Sc(X,E)$. If there is no ambiguity we will denote it by $\Sc(G ,p^?(E))_{0}$.
+\end{notation}
+
+\begin{lem}\label{fem_coinv_inc}
+Let $G$ be a Nash family of groups over a Nash manifold $X$ and $\g$ be its family of Lie algebras. Then  the image of the natural map $\Sc(X,\g) \otimes \Sc(G,D_G) \to \Sc(G,D_G)$ is included in
+%$\Sc(G,D_G)_0$.
+\Rami{$\Sc(G,D_G)_{0,X}$.}
+\end{lem}
+\begin{proof}
+It follows immediately from the case when $X$ is one point and $E$ is $\C$ which follows from Lemma \ref{g_coinv_simp}.
+%\Rami{Let $f \in \Sc(G,D_G)$ and $\alpha \in\Sc(X,\g)$  we need to show that $\alpha f \in \Sc(G,D_G)_{0,X}$...}
+\end{proof}
+\begin{definition}
+A Nash family of representations of a Nash family of Lie algebras $\g$ over a Nash manifold $X$ is a bundle $E$ over $X$ and a Nash section $a$ of the bundle $\Hom(\g \otimes E, E)$ s.t.  for any $x \in X$  the map $a(x): \g|_x \otimes E|_x \to E|_x$ gives a structure of a representation
+of $\g|_x$ on the fiber $E|_x$.
+\end{definition}
+\begin{definition}
+Let $G$ be a Nash family of groups over a Nash manifold $X$. Let $\g$ be its family of Lie algebras. Let $p:G \to X$  be the projection.
+%
+A tempered (finite dimensional) family of representations of $G$ is a pair $(E,a)$  where $E$ is a Nash bundle over $X$ and $a$ is a tempered section of the bundle $\End(p^*E)$ s.t.  for any $x \in X$  the section $a|_{G|_x}$  gives a structure of a representation of $G|_x$ on
+the fiber $E|_x$ and s.t. the differential of $a$ considered as a section of $\Hom(\g \otimes E, E)$ gives a structure of a Nash family of representations of $\g$ on $E$.
+\end{definition}
+Lemma \ref{fem_coinv_inc} gives us the following corollary.
+\begin{cor} \label{fem_coinv_inc2}
+Let $G$ be a Nash family of groups over a Nash manifold $X$ and $\g$ be its Lie algebra. Let $(E,a)$ be a tempered (finite dimensional) family of representations of $G$. Let $\phi$ denote the composition
+$ \Sc(G,p^?(E)) \overset{a}{\to} \Sc(G,p^?(E)) \overset{p_*}{\to} \Sc(X,E)$. Then  the image of the natural map $\Sc(X,\g) \otimes \Sc(X,E) \to \Sc(X,E)$ is included in
+%$\phi(\Sc(G,p*(E)\otimes D_G)|_0)$
+\Rami{$\phi(\Sc(G,p^?(E)\otimes D_G)_{0,X})$}.
+\end{cor}
+\Rami{
+\begin{proof}
+Let $V$ be the space  $\Sc(G,p^?(E))$  equipped with the action action of the Lie algebra $\Sc(X,\g)$ which is given by the action $a$. Let  $W$ be the same space  $\Sc(G,p^?(E))$  equipped with the action of the Lie algebra $\Sc(X,\g)$ which is given by the trivial action of $G$ on $E$. Note that the maps  $ a: W {\to} V$ and $p_*:V {\to} \Sc(X,E)$ are $\Sc(X,\g)$-equivariant and surjective. The assertion follows now from Lemma \ref{fem_coinv_inc}.
+\end{proof}
+}
+\begin{lem}\label{ven_co_inv}
+Let $\g$ be a Nash family of Lie algebras over a Nash manifold $X$. Let $E$ be a Nash family of its representations. Consider $\Sc(X,\g)$ as a Lie algebra and $\Sc(X,E)$ as its representation. Suppose that for any $x \in X$ we have  $(E|_x)_{\g|_x}=0.$  Then $(\Sc(X,E))_{\Sc(X,\g)}=0.$
+\end{lem}
+\begin{proof}
+For any $x\in X$ denote by $a_x$ the map ${\g|_x} \otimes E|_x \to E|_x.$
+By \Rami{partition of unity (property \ref{pCosheaf})}
+%property \ref{pCosheaf}
+we may  assume that $E$ and $\g$ are trivial bundles with fibers $V$ and $W$. Fix a basis for $V$ and $W$ and the corresponding basis for $W \otimes V$. Let $\fS$ be the collection of coordinate subspaces of $W \otimes V$ of dimension $\dim V$. For any $L \in \fS$
+denote $U_L=\{x \in X| a_x(L)=V\}$. Clearly $X=\bigcup U_L$. Thus by
+\Rami{partition of unity}
+%property \ref{pCosheaf}
+we may assume that $X=U_L$ for some $L$. For this case the lemma is evident.
+\end{proof}
+\begin{cor} \label{g_fam_coinv_0}
+Let $G$ be a Nash family of groups over a Nash manifold $X$ and $\g$ be its Lie algebra. Let $(E,a)$ be a tempered (finite dimensional) family of representations of $G$. Let $\phi $ denote the composition
+$$ \Sc(G,p^?(E)) \overset{a}{\to} \Sc(G,p^?(E)) \overset{p_*}{\to} \Sc(X,E).$$ Suppose that for any $x \in X$ we have $(E|_x)_{\g_x}=0.$
+Then
+%$$\phi(\Sc(G,p^?(E))|_0)=\Sc(X,E).$$
+\Rami{$$\phi(\Sc(G,p^?(E))_{0,X})=\Sc(X,E).$$}
+\end{cor}
+
+\subsubsection{Nash family of torsors}
+
+\begin{definition}
+We call a set $G$ equipped with a map $m:G\times G\times G \to G$ \textbf{ a torsor} if there exists a group structure on $G$ s.t. $m(x,y,z)=z((z^{-1}x) (z^{-1}y))$. One may say that a torsor is a group without choice of identity element.
+\end{definition}
+\begin{definition}\label{def:fam_tor}
+A Nash family of torsors over a Nash manifold $X$ is a surjective submersion $G \to X$ and a Nash map $m: G \times_X G\times_X G\to G$ s.t. for any $x \in X$  the map $m|_{G|_x \times G|_x \times G|_x}$ gives a torsor structure on the fiber $G|_x$.
+\end{definition}
+\begin{definition}
+Let $G$ be a Nash family of torsors over a Nash manifold $X$. Let $p:G \to X$  be the projection. Consider $\Ker dp$ as a subbundle of $T G$. It has a natural structure of a family of Lie algebras over $G$. We will call this family the family of Lie algebras of $G$.
+\end{definition}
+
+\begin{rem}
+One could define the family of Lie algebras of $G$ to be a family of Lie algebras over $X$. This definition would be more adequate, but it is technically harder to phrase it. We did not do it since it is unnecessary for our purposes.
+\end{rem}
+
+
+
+\begin{definition}
+A {\bf representation of a  torsor $G$} is a pair $(V,W)$ of vector spaces and a morphism of torsors $G \to \Iso(V,W)$.
+\end{definition}
+
+
+\begin{definition}
+Let $G$ be a Nash family of torsors over a Nash manifold $X$. Let  $\g$ be its family of Lie algebras. Let $p:G \to X$  by the projection.
+%
+A {\bf tempered (finite dimensional) family of  representations of $G$} is a triple $(E,L,a)$, where $E$ and $L$ are (Nash) bundles over $X$ and $a$ is a tempered section of the bundle $Hom(p^*E,p^*L)$ s.t.  for any $x \in X$  the section $a|_{G|_x}$  gives a structure of a representation of $G|_x$ on
+the fibers $E|_x$ and $L|_x$  and s.t. the differential of $a$ considered as a section of $\Hom(\g \otimes p^*L, p^*L)$ gives a structure of a Nash family of representations of $\g$ on $p^*L$.
+\end{definition}
+\Rami{
+\begin{notation}
+Let $G$ be a Nash family of torsors over a Nash manifold $X$. Let $E$ be  a bundle over $X$. Let $p:G \to X$ be the projection. Again we denote by
+%$\Sc(G ,p^?(E) )_{0,G}$
+\Rami{$\Sc(G ,p^?(E) )_{0,X}$}
+the kernel of the map $p_*:\Sc(G,p^?(E))) \to \Sc(X,E)$. If there is no ambiguity we will denote it by $\Sc(G ,p^?(E) )_{0}$.
+\end{notation}
+}
+Corollary \ref{g_fam_coinv_0} gives us the following corollary.
+\begin{cor}\label{tor_fam_coinv_0}
+Let $G$ be a Nash family of torsors over a Nash manifold $X$ and $\g$ be its family of  Lie algebras. Let $(E,L,a)$ be a tempered (finite dimensional) family of representations of $G$. Let $\phi $ denote the composition
+$$ \Sc(G,p^?(E)) \overset{a}{\to} \Sc(G,p^?(L)) \overset{p_*}{\to} \Sc(X,L).$$  Suppose that for any
+ %$x \in X$
+$x \in G$
+  we have
+% $(L|_x)_{\g_x}=0.$
+ $(L|_{p(x)})_{\g_x}=0.$
+Then $$\phi(\Sc(G,p^?(E))_0)=\Sc(X,L).$$
+\end{cor}
+\Rami{For the proof we will need \cite[Theorem 2.4.3]{AG_RhamShap}. Let us recall it:
+\begin{theorem} \label{sursec}
+Let $M$ and $N$ be Nash manifolds and $\nu:M \rightarrow N$ be a
+surjective submersive Nash map. Then locally (in the restricted
+topology) it has a Nash section, i.e. there exists a finite open
+cover $N= \bigcup \limits _{i=1}^k U_i$ such that $\nu$ has a Nash
+section on each $U_i$.
+\end{theorem}
+%\Dima{?? This is Theorem 2.4.3 in the journal version.}
+Now we ready to deduce the corollary.
+}
+\begin{proof}[Proof of Corollary \ref{tor_fam_coinv_0}]
+\Rami{
+By Theorem \ref{sursec} we can cover $X$ by finitely many Nash open sets $X= \bigcup \limits _{i=1}^k U_i$ such that $p|_{p^{-1}(U_i)}$ will have a section. Using partition of unity (property \ref{pCosheaf}) we may assume that $p$ have a section. thus we $G$ becomes a Nash family of groups. The assertion follows now from Corollary \ref{g_fam_coinv_0}.
+}
+%It follows from Corollary \ref{g_fam_coinv_0} using property \ref{pCosheaf} and \cite[Theorem 2.4.16]{AG_RhamShap}.
+%\Dima{?? This is the arxiv reference!}
+\end{proof}
+
+\subsubsection{Proof of Theorem  \ref{fac_co_inv}}
+
+%\begin{proof}[Proof of Theorem  \ref{fac_co_inv}]
+By Lemma \ref{coinv_g} it is enough to show that
+\Rami{$$a_*(\Sc(G \times X, a^?(E))_{0,X,a})=\Sc(X,E).$$}
+%$$a_*(\Sc(G \times X, a^?(E))_0)=\Sc(X,E).$$
+Let $Y$ be the image of the map $b:G \times X \to X \times X$ defined by $b(g,x)=(x,gx)$. Let $E_i=p_i^?(E)$ for $i=1,2$. Here $p_i:Y \to X$ is the projection
+to the $i$'s coordinate. Note that $G \times X$ has a natural structure of a family of torsors over $Y$ and the $G$-equivariant structure on $E$  gives a family of representations
+$(\psi,E_1,E_2)$ of the family of torsors $b:G \times X \to Y$. It is enough to show that $$b_*(\Sc(G \times X, a^?(E)) )_0)=\Sc(Y,E_2).$$ Recall that
+\Rami{$a_*(\Sc(G \times X, a^?(E))_{0,X,a})$}
+%$\Sc(G \times X, a^?(E))_0$
+is the image of $\Sc(G \times X, p^?(E))_{0,X}$ under the
+identification $\phi:\Sc(G \times X, a^?(E)) \to  \Sc(G \times X, p^?(E)))$. Note that
+$\Sc(G \times X, p^?(E))_{0,X}$ includes $\Sc(G \times X, p^?(E))_{0,Y}$. Therefore it is enough to show that the image of $\Sc(G \times X, b^?(E_1))_{0,Y}$ under the composition $$\Sc(G \times X, b^?(E_1)) \to \Sc(G \times X, b^?(E_2)) \to \Sc(Y, E_2)$$ is $\Sc(Y,E_2).$ This follows by Corollary \ref{tor_fam_coinv_0} from the fact that for every $y \in Y$ we have $((E_2)|_y)_{\g_{p_2(y)}}=0.$ This fact is a reformulation of the fact that $$((E|_{p_2(y)} \otimes ((\Delta_G)|_{G_{p_2(y)}}/\Delta_{G_{p_2(y)}})))_{\g_{p_2(y)}} =0,$$ which is part of the assumptions of the theorem.
+\proofend
+
+
+
+%--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+%\section{Nuclear \Fre spaces} \label{NucFre}
+
+\begin{thebibliography}{99}
+%\bibitem[AG07]{AG_PfMult1Con}A.~Aizenbud and D.~Gourevitch, \emph{A proof of the multiplicity
+%one conjecture  for {$GL(n)$} in {$GL(n + 1)$}.}, arXiv:0707.2363v2 [math.RT] (2007).
+\bibitem[\href{http://imrn.oxfordjournals.org/cgi/reprint/2008/rnm155/rnm155?ijkey=bddq0itkXKrVjlG&keytype=ref}{AG08}]{AG_Sc} A. Aizenbud,  D.
+Gourevitch, {\it Schwartz functions on Nash Manifolds,}
+International Mathematics Research Notices, Vol. 2008, n.5,
+Article ID rnm155, 37 pages. DOI: 10.1093/imrn/rnm155. See also
+arXiv:0704.2891 [math.AG].
+\bibitem[AG10]{AG_RhamShap} Aizenbud, A.; Gourevitch, D.: {\it De-Rham theorem and Shapiro lemma for Schwartz functions on Nash manifolds,}
+Israel Journal of Mathematics \textbf{177} (2010), pp 155-188. See also arXiv:0802.3305[math.AG].
+
+\bibitem[\href{http://arxiv.org/abs/0812.5063}{AG09}]{AG_HC} Aizenbud, A.; Gourevitch, D.:{\it Generalized Harish-Chandra descent, Gelfand pairs and an
+Archimedean analog of Jacquet-Rallis' Theorem,} Duke Mathematical Journal,Â  Volume 149, Number 3,509-567 (2009). See also arXiv: 0812.5063[math.RT].
+
+%To appear in theDuke Mathematical Journal. See also arxiv:0812.5063v3[math.RT].
+%\bibitem[\href{http://arxiv.org/abs/0808.2729v1}{AG08d}]{AG_AMOT} A. Aizenbud,  D. Gourevitch, %{\it Multiplicity one theorem for $(GL_{n+1}(\rr),GL_{n}(\rr))$},
+%arXiv:0808.2729v1 [math.RT], to appear in Selecta Mathematica.
+%\bibitem[\href{http://arxiv.org/pdf/0709.4215v1}{AGRS07}]{AGRS} A. Aizenbud,  D. Gourevitch, S. %Rallis, G. Schiffmann, {\it
+%Multiplicity One Theorems}, arXiv:0709.4215v1 [math.RT], To appear
+%in the Annals of Mathematics.
+%\bibitem[\href{http://arxiv.org/pdf/0709.1273v4}{AGS08}]{AGS1} A. Aizenbud,  D. Gourevitch, E. Sayag : {\it
+%$(GL_{n+1}(F),GL_n(F))$ is a Gelfand pair for any local field
+%$F$}, postprint: arXiv:0709.1273v4[math.RT]. Originally published
+%in: Compositio Mathematica, \textbf{144} , pp 1504-1524 (2008),
+%doi:10.1112/S0010437X08003746.
+%\bibitem[\href{http://www.springerlink.com/content/48436n62526244m3/}{AGS09}]{AGS2} A. Aizenbud,  D. Gourevitch, E. Sayag : {\it
+%$(O(V \oplus F), O(V))$  is a Gelfand pair for any quadratic space
+%$V$ over a local field $F$,} Mathematische Zeitschrift,
+%\textbf{261} pp 239-244 (2009), DOI: 10.1007/s00209-008-0318-5.
+%See also arXiv:0711.1471[math.RT].
+
+\bibitem[BCR98]{BCR} Bochnak, J.; Coste, M.; Roy, M-F.:
+{\it Real Algebraic Geometry}, Berlin: Springer, 1998.
+
+
+\bibitem[CHM00]{CHM} W. Casselman; H. Hecht; D. Mili\v ci\'c,
+{\it Bruhat filtrations and Whittaker vectors for real groups},
+The mathematical legacy of Harish-Chandra (Baltimore, MD, 1998),
+151-190, Proc. Sympos. Pure Math., \textbf{68}, Amer. Math. Soc.,
+ Providence, RI, (2000).
+
+\bibitem[FLO]{FLO} Brooke Feigon, Erez Lapid and Omer Offen:  \emph{On representations distinguished by unitary groups,} preprint.
+
+
+\bibitem[DM78]{DM} Jacques Dixmier and Paul Malliavin,  \emph{Factorisations de
+fonctions et de vecteurs indefiniment differentiables}. Bull.
+Sci. Math. (2) \textbf{102} (1978), no. 4, 307-330. \MR{MR517765}
+
+\bibitem[Jac98]{JacDense} H. Jacquet  {\it
+A theorem of density for Kloosterman integrals. }
+Asian J. Math. 2 (1998), no. 4, 759–778.
+
+
+
+
+\bibitem[\href{http://www.math.columbia.edu/~hj/SmoothTarnsfer.pdf}{Jac03a}]{Jac1} H. Jacquet  {\it Smooth transfer of Kloosterman integrals}, Duke Math. J., \textbf{120}, pp.  121-152 (2003).
+
+\bibitem[Jac03b]{JacSing} H. Jacquet
+{\it Facteurs de transfert pour les integrales de Kloosterman,}
+%(French) [Transfer factors for Kloosterman integrals]
+C. R. Math. Acad. Sci. Paris  \textbf{336}, no. 2, pp. 121--124 (2003).
+
+\bibitem[\href{http://annals.math.princeton.edu/2004/160-2/p11}{Jac04}]{JacFundLem}
+{\it Kloosterman identities over a quadratic extension},
+Ann. of Math. (2) 160 (2004), no. 2, 755–779.
+
+\bibitem[Jac05a]{Jac2Real} H. Jacquet {\it Kloosterman Integrals for $GL(2,R)$},
+Pure and Applied Mathematics Quarterly
+Volume 1, Number 2, pp. 257-289, (2005).
+
+
+\bibitem[Jac05b]{Jac3} %\bibitem[\href{http://www.sciencedirect.com/science?_ob=ArticleURL&_udi=B6VKH-4H88107-4&_user=46001&_coverDate=08\%2F31\%2F2005&_rdoc=1&_fmt=high&_orig=search&_origin=search&_sort=d&_docanchor=&view=c&_acct=C000004958&_version=1&_urlVersion=0&_userid=46001&md5=ddd732786338a3fea90158b5c1ca9b34&searchtype=a}{Jac05b}]{Jac3}
+H. Jacquet, {\it Kloosterman identities over a quadratic
+extension II}, Ann. Scient. Ec. Norm. Sup.,
+Vol. 38, Issue 4,  pp. 609-669, (2005)
+
+\bibitem[JY90]{JacYe} H. Jacquet, Y.Ye, {\it
+Une remarque sur le changement de base quadratique,}
+C. R. Math. Acad. Sci. Paris  \textbf{311}, no. 11, pp 671--676 (1990).
+
+
+
+
+
+\bibitem[KV96]{Va}  J. A.C. Kolk and V.S. Varadarajan, \textit{On the transverse symbol of vectorial distributions and some
+applications to harmonic analysis}, Indag. Mathem., N.S., 7 (l), pp 67-96 (1996).
+
+\bibitem[Ngo97]{Ngo1} B.C. Ngo {\it Le lemme fondamental de Jacquet et Ye
+en caracteristiques egales,}
+C. R. Acad. Sci. Paris, \textbf{325}, Serie I, pp. 307-312, (1997).
+
+\bibitem[Ngo99]{Ngo2} B.C. Ngo {\it le lemme fondamental de Jacquet et Ye
+en caracteristique positive}, Duke Mathematical Journal
+\textbf{96}, no . 3 (1999).
+
+
+
+%\bibitem[Sha74]{Shalika} J. Shalika,
+%{\it The multiplicity one theorem for $GL_{n}$}, Annals of
+%Mathematics , \textbf{100}, N.2,  171-193 (1974).
+\bibitem[Shi87]{Shi} M. Shiota, {\it Nash Manifolds},  Lecture Notes in Mathematics \textbf{1269}
+(1987).
+
+\bibitem[Spr85]{Spr}
+T. A. Springer, {\it Some results on algebraic groups with involutions} in Algebraic Groups and Related Topics (Kyoto/Nagoya, 1983), Adv. Stud. Pure Math. 6, North-Holland, Amsterdam, , 525--543 (1985).
+
+%\bibitem[Wall88]{Wal1} N. Wallach,
+%{\it Real Reductive groups I}, Pure and Applied Math.
+%%\textbf{132}, Academic Press, Boston, MA (1988).
+%\bibitem[Wall92]{Wal2} N. Wallach,
+%{\it Real Reductive groups II} , Pure and Applied Math.
+%\textbf{132-II}, Academic Press, Boston, MA (1992).
+
+%\bibitem[\href{http://arxiv.org/abs/0902.1875}{Wald09}]{Wald}
+%J.L. Waldspurger, {\it Une formule integrale reliee a la
+%conjecture locale de Gross-Prasad}, arXiv:0902.1875[math.RT].
+%
+%\bibitem[\href{http://bib.math.uni-bonn.de/pdf/BMS-374.pdf}{Yak04}]{Yak} O. Yakimova,
+%{\it Gelfand pairs}, PhD thesis submitted to Bonn university
+%(2004).\\ Availiable at
+%http://bib.math.uni-bonn.de/pdf/BMS-374.pdf
+
+
+
+
+\end{thebibliography}
+\end{document}
