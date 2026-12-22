@@ -17,6 +17,8 @@ def arg(s,i):
             if d==0: return s[i+1:j], j+1
     raise ValueError(s[i:i+80])
 MATH={'$p$':'<i>p</i>','$F$':'<i>F</i>','$(GL(n+1,F),GL(n,F))$':'(<i>GL</i>(<i>n</i>+1,<i>F</i>),&nbsp;<i>GL</i>(<i>n</i>,<i>F</i>))'}
+def tgt(u):
+    return '' if (u.startswith(SITE) or u.startswith(HOME) or u.startswith('mailto:')) else ' target="_blank"'
 def url(u):
     u=u.replace('\\site',SITE).replace('\\home',HOME).replace('\\%','%').replace('\\#','#')
     return html.escape(u,quote=True)
@@ -47,11 +49,11 @@ def conv(s):
                 raise ValueError(s[i:i+30])
             cmd=m.group(1); j=i+m.end()
             if cmd=='href':
-                u,j=arg(s,j); t,j=arg(s,j); r.append('<a href="%s" target="_blank">%s</a>'%(url(u),conv(t))); i=j; continue
+                u,j=arg(s,j); t,j=arg(s,j); U=url(u); r.append('<a href="%s"%s>%s</a>'%(U,tgt(html.unescape(U)),conv(t))); i=j; continue
             if cmd=='talk':
-                f,j=arg(s,j); t,j=arg(s,j); r.append('<a href="%s" target="_blank">%s</a>'%(url(SITE+'/5Talks/'+f),conv(t))); i=j; continue
+                f,j=arg(s,j); t,j=arg(s,j); r.append('<a href="%s">%s</a>'%(url(SITE+'/5Talks/'+f),conv(t))); i=j; continue
             if cmd=='url':
-                u,j=arg(s,j); r.append('<a href="%s" target="_blank">%s</a>'%(url(u),html.escape(url(u)))); i=j; continue
+                u,j=arg(s,j); U=url(u); r.append('<a href="%s"%s>%s</a>'%(U,tgt(html.unescape(U)),U)); i=j; continue
             if cmd=='footnote':
                 t,j=arg(s,j); notes.append(conv(t)); n=len(notes); r.append('<sup><a href="#fn%d" id="fr%d">%d</a></sup>'%(n,n,n)); i=j; continue
             if cmd=='H':
@@ -120,7 +122,6 @@ page='''<!DOCTYPE html>
 <div class="cv">
 <h1>Avraham Aizenbud &ndash; CV</h1>
 <div class="addr">%s</div>
-<div class="pdf"><a href="cv.pdf" target="_blank">PDF version</a></div>
 %s
 <div class="notes">%s</div>
 </div>
