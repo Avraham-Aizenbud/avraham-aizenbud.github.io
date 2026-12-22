@@ -8,11 +8,14 @@
 <style>
 main { background:#fffaaa; padding:1px 6px 1em; text-align:center; }
 h1,h2 { font-size:2rem; font-weight:normal; margin:.7em 0 .35em; }
-h2 { font-size:1.65rem; }
-.pubs { width:100%; border-collapse:collapse; }
-.pubs td,.pubs th { border:1px solid #555; padding:5px; }
+.table-wrap { overflow-x:auto; }
+.pubs { width:100%; border-collapse:separate; border-spacing:2px; font-family:"Times New Roman",serif; }
+.pubs th,.pubs td { padding:3px; text-align:center; vertical-align:middle; }
+.pubs th { font-size:x-large; font-weight:bold; height:26px; border-top:1px solid; }
+.pubs th:nth-child(-n+2) { border-left:1px solid; }
+.pubs th:last-child { border-right:1px solid; }
+.pubs a:link { color:#20c; }
 .pubs tr:target, p:target { background:#fff; }
-.pubs td:nth-child(2) { width:45%; }
 .references { text-align:left; }
 @media(max-width:1100px) {
  #AutoNumber4 img { max-width:100%; height:auto; }
@@ -23,13 +26,7 @@ h2 { font-size:1.65rem; }
  #AutoNumber4 > tbody > tr { display:flex; align-items:center; }
  #AutoNumber4 p { font-size:4vw!important; }
  #AutoNumber8 font { font-size:4vw; }
- .pubs, .pubs tbody, .pubs tr, .pubs td { display:block; }
- .pubs thead { position:absolute; clip-path:inset(100%); width:1px; overflow:hidden; }
- .pubs tr { border-top:1px solid #666; padding:.6em 0; text-align:left; }
- .pubs td,.pubs td:nth-child(2) { border:0; width:auto; padding:.15em; }
- .pubs td:nth-child(-n+2) { display:inline; font-weight:bold; }
- .pubs td:empty { display:none; }
- .pubs td:nth-child(n+3)::before { content:attr(data-label) " · "; color:#555; }
+
 }
 </style>
 </head>
@@ -143,8 +140,9 @@ Aizenbud</font></p>
 <p>Local copies may be more recent than versions available elsewhere and may change frequently. Please do not cite the local copies.</p>
 <p><a href="Full_list.pdf" target="_blank" rel="noopener">Full list (PDF)</a> · <a href="https://arxiv.org/find/math/1/au:+Aizenbud_A/0/1/0/all/0/1" target="_blank" rel="noopener">arXiv</a> · <a href="https://www.ams.org/mathscinet/search/author.html?mrauthid=840909" target="_blank" rel="noopener">MathSciNet</a></p>
 <h2 id="s1">Published and Accepted Papers</h2>
-<table class="pubs" aria-labelledby="s1">
-<thead><tr><th scope="col">No.</th><th scope="col">Title</th><th scope="col">Joint with</th><th scope="col">Journal</th><th scope="col">arXiv</th><th scope="col">Year</th></tr></thead>
+<div class="table-wrap">
+<table class="pubs" border="1" dir="ltr" aria-labelledby="s1">
+<thead><tr><th scope="col" style="width:0%">No.</th><th scope="col" style="width:56%">Title</th><th scope="col" style="width:22%">Joint with</th><th scope="col" style="width:22%">Journal</th><th scope="col" style="width:0%">arXiv</th><th scope="col" style="width:0%">Year</th></tr></thead>
 <tbody>
 <tr id="p1"><td data-label="No.">1.</td><td data-label="Title">Analytic holonomicity of real Cexp-class distributions</td><td data-label="Joint with">Raf Cluckers, Michel Raibaut, Tamara Servi</td><td data-label="Journal"><a href="https://doi.org/10.1090/btran/250" target="_blank" rel="noopener">Transactions of the AMS, Series B 13</a></td><td data-label="arXiv"><a href="https://arxiv.org/abs/2403.20167" target="_blank" rel="noopener">2403.20167</a></td><td data-label="Year">2026</td></tr>
 <tr id="p2"><td data-label="No.">2.</td><td data-label="Title">Quotients of Nash Manifolds by Equivalence Relations</td><td data-label="Joint with">Shachar Carmeli, Dmitry Gourevitch, Lev Radzivilovski</td><td data-label="Journal"><a href="https://link.springer.com/journal/40598" target="_blank" rel="noopener">Arnold Mathematical Journal (to appear)</a></td><td data-label="arXiv"><a href="https://arxiv.org/abs/2304.02287" target="_blank" rel="noopener">2304.02287</a></td><td data-label="Year">—</td></tr>
@@ -194,9 +192,11 @@ Aizenbud</font></p>
 <tr id="p46"><td data-label="No.">46.</td><td data-label="Title">Schwartz functions on Nash manifolds</td><td data-label="Joint with">Dmitry Gourevitch</td><td data-label="Journal"><a href="https://doi.org/10.1093/imrn/rnm155" target="_blank" rel="noopener">IMRN 2008/5</a></td><td data-label="arXiv"><a href="https://arxiv.org/abs/0704.2891" target="_blank" rel="noopener">0704.2891</a></td><td data-label="Year">2008</td></tr>
 </tbody>
 </table>
+</div>
 <h2 id="s47">Preprints</h2>
-<table class="pubs" aria-labelledby="s47">
-<thead><tr><th scope="col">No.</th><th scope="col">Title</th><th scope="col">Joint with</th><th scope="col">arXiv</th><th scope="col">Year</th></tr></thead>
+<div class="table-wrap">
+<table class="pubs" border="1" dir="ltr" aria-labelledby="s47">
+<thead><tr><th scope="col">No.</th><th scope="col" style="width:75%">Title</th><th scope="col" style="width:21%">Joint with</th><th scope="col">arXiv</th><th scope="col">Year</th></tr></thead>
 <tbody>
 <tr id="p47"><td data-label="No.">47.</td><td data-label="Title">Truncated orbital integrals bound the character for tempered representations of 𝐆(𝔽<sub>ℓ</sub>((t)))</td><td data-label="Joint with">Dmitry Gourevitch, David Kazhdan, Eitan Sayag</td><td data-label="arXiv"><a href="https://arxiv.org/abs/2612.24303" target="_blank" rel="noopener">2612.24303</a></td><td data-label="Year">2026</td></tr>
 <tr id="p48"><td data-label="No.">48.</td><td data-label="Title">Effective and explicit version of the Kazhdan–Yom-Din formula for characters of tempered representations</td><td data-label="Joint with">Dmitry Gourevitch, David Kazhdan, Eitan Sayag</td><td data-label="arXiv"><a href="https://arxiv.org/abs/2611.22821" target="_blank" rel="noopener">2611.22821</a></td><td data-label="Year">2026</td></tr>
@@ -211,23 +211,29 @@ Aizenbud</font></p>
 <tr id="p57"><td data-label="No.">57.</td><td data-label="Title">Geometric representations of group actions</td><td data-label="Joint with">Uri Bader</td><td data-label="arXiv"><a href="https://arxiv.org/abs/2304.01337" target="_blank" rel="noopener">2304.01337</a></td><td data-label="Year">2023</td></tr>
 </tbody>
 </table>
+</div>
 <h2 id="s58">PhD Thesis</h2>
-<table class="pubs" aria-labelledby="s58">
-<thead><tr><th scope="col">No.</th><th scope="col">Title</th><th scope="col">Year</th></tr></thead>
+<div class="table-wrap">
+<table class="pubs" border="1" dir="ltr" aria-labelledby="s58">
+<thead><tr><th scope="col" style="width:0%">No.</th><th scope="col" style="width:100%">Title</th><th scope="col" style="width:100px">Year</th></tr></thead>
 <tbody>
 <tr id="p58"><td data-label="No.">58.</td><td data-label="Title">Gelfand pairs and invariant distributions [<a href="PhD_This_v3.pdf" target="_blank" rel="noopener">pdf</a>]</td><td data-label="Year">2010</td></tr>
 </tbody>
 </table>
+</div>
 <h2 id="s59">Books Edited</h2>
-<table class="pubs" aria-labelledby="s59">
-<thead><tr><th scope="col">No.</th><th scope="col">Title</th><th scope="col">Co-editors</th><th scope="col">Series</th><th scope="col">Year</th></tr></thead>
+<div class="table-wrap">
+<table class="pubs" border="1" dir="ltr" aria-labelledby="s59">
+<thead><tr><th scope="col" style="width:0%">No.</th><th scope="col" style="width:33%">Title</th><th scope="col" style="width:33%">Co-editors</th><th scope="col" style="width:33%">Series</th><th scope="col" style="width:0%">Year</th></tr></thead>
 <tbody>
 <tr id="p59"><td data-label="No.">59.</td><td data-label="Title">Representations of Reductive Groups–conference proceedings</td><td data-label="Co-editors">Dmitry Gourevitch, David Kazhdan, Erez Lapid</td><td data-label="Series"><a href="https://doi.org/10.1090/pspum/101" target="_blank" rel="noopener">Proceedings of Symposia in Pure Mathematics 101</a></td><td data-label="Year">2019</td></tr>
 </tbody>
 </table>
+</div>
 <h2 id="s60">Notes</h2>
-<table class="pubs" aria-labelledby="s60">
-<thead><tr><th scope="col">No.</th><th scope="col">Title</th><th scope="col">Joint with</th><th scope="col">arXiv</th><th scope="col">Year</th></tr></thead>
+<div class="table-wrap">
+<table class="pubs" border="1" dir="ltr" aria-labelledby="s60">
+<thead><tr><th scope="col">No.</th><th scope="col" style="width:75%">Title</th><th scope="col" style="width:21%">Joint with</th><th scope="col">arXiv</th><th scope="col">Year</th></tr></thead>
 <tbody>
 <tr id="p60"><td data-label="No.">60.</td><td data-label="Title">Invertible top form on the Hilbert scheme of a plane in positive characteristic</td><td data-label="Joint with">Dmitry Gourevitch, David Kazhdan, Eitan Sayag</td><td data-label="arXiv"><a href="https://arxiv.org/abs/2602.16397" target="_blank" rel="noopener">2602.16397</a></td><td data-label="Year">2026</td></tr>
 <tr id="p61"><td data-label="No.">61.</td><td data-label="Title">The Gelfand-Kazhdan Criterion as a necessary and sufficient criterion</td><td data-label="Joint with"></td><td data-label="arXiv"><a href="https://arxiv.org/abs/2009.04230" target="_blank" rel="noopener">2009.04230</a></td><td data-label="Year">2020</td></tr>
@@ -235,17 +241,21 @@ Aizenbud</font></p>
 <tr id="p63"><td data-label="No.">63.</td><td data-label="Title">Functoriality in Morse theory on closed manifolds</td><td data-label="Joint with">Frol Zapolsky</td><td data-label="arXiv"><a href="https://arxiv.org/abs/0805.2131" target="_blank" rel="noopener">0805.2131</a></td><td data-label="Year">2008</td></tr>
 </tbody>
 </table>
+</div>
 <h2 id="s64">Reports</h2>
-<table class="pubs" aria-labelledby="s64">
-<thead><tr><th scope="col">No.</th><th scope="col">Title</th><th scope="col">Joint with</th><th scope="col">Reported in</th><th scope="col">Report on</th><th scope="col">Year</th></tr></thead>
+<div class="table-wrap">
+<table class="pubs" border="1" dir="ltr" aria-labelledby="s64">
+<thead><tr><th scope="col" style="width:0%">No.</th><th scope="col" style="width:54%">Title</th><th scope="col" style="width:16%">Joint with</th><th scope="col" style="width:15.1%">Reported in</th><th scope="col" style="width:14.9%">Report on</th><th scope="col" style="width:0%">Year</th></tr></thead>
 <tbody>
 <tr id="p64"><td data-label="No.">64.</td><td data-label="Title">Multiplicity one theorem in representation theory [<a href="jarbuch.pdf" target="_blank" rel="noopener">pdf</a>]</td><td data-label="Joint with">Dmitry Gourevitch</td><td data-label="Reported in"><a href="https://avraham-aizenbud.github.io/4Publications/jarbuch.pdf" target="_blank" rel="noopener">Jahrbuch der Max-Planck-Gesellschaft</a></td><td data-label="Report on">[<a href="#p38">38</a>, <a href="#p41">41</a>]</td><td data-label="Year">2009</td></tr>
 <tr id="p65"><td data-label="No.">65.</td><td data-label="Title">Schwartz functions on Nash manifolds and applications to representation theory</td><td data-label="Joint with"></td><td data-label="Reported in">Oberwolfach Reports 4/4</td><td data-label="Report on">[<a href="#p46">46</a>, <a href="#p45">45</a>, <a href="#p42">42</a>]</td><td data-label="Year">2007</td></tr>
 </tbody>
 </table>
+</div>
 <h2 id="s66">Preprints Covered by Other Publications</h2>
-<table class="pubs" aria-labelledby="s66">
-<thead><tr><th scope="col">No.</th><th scope="col">Title</th><th scope="col">Joint with</th><th scope="col">arXiv</th><th scope="col">Covered by</th><th scope="col">Year</th></tr></thead>
+<div class="table-wrap">
+<table class="pubs" border="1" dir="ltr" aria-labelledby="s66">
+<thead><tr><th scope="col" style="width:0%">No.</th><th scope="col" style="width:50%">Title</th><th scope="col" style="width:25%">Joint with</th><th scope="col" style="width:0%">arXiv</th><th scope="col" style="width:25%">Covered by</th><th scope="col" style="width:0%">Year</th></tr></thead>
 <tbody>
 <tr id="p66"><td data-label="No.">66.</td><td data-label="Title">On a Cohen-Macaulay Property of Spherical Varieties [<a href="CM.pdf" target="_blank" rel="noopener">pdf</a>]</td><td data-label="Joint with">Eitan Sayag</td><td data-label="arXiv"></td><td data-label="Covered by">[<a href="#p5">5</a>, <a href="#p16">16</a>, <a href="#p15">15</a>]</td><td data-label="Year">2014</td></tr>
 <tr id="p67"><td data-label="No.">67.</td><td data-label="Title">Generalized Harish-Chandra descent and applications to Gelfand pairs</td><td data-label="Joint with">Dmitry Gourevitch<sup><a href="#appendix2">2</a></sup></td><td data-label="arXiv"><a href="https://arxiv.org/abs/0803.3395" target="_blank" rel="noopener">0803.3395</a></td><td data-label="Covered by">[<a href="#p43">43</a>]</td><td data-label="Year">2008</td></tr>
@@ -253,6 +263,7 @@ Aizenbud</font></p>
 <tr id="p69"><td data-label="No.">69.</td><td data-label="Title">A proof of the multiplicity one conjecture for GL(n) in GL(n+1)</td><td data-label="Joint with">Dmitry Gourevitch</td><td data-label="arXiv"><a href="https://arxiv.org/abs/0707.2363" target="_blank" rel="noopener">0707.2363</a></td><td data-label="Covered by">[<a href="#p38">38</a>]</td><td data-label="Year">2007</td></tr>
 </tbody>
 </table>
+</div>
 <h2>References</h2>
 <div class="references">
 <p id="FLO12">[FLO12] Brooke Feigon, Erez Lapid and Omer Offen. <a href="https://doi.org/10.1007/s10240-012-0040-z" target="_blank" rel="noopener">On representations distinguished by unitary groups</a>. Publications Mathématiques de l’IHÉS 115, 185–323 (2012).</p>
