@@ -20,19 +20,21 @@
     cells.forEach(function (th, col) {
       th.style.cursor = 'pointer';
       th.title = 'Sort';
+      th.style.position = 'relative';
+      th.style.paddingTop = (parseFloat(getComputedStyle(th).paddingTop) + 14) + 'px';
       var mark = document.createElement('span');
       mark.className = 'sort-mark';
-      mark.style.fontSize = '60%';
-      mark.textContent = ' \u21C5';
+      mark.style.cssText = 'position:absolute;top:2px;left:3px;font-size:12px;line-height:1;font-weight:normal';
+      mark.textContent = '\u21C5';
       th.appendChild(mark);
       th.addEventListener('click', function () {
         var dir = th.getAttribute('data-dir') === 'asc' ? 'desc' : 'asc';
         cells.forEach(function (c) {
           c.removeAttribute('data-dir');
-          c.querySelector('.sort-mark').textContent = ' \u21C5';
+          c.querySelector('.sort-mark').textContent = '\u21C5';
         });
         th.setAttribute('data-dir', dir);
-        mark.textContent = dir === 'asc' ? ' \u25B2' : ' \u25BC';
+        mark.textContent = dir === 'asc' ? '\u25B2' : '\u25BC';
         var rows = Array.prototype.slice.call(body.rows).filter(function (r) {
           return r !== head;
         });
