@@ -21,6 +21,8 @@ for dp, dn, fn in os.walk(ROOT):
         body = re.sub(r'(?is)<(script|style|head)\b.*?</\1>|<!--.*?-->', ' ', s)
         body = re.sub(r'(?is)<(select|form)\b.*?</\1>', ' ', body)
         text = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', body)).split())
+        # the header and the row of buttons repeat on every page
+        text = re.sub(r'^.*?Home Research My Group CV Publications Talks Teaching Service Other Links\s*', '', text)
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
         pages.append({'u': rel, 't': title or rel, 'x': text})
 out = os.path.join(ROOT, 'search', 'index.json')
