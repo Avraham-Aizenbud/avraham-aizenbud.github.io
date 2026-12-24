@@ -25,6 +25,8 @@ for dp, dn, fn in os.walk(ROOT):
         # the header and the row of buttons repeat on every page
         text = re.sub(r'^.*?Home Research My Group CV Publications Talks Teaching Service Other Links\s*', '', text)
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        if rel == '8Other/1Math_Illustrations/3d_models/model.html':
+            continue    # one entry per model is added below
         pages.append({'u': rel, 't': title or rel, 'x': text})
 
 pdfs = []
@@ -43,6 +45,68 @@ for dp, dn, fn in os.walk(ROOT):
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
         title = ' '.join(text.split()[:12]) or rel
         pdfs.append({'u': rel, 't': title, 'x': text})
+
+# The 3D models: their pages here (3d_models/model.html?m=<name>) show each
+# model's page of the 3D models site, so their text is read from there.
+import urllib.request
+from html.parser import HTMLParser
+
+MODELS_SITE = 'https://rami5743.github.io/3d_pub/'
+MODELS_PAGE = '8Other/1Math_Illustrations/3d_models/model.html'
+
+class EnglishText(HTMLParser):
+    """The text of a page's <main>, in English: the Hebrew parts are skipped."""
+    VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack, self.out, self.title, self.in_main, self.in_h1 = [], [], '', False, False
+    def handle_starttag(self, tag, attrs):
+        if tag in self.VOID:
+            return
+        a = dict(attrs)
+        # the Hebrew text, and the viewer's buttons and messages
+        chrome = set((a.get('class') or '').split()) & {'back', 'error', 'tools', 'hint', 'spinner'}
+        skip = (self.stack and self.stack[-1][1]) or a.get('data-l') == 'he' or tag in ('script', 'style') or bool(chrome)
+        self.stack.append((tag, skip))
+        if tag == 'main':
+            self.in_main = True
+        if tag == 'h1':
+            self.in_h1 = True
+    def handle_endtag(self, tag):
+        while self.stack:
+            t, _ = self.stack.pop()
+            if t == tag:
+                break
+        if tag == 'main':
+            self.in_main = False
+        if tag == 'h1':
+            self.in_h1 = False
+    def handle_data(self, d):
+        if self.in_main and not (self.stack and self.stack[-1][1]):
+            self.out.append(d)
+            if self.in_h1:
+                self.title += d
+
+def fetch(url):
+    with urllib.request.urlopen(url, timeout=60) as r:
+        return r.read().decode('utf-8')
+
+models = []
+try:
+    gallery = fetch(MODELS_SITE)
+    for name in sorted(set(re.findall(r'href="models/([a-z0-9-]+)/"', gallery))):
+        t = EnglishText()
+        t.feed(fetch(MODELS_SITE + 'models/' + name + '/'))
+        models.append({'u': MODELS_PAGE, 'q': '?m=' + name, 't': ' '.join(t.title.split()),
+                       'x': ' '.join(' '.join(t.out).split())})
+except OSError as e:
+    # offline: keep the models' entries of the previous index
+    print('models site not reached (' + str(e) + '); keeping the previous entries')
+    try:
+        models = [p for p in json.load(open(os.path.join(ROOT, 'search', 'index.json'), encoding='utf-8')) if p.get('q')]
+    except (OSError, ValueError):
+        models = []
+pages += models
 
 for name, data in (('index.json', pages), ('pdf.json', pdfs)):
     out = os.path.join(ROOT, 'search', name)

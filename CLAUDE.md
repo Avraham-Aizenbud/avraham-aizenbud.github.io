@@ -24,6 +24,9 @@ run from the repository's root (it needs `pdftotext`, from poppler-utils)
     python3 search/make_index.py
 
 and commit `search/index.json` and `search/pdf.json` together with the change.
+The script also reads the 3D models' pages from https://rami5743.github.io/3d_pub/
+(each model is found at `3d_models/model.html?m=<name>`), so run it again
+after a model is added or changed there.
 
 ## File encodings
 
