@@ -29,13 +29,17 @@ html[lang|="en"] .lang-switch [data-set-lang="en"] { opacity: 1; border-color: #
 /* Narrow screens: the header shrinks and the buttons wrap. */
 @media (max-width: 1100px) {
   #AutoNumber4 img { max-width: 100%; height: auto; }
+  #AutoNumber4 > tbody > tr > td { padding-top: 34px; }
   #AutoNumber8 > tbody > tr { display: flex; flex-wrap: wrap; }
   #AutoNumber8 > tbody > tr > td { flex: 1 0 18%; }
 }
 @media (max-width: 760px) {
-  #AutoNumber4 > tbody > tr { display: flex; align-items: center; padding-top: 34px; }
+  #AutoNumber4 > tbody > tr { display: flex; align-items: center; }
   #AutoNumber4 p { font-size: 4vw !important; }
   #AutoNumber8 font { font-size: 4vw; }
   img, object, embed, iframe, video { max-width: 100%; height: auto; }
   .lang-switch a { font-size: 13px; }
 }
+
+/* MathJax's progress message ("Processing math") is not part of the page. */
+#MathJax_Message { display: none !important; }
