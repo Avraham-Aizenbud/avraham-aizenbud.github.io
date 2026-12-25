@@ -12,6 +12,12 @@ page. Every other page lives here.
 - Links to the home page point to the old address,
   https://www.wisdom.weizmann.ac.il/~aizenr/. Every other internal link points
   into this site.
+- Only the English home page lives at the old address. The Hebrew home page
+  is this site's root with `?lang=he`. `lang.js` sends a home link there in
+  Hebrew, the old address's Hebrew flag leads there, and the English flag of
+  this site's home page leads back to the old address. The copy of the home
+  page for the old address is `index.html` with every relative link made
+  absolute into this site and the service worker's registration removed.
 
 ## Search index: rebuild it after every change to a page
 

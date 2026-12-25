@@ -11,6 +11,13 @@
   // the site's pages: this site, and the home page at its old address
   var SITES = [location.origin + location.pathname.replace(/[^/]*$/, ""),
                "https://avraham-aizenbud.github.io/", "https://www.wisdom.weizmann.ac.il/~aizenr/"];
+  // The English home page lives at the old address. Everything else, the
+  // Hebrew home page included, lives on this site.
+  var OLD_HOME = "https://www.wisdom.weizmann.ac.il/~aizenr/";
+  var NEW_HOME = "https://avraham-aizenbud.github.io/";
+  var atOldHome = location.hostname === "www.wisdom.weizmann.ac.il";
+  var atNewHome = location.origin + "/" === NEW_HOME && /^\/(index\.html)?$/.test(location.pathname);
+  function isOldHome(u) { var h = u.origin + u.pathname; return h === OLD_HOME || h === OLD_HOME + "index.html"; }
   var here = document.currentScript && document.currentScript.src;
   if (here) SITES.push(here.replace(/lang\.js(\?.*)?$/, ""));
 
@@ -49,6 +56,11 @@
       if (a.closest(".lang-switch")) return;
       var u = sitePage(a);
       if (!u) return;
+      if (isOldHome(u) || a.hasAttribute("data-home")) {
+        a.setAttribute("data-home", "");
+        a.setAttribute("href", lang === "he" ? NEW_HOME + "?lang=he" : OLD_HOME);
+        return;
+      }
       var had = u.searchParams.has("lang");
       u.searchParams.delete("lang");
       if (lang !== DEFAULT) u.searchParams.set("lang", lang);
@@ -65,6 +77,8 @@
   }
 
   function choose(lang) {
+    if (atOldHome && lang === "he") { location.href = NEW_HOME + "?lang=he"; return; }
+    if (atNewHome && lang === "en") { location.href = OLD_HOME; return; }
     var url = new URL(location.href);
     url.searchParams.delete("lang");
     if (url.hash === "#en") url.hash = "";
@@ -91,6 +105,7 @@
     '<a href="?lang=en" data-set-lang="en" hreflang="en-US" lang="en-US" dir="ltr">' + US() + '<span>English</span></a></nav>';
 
   var lang = fromAddress();
+  if (atOldHome && lang === "he") location.replace(NEW_HOME + "?lang=he");
   root.lang = TAG[lang];
   root.dir = DIR[lang];
   document.addEventListener("DOMContentLoaded", function () {
@@ -101,6 +116,8 @@
       u.searchParams.delete("lang");
       if (u.hash === "#en") u.hash = "";
       if (a.getAttribute("data-set-lang") !== DEFAULT) u.searchParams.set("lang", a.getAttribute("data-set-lang"));
+      if (atOldHome && a.getAttribute("data-set-lang") === "he") u = new URL(NEW_HOME + "?lang=he");
+      if (atNewHome && a.getAttribute("data-set-lang") === "en") u = new URL(OLD_HOME);
       a.setAttribute("href", u.href);
     });
     apply(lang);
