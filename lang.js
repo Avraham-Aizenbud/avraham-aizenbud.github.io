@@ -10,7 +10,7 @@
   var root = document.documentElement;
   // the site's pages: this site, and the home page at its old address
   var SITES = [location.origin + location.pathname.replace(/[^/]*$/, ""),
-               "https://avraham-aizenbud.github.io/test/", "https://www.wisdom.weizmann.ac.il/~aizenr/"];
+               "https://avraham-aizenbud.github.io/", "https://www.wisdom.weizmann.ac.il/~aizenr/"];
   var here = document.currentScript && document.currentScript.src;
   if (here) SITES.push(here.replace(/lang\.js(\?.*)?$/, ""));
 
