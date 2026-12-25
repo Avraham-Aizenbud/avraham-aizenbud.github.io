@@ -1,7 +1,7 @@
 
-<html dir="ltr" lang="en"><head><meta charset="utf-8"><link rel="icon" href="../WIZ.JPG">
+<html lang="he" dir="rtl" data-title-he="אברהם איזנבוד - חיפוש" data-title-en="Avraham Aizenbud - Search"><head><meta charset="utf-8"><link rel="icon" href="../WIZ.JPG">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avraham Aizenbud - Search</title>
+<title>אברהם איזנבוד - חיפוש</title><link rel="stylesheet" href="../lang.css"><script src="../lang.js"></script>
 <style>
   body { margin: 0; background: #fffaaa; }
   #results { max-width: 900px; margin: 0 auto; font-family: Batang, "Times New Roman", serif; }
@@ -12,13 +12,16 @@
   #results mark { background: #ffe066; }
   #results .k { font-size: .7em; border: 1px solid #a33; color: #a33; padding: 0 3px; vertical-align: middle; }
   #status { text-align: center; font-family: Batang, "Times New Roman", serif; }
+  .top { display: flex; justify-content: flex-end; padding: 8px 10px 0; }
+  .top .lang-slot { position: static; }
 </style>
 </head>
 <body>
+<div class="top"><div class="lang-slot"></div></div>
 <table bgcolor="#fffaaa" width="100%"><tr><td><br>
-<p align="center" dir="ltr"><b><font size="6">Search</font></b></p>
-<form id="f" action="./" method="get" dir="ltr"><p align="center">
-<input name="q" id="q" size="30" maxlength="255"> <input type="submit" value="Search">
+<p align="center"><b><font size="6"><span data-l="he">חיפוש</span><span data-l="en" lang="en-US">Search</span></font></b></p>
+<form id="f" action="./" method="get"><p align="center">
+<input name="q" id="q" size="30" maxlength="255"> <input type="submit" value="חפש" data-l="he"><input type="submit" value="Search" data-l="en" lang="en-US">
 <input type="hidden" name="scope" id="scope"></p></form>
 <p id="status"></p>
 <ol id="results"></ol>
@@ -38,37 +41,65 @@
   if (!scope) document.getElementById("scope").disabled = true;
   var status = document.getElementById("status"), list = document.getElementById("results");
   if (!q) return;
+  function lang() { return document.documentElement.lang.indexOf("en") === 0 ? "en" : "he"; }
+  // the site's sections, by folder
+  var SECTION = { "1Research": ["מחקר", "Research"], "2My Group": ["הקבוצה שלי", "My Group"], "3CV": ["קורות חיים", "CV"],
+    "4Publications": ["פרסומים", "Publications"], "5Talks": ["הרצאות", "Talks"], "6Teaching": ["הוראה", "Teaching"],
+    "7Service": ["שירות", "Service"], "8Other": ["שונות", "Other"], "9Links": ["קישורים", "Links"] };
+  var TEXT = {
+    he: { searching: "מחפש\u2026", one: "תוצאה אחת", many: function (n) { return n + " תוצאות"; }, none: "לא נמצאו דפים",
+          where: function (s) { return " במדור " + s; }, home: "דף הבית", failed: "לא ניתן היה לטעון את אינדקס החיפוש." },
+    en: { searching: "Searching\u2026", one: "1 result", many: function (n) { return n + " results"; }, none: "No pages found",
+          where: function (s) { return " in " + s; }, home: "Home", failed: "The search index could not be loaded." } };
   function fold(t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
   function esc(t) { return t.replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
   var words = fold(q).split(/\s+/).filter(Boolean);
-  status.textContent = "Searching\u2026";
+  status.textContent = TEXT[lang()].searching;
   function load(u, kind) { return fetch(u).then(function (r) { return r.json(); }).then(function (d) { d.forEach(function (p) { p.k = kind; }); return d; }); }
-  Promise.all([load("index.json", "page"), load("pdf.json", "pdf")]).then(function (got) {
-    var pages = got[0].concat(got[1]);
+  var pages = null;
+  function show() {
+    var L = lang(), T = TEXT[L];
     var hits = [];
     pages.forEach(function (p) {
       if (scope && p.u.indexOf(scope) !== 0) return;
-      var title = p.k === "pdf" ? p.t : (p.t.replace(/^Avraham Aizenbud\s*-\s*/, "") || "Home");
-      var ft = fold(title), fx = fold(p.x), score = 0;
+      // a page is found by its text in either language, and shown in the page's language
+      var t = L === "en" && p.te ? p.te : p.t, x = L === "en" && p.xe !== undefined ? p.xe : p.x;
+      var other = L === "en" ? p.x : (p.xe !== undefined ? p.xe : "");
+      if (other === x) other = "";
+      var title = p.k === "pdf" ? t : (t.replace(/^(Avraham Aizenbud|אברהם איזנבוד)\s*-\s*/, "") || T.home);
+      if (/^(Avraham Aizenbud|אברהם איזנבוד)$/.test(title)) title = T.home;
+      var ft = fold(title), fx = fold(x), fo = fold(other), score = 0;
       for (var i = 0; i < words.length; i++) {
         var w = words[i], n = fx.split(w).length - 1, inTitle = ft.indexOf(w) >= 0;
+        if (!n && !inTitle) n = (fo.split(w).length - 1) / 2;
         if (!n && !inTitle) return;
         score += n + (inTitle ? 10 : 0);
       }
+      var foreign = false;
+      if (fx.indexOf(words[0]) < 0 && fo.indexOf(words[0]) >= 0) { x = other; fx = fo; foreign = true; }
       var at = fx.indexOf(words[0]), from = Math.max(0, at - 90);
-      var snip = (from ? "\u2026" : "") + p.x.slice(from, from + 260) + (from + 260 < p.x.length ? "\u2026" : "");
-      hits.push({ p: p, title: title, score: score, snip: snip });
+      var snip = (from ? "\u2026" : "") + x.slice(from, from + 260) + (from + 260 < x.length ? "\u2026" : "");
+      hits.push({ p: p, title: title, score: score, snip: snip, foreign: foreign });
     });
     hits.sort(function (a, b) { return b.score - a.score; });
-    var where = scope ? " in " + scope.replace(/\/$/, "").replace(/^\d/, "") : "";
-    status.textContent = hits.length ? hits.length + (hits.length === 1 ? " result" : " results") + where : "No pages found" + where + ".";
+    var folder = scope.split("/")[0], sec = SECTION[folder];
+    var where = scope ? T.where(sec ? sec[L === "en" ? 1 : 0] : folder) : "";
+    status.textContent = hits.length ? (hits.length === 1 ? T.one : T.many(hits.length)) + where : T.none + where + ".";
+    list.innerHTML = "";
     var re = new RegExp("(" + words.map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")", "gi");
     hits.forEach(function (h) {
-      var li = document.createElement("li"), url = root + h.p.u.split("/").map(encodeURIComponent).join("/") + (h.p.q || "");
-      li.innerHTML = '<div class="t">' + (h.p.k === "pdf" ? '<span class="k">PDF</span> ' : "") + '<a target="_blank" rel="noopener" href="' + url + '">' + esc(h.title) + '</a></div><div class="u">' + esc(h.p.u + (h.p.q || "")) + '</div><div class="s">' + esc(h.snip).replace(re, "<mark>$1</mark>") + "</div>";
+      var li = document.createElement("li"), q = h.p.q || "";
+      if (L === "en" && h.p.k !== "pdf") q += (q ? "&" : "?") + "lang=en";
+      var url = root + h.p.u.split("/").map(encodeURIComponent).join("/") + q;
+      li.innerHTML = '<div class="t">' + (h.p.k === "pdf" ? '<span class="k">PDF</span> ' : "") + '<a target="_blank" rel="noopener" href="' + url + '">' + esc(h.title) + '</a></div><div class="u" translate="no" dir="ltr">' + esc(h.p.u + (h.p.q || "")) + '</div><div class="s"' + (h.foreign ? (L === "en" ? ' lang="he" dir="rtl"' : ' lang="en-US" dir="ltr"') + ' translate="no"' : "") + '>' + esc(h.snip).replace(re, "<mark>$1</mark>") + "</div>";
       list.appendChild(li);
     });
-  }, function () { status.textContent = "The search index could not be loaded."; });
+  }
+  Promise.all([load("index.json", "page"), load("pdf.json", "pdf")]).then(function (got) {
+    pages = got[0].concat(got[1]);
+    show();
+    document.addEventListener("langchange", show);
+  }, function () { status.textContent = TEXT[lang()].failed; });
 })();
 </script>
 </body></html>
