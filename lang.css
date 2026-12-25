@@ -1,0 +1,41 @@
+/* The site in Hebrew and in English: each text exists twice, marked
+   data-l="he" and data-l="en", and only the page's language is shown. */
+html[lang="he"] [data-l="en"],
+html[lang|="en"] [data-l="he"] { display: none !important; }
+
+/* Text kept in the other script is isolated, so the commas and spaces
+   around it keep their places. */
+[translate="no"] { unicode-bidi: isolate; }
+
+/* The language switch, in a corner of the blue header. */
+#AutoNumber4 { position: relative; }
+.lang-slot { position: absolute; top: 6px; }
+html[dir="rtl"] .lang-slot { left: 8px; }
+html[dir="ltr"] .lang-slot { right: 8px; }
+.lang-switch { display: flex; gap: 6px; font-family: Arial, Helvetica, sans-serif; }
+.lang-switch a {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding-block: 3px; padding-inline: 4px 9px;
+  border: 1px solid #5b7fa6; border-radius: 7px; background: rgba(255, 255, 255, .45);
+  color: #000; text-decoration: none; font-size: 15px; line-height: 1.4;
+  opacity: 0.6; transition: opacity .15s ease, border-color .15s ease;
+}
+.lang-switch a:hover { opacity: 0.9; }
+.lang-switch a:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+html[lang="he"] .lang-switch [data-set-lang="he"],
+html[lang|="en"] .lang-switch [data-set-lang="en"] { opacity: 1; border-color: #000; background: #fff; }
+.lang-switch svg { width: 24px; height: 17px; display: block; flex: none; border-radius: 2px; }
+
+/* Narrow screens: the header shrinks and the buttons wrap. */
+@media (max-width: 1100px) {
+  #AutoNumber4 img { max-width: 100%; height: auto; }
+  #AutoNumber8 > tbody > tr { display: flex; flex-wrap: wrap; }
+  #AutoNumber8 > tbody > tr > td { flex: 1 0 18%; }
+}
+@media (max-width: 760px) {
+  #AutoNumber4 > tbody > tr { display: flex; align-items: center; padding-top: 34px; }
+  #AutoNumber4 p { font-size: 4vw !important; }
+  #AutoNumber8 font { font-size: 4vw; }
+  img, object, embed, iframe, video { max-width: 100%; height: auto; }
+  .lang-switch a { font-size: 13px; }
+}
