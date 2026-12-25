@@ -99,7 +99,6 @@
  "PhD:": "דוקטורט:",
  "<a>Yotam Hendel</a> (graduated in 2019; j/w <a>Joseph Bernstein</a>), <a>Itay Glazer</a> (graduated in 2020), Guy Kapon (graduated in 2025), <a>Shahar Dagan</a> (current).": "<a1>יותם הנדל</a1> (סיים ב־2019, בהנחיה משותפת עם <a2>יוסף ברנשטיין</a2>), <a3>איתי גלזר</a3> (סיים ב־2020), גיא קפון (סיים ב־2025), <a4>שחר דגן</a4> (בהווה).",
  "MSc:": "תואר שני:",
- "Itay Glazer (graduated in 2016; j/w <a>David Soudry</a>), Guy Kapon (graduated in 2020), Itamar Hadas (j/w David Soudry).": "איתי גלזר (סיים ב־2016, בהנחיה משותפת עם <a1>דוד סודרי</a1>), גיא קפון (סיים ב־2020), איתמר הדס (בהנחיה משותפת עם דוד סודרי).",
  "Post-Docs:": "פוסט־דוקטורנטים:",
  "<a>Adam Gal</a>, <a>Roberto Rubio</a>, Devika Sharma, Shay Shechter, Iordan Ganev.": "<a1>אדם גל</a1>, <a2>רוברטו רוביו</a2>, דוויקה שארמה, שי שכטר, יורדן גאנב.",
  "Languages": "שפות",
@@ -112,5 +111,6 @@
  "See full list of courses at <a>https://avraham-aizenbud.github.io/6Teaching/</a>": "רשימת הקורסים המלאה: <a1 translate=\"no\" dir=\"ltr\"/>",
  "See full list of talks at <a>https://avraham-aizenbud.github.io/5Talks/</a>": "רשימת ההרצאות המלאה: <a1 translate=\"no\" dir=\"ltr\"/>",
  "See also <a>https://avraham-aizenbud.github.io/2My%20Group/</a>": "ראו גם <a1 translate=\"no\" dir=\"ltr\"/>",
- "Mandatory military service in the IDF.": "שירות חובה בצה״ל."
+ "Mandatory military service in the IDF.": "שירות חובה בצה״ל.",
+ "Itay Glazer (graduated in 2016; j/w <a>Dmitry Gourevitch</a>), Guy Kapon (graduated in 2020), Itamar Hadas (j/w <a>David Soudry</a>).": "איתי גלזר (סיים ב־2016, בהנחיה משותפת עם <a1>דמיטרי גורביץ'</a1>), גיא קפון (סיים ב־2020), איתמר הדס (בהנחיה משותפת עם <a2>דוד סודרי</a2>)."
 }
