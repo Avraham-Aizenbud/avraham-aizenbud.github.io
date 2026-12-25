@@ -19,7 +19,6 @@
  "Three 1-month visits at the <a>Max Planck Institute for Mathematics</a>, Bonn, Germany.<br>": "שלושה ביקורים בני חודש ב<a1>מכון מקס פלנק למתמטיקה</a1>, בון, גרמניה.<br>",
  "3-month workshop “Representation theory, complex analysis and integral geometry” at the Hausdorff Research Institute for Mathematics and Max Planck Institute for Mathematics, Bonn, Germany.": "סדנה בת שלושה חודשים, \"<span translate=\"no\">Representation theory, complex analysis and integral geometry</span>\", במכון <span translate=\"no\">Hausdorff Research Institute for Mathematics</span> ובמכון מקס פלנק למתמטיקה, בון, גרמניה.",
  "Military Service": "שירות צבאי",
- "Mandatory military service in the IDF. Algorithm designer in the military intelligence.": "שירות חובה בצה״ל. מפתח אלגוריתמים בחיל המודיעין.",
  "Teaching Experience": "ניסיון בהוראה",
  "Teaching courses at <a>Weizmann Institute of Science</a> (<a>Algebraic geometry</a>, <a>Generalized functions</a>, <a>Algebraic topology</a>, <a>Category theory</a>, Representation theory of <i>p</i>-adic groups, Analytic number theory).": "הוראת קורסים ב<a1>מכון ויצמן למדע</a1> (<a2>גאומטריה אלגברית</a2>, <a3>פונקציות מוכללות</a3>, <a4>טופולוגיה אלגברית</a4>, <a5>תורת הקטגוריות</a5>, תורת ההצגות של חבורות <span translate=\"no\" dir=\"ltr\"><i>p</i></span>־אדיות, תורת המספרים האנליטית).",
  "Teaching minicourses for the <a>IMO team</a> – <a>Banach-Tarski theorem</a>, <a>Dirichlet theorem</a>.": "הוראת קורסים קצרים ל<a1>נבחרת ישראל לאולימפיאדה הבינלאומית במתמטיקה</a1> – <a2>משפט בנך-טרסקי</a2>, <a3>משפט דיריכלה</a3>.",
@@ -112,5 +111,6 @@
  "Married + 3.": "נשוי + 3.",
  "See full list of courses at <a>https://avraham-aizenbud.github.io/6Teaching/</a>": "רשימת הקורסים המלאה: <a1 translate=\"no\" dir=\"ltr\"/>",
  "See full list of talks at <a>https://avraham-aizenbud.github.io/5Talks/</a>": "רשימת ההרצאות המלאה: <a1 translate=\"no\" dir=\"ltr\"/>",
- "See also <a>https://avraham-aizenbud.github.io/2My%20Group/</a>": "ראו גם <a1 translate=\"no\" dir=\"ltr\"/>"
+ "See also <a>https://avraham-aizenbud.github.io/2My%20Group/</a>": "ראו גם <a1 translate=\"no\" dir=\"ltr\"/>",
+ "Mandatory military service in the IDF.": "שירות חובה בצה״ל."
 }
