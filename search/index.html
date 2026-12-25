@@ -1,7 +1,7 @@
 
-<html lang="he" dir="rtl" data-title-he="אברהם איזנבוד - חיפוש" data-title-en="Avraham Aizenbud - Search"><head><meta charset="utf-8"><link rel="icon" href="../WIZ.JPG">
+<html lang="en-US" dir="ltr" data-title-he="אברהם איזנבוד - חיפוש" data-title-en="Avraham Aizenbud - Search"><head><meta charset="utf-8"><link rel="icon" href="../WIZ.JPG">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>אברהם איזנבוד - חיפוש</title><link rel="stylesheet" href="../lang.css"><script src="../lang.js"></script>
+<title>Avraham Aizenbud - Search</title><link rel="stylesheet" href="../lang.css"><script src="../lang.js"></script>
 <style>
   body { margin: 0; background: #fffaaa; }
   #results { max-width: 900px; margin: 0 auto; font-family: Batang, "Times New Roman", serif; }
@@ -89,7 +89,7 @@
     var re = new RegExp("(" + words.map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")", "gi");
     hits.forEach(function (h) {
       var li = document.createElement("li"), q = h.p.q || "";
-      if (L === "en" && h.p.k !== "pdf") q += (q ? "&" : "?") + "lang=en";
+      if (L === "he" && h.p.k !== "pdf") q += (q ? "&" : "?") + "lang=he";
       var url = root + h.p.u.split("/").map(encodeURIComponent).join("/") + q;
       li.innerHTML = '<div class="t">' + (h.p.k === "pdf" ? '<span class="k">PDF</span> ' : "") + '<a target="_blank" rel="noopener" href="' + url + '">' + esc(h.title) + '</a></div><div class="u" translate="no" dir="ltr">' + esc(h.p.u + (h.p.q || "")) + '</div><div class="s"' + (h.foreign ? (L === "en" ? ' lang="he" dir="rtl"' : ' lang="en-US" dir="ltr"') + ' translate="no"' : "") + '>' + esc(h.snip).replace(re, "<mark>$1</mark>") + "</div>";
       list.appendChild(li);

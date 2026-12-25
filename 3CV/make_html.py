@@ -175,6 +175,6 @@ page='''<!DOCTYPE html>
 </div>
 </td></tr></table>
 </body></html>
-'''%(htag,TITLE_HE,langlinks,CSS,nav,h1,addr,'\n'.join(rows),fn)
+'''%(htag,TITLE_EN,langlinks,CSS,nav,h1,addr,'\n'.join(rows),fn)
 open(out,'w',encoding='utf-8').write(page)
 print('sections',len(secs),'items',sum(len(i) for _,i in secs),'notes',len(notes))

@@ -30,11 +30,12 @@ after a model is added or changed there.
 
 ## Two languages
 
-Every page is in Hebrew and in American English, following the
-`bilingual-page` skill of https://github.com/Rami5743/AI_TOOLS. `lang.css` and
-`lang.js` at the root carry the machinery: the bare address is Hebrew,
-`?lang=en` is English, the flags in the blue header switch in place, and
-links to other pages of the site carry the language by themselves.
+Every page is in American English and in Hebrew, following the
+`bilingual-page` skill of https://github.com/Rami5743/AI_TOOLS with one
+difference: the default language is English. `lang.css` and `lang.js` at the
+root carry the machinery: the bare address is English, `?lang=he` is Hebrew,
+the flags in the blue header switch in place, and links to other pages of
+the site carry the language by themselves.
 
 - Every text a visitor reads is written twice, as `data-l="he"` and
   `data-l="en" lang="en-US"` twins. A text added or changed in one language
@@ -43,9 +44,15 @@ links to other pages of the site carry the language by themselves.
   formulas are written once. Inside the Hebrew version each such Latin-script
   item is in an element marked `translate="no"`.
 - A page's title is on `<html>` as `data-title-he` and `data-title-en`.
-- A new page copies the head (`lang.css`, `lang.js`, `<html lang="he"
-  dir="rtl">`) and the header of an existing page.
-- Check a page with the skill's `scripts/check_bilingual.js`.
+- Without the script a page shows English: `<html lang="en-US" dir="ltr">`
+  and the English `<title>`.
+- A new page copies the head (`lang.css`, `lang.js`, the `<html>` tag) and
+  the header of an existing page.
+- Check a page with the skill's `scripts/check_bilingual.js`. The skill takes
+  Hebrew as the default, so on this site four of its lines fail by design:
+  "bare address is Hebrew", "the title changes with the language", "the
+  English flag switches in place and the address becomes ?lang=en" and "the
+  Hebrew flag returns to the bare address". Every other line must be ok.
 
 ## File encodings
 
@@ -62,4 +69,4 @@ links to other pages of the site carry the language by themselves.
   from https://rami5743.github.io/3d_pub/ by its `assets/embed.js`, so change the
   gallery there, not here. The same script shows each model's page in
   `3d_models/model.html?m=<name>`. With `data-lang="follow"` both follow the
-  page's language.
+  page's language, and `data-default-lang="en"` tells them the site's default.

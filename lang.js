@@ -1,12 +1,12 @@
-// The site in Hebrew and in English. The address decides the language:
-// the bare address is Hebrew, ?lang=en is English (#en is read as English
-// too). The flags in the blue header switch in place and rewrite the address,
+// The site in English and in Hebrew. The address decides the language:
+// the bare address is English, ?lang=he is Hebrew (?lang=en and #en are read
+// as English too). The flags in the blue header switch in place and rewrite the address,
 // and every link to another page of the site carries the language along.
 (function () {
   "use strict";
   var DIR = { he: "rtl", en: "ltr" };
   var TAG = { he: "he", en: "en-US" };
-  var DEFAULT = "he";
+  var DEFAULT = "en";
   var root = document.documentElement;
   // the site's pages: this site, and the home page at its old address
   var SITES = [location.origin + location.pathname.replace(/[^/]*$/, ""),
