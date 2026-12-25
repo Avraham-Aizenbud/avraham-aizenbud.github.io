@@ -1,4 +1,4 @@
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-title-he="אברהם איזנבוד - שונות - הסקריפטים שלי - מחולל דפי אינטרנט" data-title-en="Avraham Aizenbud - Other - My Scripts - Web Page Generator">
 <head>
 <link rel="icon" href="../../WIZ.JPG">
 <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 <script type="text/x-mathjax-config">  MathJax.Hub.Config({    tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]}  });</script>
-<title>Avraham Aizenbud - Other - 3My Scripts - Web page generator</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../../lang.css"><script src="../../lang.js"></script>
+<title>אברהם איזנבוד - שונות - הסקריפטים שלי - מחולל דפי אינטרנט</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../../lang.css"><script src="../../lang.js"></script>
 
 </head>
 <body>
@@ -135,43 +135,49 @@ Aizenbud</font></p>
   <tr>
     <td width="100%">
 
-<p align="center"><b><font size="6"><a href="index.html" style="text-decoration:none">My Scripts</a></font></b></p>
+<p align="center"><b><font size="6"><a href="index.html" style="text-decoration:none"><span data-l="he">הסקריפטים שלי</span><span data-l="en" lang="en-US">My Scripts</span></a></font></b></p>
     </td>
   </tr>
 </table><div style="height:6px"></div><!--/crumbs--><table border="1" cellspacing="1" width="100%" id="AutoNumber2">
   <tr>
     <td width="100%">
 
-<p align="center"><b><font size="6">Web Page Generator</font></b></p>
+<p align="center"><b><font size="6"><span data-l="he">מחולל דפי אינטרנט</span><span data-l="en" lang="en-US">Web Page Generator</span></font></b></p>
     </td>
   </tr>
 </table>
 
-<p align="justify"><font size="4" face="Batang">A common problem in making a web page is the need to support 
+<p data-l="he" align="justify"><font size="4" face="Batang">בעיה נפוצה בבניית אתר היא הצורך לתחזק כמה קובצי <span translate="no">html</span> שיש בהם חלקים דומים. ברשת יש פתרונות שונים לבעיה הזו. אבל כל הפתרונות שמצאתי תלויים בסקריפט שרץ בצד הלקוח או בצד השרת, ולכל אחת מהאפשרויות האלה יש בעיות משלה. בנוסף, אף אחד מהפתרונות האלה לא התאים לצרכים שלי.</font></p>
+<p data-l="en" lang="en-US" align="justify"><font size="4" face="Batang">A common problem in making a web page is the need to support 
 several html files 
 which have similar parts. There are various solutions for this problem that appear 
 on the web. However, all the solutions I have found depend on some script that 
 runs either on the client level or on the server level. Each&nbsp;of 
-this options have its own problems. Also, none of these solutions fitted my 
+these options has its own problems. Also, none of these solutions fitted my 
 needs.</font></p>
-<p align="justify"><font size="4" face="Batang">So, I wrote a Matlab script that 
-generates a new collection with duplicates, from collection of html files 
+<p data-l="he" align="justify"><font size="4" face="Batang">לכן כתבתי סקריפט <span translate="no">Matlab</span> שמייצר מאוסף של קובצי <span translate="no">html</span> בלי כפילויות אוסף חדש עם כפילויות.</font></p>
+<p data-l="en" lang="en-US" align="justify"><font size="4" face="Batang">So, I wrote a Matlab script that 
+generates a new collection with duplicates, from a collection of html files 
 without duplicates.</font></p>
 
-<p align="center"><b><font size="4" face="Batang"><a href="web_gen.zip">Download 
-an example of usage</a></font></b></p>
-<p align="center"><b><font size="4" face="Batang">How to use?</font></b></p>
-<p align="justify"><font size="4" face="Batang">Run the function web_gen2 with a 
+<p align="center"><b><font size="4" face="Batang"><a href="web_gen.zip"><span data-l="he">הורדת דוגמה לשימוש</span><span data-l="en" lang="en-US">Download 
+an example of usage</span></a></font></b></p>
+<p align="center"><b><font size="4" face="Batang"><span data-l="he">איך משתמשים?</span><span data-l="en" lang="en-US">How to use?</span></font></b></p>
+<p data-l="he" align="justify"><font size="4" face="Batang">הריצו את הפונקציה <span translate="no">web_gen2</span> עם משתנה אופציונלי אחד: הכתובת של האתר שלכם. היא תיצור קבצים חדשים מהקבצים שבתיקייה <span translate="no">input</span> ותשים אותם בתיקייה <span translate="no">output</span>. עכשיו אפשר לשנות את התוכן של התיקייה <span translate="no">input</span> לפי הצרכים שלכם.</font></p>
+<p data-l="en" lang="en-US" align="justify"><font size="4" face="Batang">Run the function web_gen2 with 
 one optional variable which is the address of your website. It will create new files 
-from the files that are in the directory input and will put it in the directory 
+from the files that are in the directory input and will put them in the directory 
 output. Now you can change the content of the directory input according to your 
 needs.</font></p>
-<p align="center"><b><font size="4" face="Batang">Remarks</font></b></p>
-<p align="justify"><font size="4" face="Batang">1. Before editing the file &quot;search_template.html&quot; 
+<p align="center"><b><font size="4" face="Batang"><span data-l="he">הערות</span><span data-l="en" lang="en-US">Remarks</span></font></b></p>
+<p data-l="he" align="justify"><font size="4" face="Batang">1. לפני עריכת הקובץ <span translate="no">search_template.html</span> קראו את הפונקציות <span translate="no">add_search</span> ו־<span translate="no">Get_search_template</span>.</font></p>
+<p data-l="en" lang="en-US" align="justify"><font size="4" face="Batang">1. Before editing the file &quot;search_template.html&quot; 
 read the functions "add_search" and "Get_search_template". </font></p>
-<p align="justify"><font size="4" face="Batang">2. Before editing the file &quot;captions_template.html&quot; 
+<p data-l="he" align="justify"><font size="4" face="Batang">2. לפני עריכת הקובץ <span translate="no">captions_template.html</span> קראו את הפונקציות <span translate="no">create_caption</span> ו־<span translate="no">Get_captions_template</span>.</font></p>
+<p data-l="en" lang="en-US" align="justify"><font size="4" face="Batang">2. Before editing the file &quot;captions_template.html&quot; 
 read the functions "create_caption" and "Get_captions_template". </font></p>
-<p align="justify"><font size="4" face="Batang">3. The file &quot;search_on&quot; is empty 
+<p data-l="he" align="justify"><font size="4" face="Batang">3. הקובץ <span translate="no">search_on</span> ריק, והוא רק מסמן לסקריפט שאתם רוצים מנוע חיפוש בדף.</font></p>
+<p data-l="en" lang="en-US" align="justify"><font size="4" face="Batang">3. The file &quot;search_on&quot; is empty 
 and simply tells the script that you want a search engine on your page. </font></p>
 
 
