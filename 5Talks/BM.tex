@@ -1,0 +1,537 @@
+%
+\documentclass{beamer}
+\usepackage{pdfpages}
+\usepackage{graphicx}
+\usepackage{xypic}
+
+%\usepackage[export]{adjustbox}
+
+%\usepackage[latin1]{inputenc}
+%\usepackage{tikz}
+%\usetikzlibrary{shapes,arrows}
+%\usetikzlibrary{arrows.meta}
+%\usetikzlibrary{positioning}
+
+
+% % Define block styles
+% \tikzstyle{decision} = [diamond, draw, fill=blue!20,
+% text width=4.5em, text badly centered, node distance=3cm, inner sep=0pt]
+% \tikzstyle{block} = [rectangle, draw, fill=blue!20,
+% text width=5em, text centered, rounded corners, minimum height=4em]
+% \tikzstyle{bblock} = [rectangle, draw, fill=blue!20,
+% text width=8em, text centered, rounded corners, minimum height=4em]
+% \tikzstyle{line} = [draw, -latex']
+% \tikzstyle{bbblock} = [rectangle, draw, fill=blue!20,
+% text width=10em, text centered, rounded corners, minimum height=4em]
+% \tikzstyle{line} = [draw, -latex']
+%
+%
+% $Header: /cvsroot/latex-beamer/latex-beamer/solutions/generic-talks/generic-ornate-15min-45min.en.tex,v 1.4 2004/10/07 20:53:08 tantau Exp $
+ %\texhash
+
+% This file is a solution template for:
+
+% - Giving a talk on some subject.
+% - The talk is between 15min and 45min long.
+% - Style is ornate.
+
+
+
+% Copyright 2004 by Till Tantau <tantau@users.sourceforge.net>.
+%
+% In principle, this file can be redistributed and/or modified under
+% the terms of the GNU Public License, version 2.
+%
+% However, this file is supposed to be a template to be modified
+% for your own needs. For this reason, if you use this file as a
+% template and not specifically distribute it as part of a another
+% package/program, I grant the extra permission to freely copy and
+% modify this file as you see fit and even to delete this copyright
+% notice.
+
+
+\mode<presentation>
+{
+  \usetheme{Warsaw}
+  %\usetheme{CambridgeUS}
+  % or ...
+  % or whatever (possibly just delete it)
+  %\setbeamercovered{invisible}
+}
+%\addtobeamertemplate{footline}{%
+%    \vskip1pt%
+%    \setbeamertemplate{footline}[page number]%
+%    \setbeamercolor{page number in head/foot}{use=headline,fg=headline.fg,bg=headline.bg}
+%    \usebeamertemplate{footline}%
+%}
+
+
+\expandafter\def\expandafter\insertshorttitle\expandafter{%
+  \insertshorttitle\hfill%
+  \insertframenumber\,/\,\inserttotalframenumber}
+
+
+%\addtobeamertemplate{footline}[frame number]
+%\usetheme{Boadilla}
+
+
+\usepackage[english]{babel}
+% or whatever
+
+\usepackage[latin1]{inputenc}
+% or whatever
+%\usepackage[all]{xy}
+%\usepackage{xypic}
+\usepackage{times}
+\usepackage{ulem}
+\usepackage[T1]{fontenc}
+% Or whatever. Note that the encoding and the font should match. If T1
+% does not look nice, try deleting the line with the fontenc.
+%\newtheorem{theorem*}{Theorem}
+%\newtheorem*{lemma}{Lemma}
+\newtheorem*{proposition}{Proposition}
+\newtheorem*{keylemma}{Key Lemma}
+\newtheorem*{keylem}{Key Lemma}
+\newtheorem*{remark}{Remark}
+\newtheorem*{question}{Question}
+\newtheorem*{questions}{Questions}
+\newtheorem*{observation}{Observation}
+
+\newtheorem*{Task}{Task}
+\newtheorem*{cor}{Corollary}
+\newtheorem*{thm}{Theorem}
+
+
+%\newtheorem*{example}{Example}
+%\newtheorem*{theorem}{Theorem}
+%\newtheorem*{definition}{Definition}
+\newtheorem*{notation}{Notation}
+%\newtheorem*{result}{Result}
+%\newtheorem*{property}{}
+%\newtheorem*{corollary}{Corollary}
+%\newtheorem*{construction}{Construction}
+%\newtheorem*{case}{Case}
+\newtheorem*{conjecture}{Conjecture}
+\newtheorem*{setting}{Setting}
+\newtheorem*{flowchart}{Flowchart}
+\newtheorem*{addef}{"Definition"}
+\newtheorem*{adthm}{"Theorem"}
+\newtheorem*{adpf}{"Proof"}
+\newtheorem*{conclusion}{Conclusion}
+
+
+
+\newcommand{\R}{{\mathbb R}}
+\newcommand{\F}{{\mathbb F}}
+\newcommand{\C}{{\mathbb C}}
+%\newcommand{\Dist}{{\mathcal{D}}}
+\newcommand{\Dist}{\Sc^*}
+
+\newcommand{\Q}{{\mathbb Q}}
+\newcommand{\Z}{{\mathbb Z}}
+\newcommand{\Sc}{{\mathcal S}}
+\newcommand{\Fre}{{Fr\'{e}chet \,}}
+\newcommand{\Fou}{\mathcal F}
+\newcommand{\cM}{{\mathcal M}}
+\newcommand{\cK}{{\mathcal K}}
+
+
+\newcommand{\Matrix}[4]{ \left( \begin{array}{cc}  #1 & #2 \\  #3 & #4 \\ \end{array} \right) }
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\abs}[1]{\left\vert#1\right\vert}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\Cat}[1]{ {\mathfrak #1} }
+\newcommand{\Lie}[1]{ {\mathfrak #1} }
+\newcommand{\filt}[1]{ {\mathcal #1} }
+\newcommand{\scheme}[1]{\underline{ \mathbf{#1}}}
+\newcommand{\alg}[1]{\mathbf{#1}}
+\newcommand{\mc}[1]{\mathcal #1}
+\newcommand{\Hom}{ {\mbox{Hom}} }
+\newcommand{\Ext}{ {\mbox{Ext}} }
+\newcommand{\Ind}{ {\mbox{Ind}} }
+% \newcommand{\proof}{ {\sc Proof:} }
+% \newcommand{\qed}{\begin{flushright}Q.E.D \end{flushright}}
+\newcommand{\nats}{\mathbb N}
+\newcommand{\ints}{\mathbb Z}
+\newcommand{\rats}{\mathbb Q}
+\newcommand{\reals}{\mathbb R}
+\newcommand{\complex}{\mathbb C}
+\newcommand{\quats}{\mathbb H}
+\newcommand{\octs}{\mathbb O}
+\newcommand{\hecke}{\mathcal H}
+\newcommand{\fourier}{\mathcal F}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Gp}{\mathbb G}
+\newcommand{\adeles}{\mathbb A}
+%\newcommand{\eps}{\varepsilon}
+\newcommand{\To}{\longrightarrow}
+\newcommand{\BX}{\mathbf{B}(X)}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\DOP}{\mathbb{D}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Schwarz}{\mathcal{S}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\ZU}{\mathcal{Z}}
+\newcommand{\e}{\textbf{e}}
+\newcommand{\Orb}{\mathcal{O}}
+\newcommand{\Period}{\mathcal{P}}
+\newcommand{\isom}{\cong}
+\newcommand{\gK}{( \Lie{g}_\complex, K)}
+\newcommand{\J}{\mathcal J}
+\newcommand{\g}{{\mathfrak{g}}}
+\newcommand{\N}{{\mathcal N}}
+\newcommand{\h}{{\mathfrak{h}}}
+
+
+
+
+\newcommand{\speh}{\operatorname{Speh}}
+\newcommand{\aaa}{\mathfrak{a}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\mix}{\mathcal{M}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\www}{\mathfrak{W}}
+\newcommand{\ob}{\operatorname{ ob}}
+\newcommand{\bes}{\mathfrak{B}}
+\newcommand{\eisen}{\mathcal{E}}
+\newcommand{\rest}{\lvert}
+\newcommand{\sg}{\mathfrak{S}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\disc}{\Delta}
+\newcommand{\modulus}{\delta}
+\newcommand{\I}{\mathbb{I}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Ht}{H}
+\newcommand{\diff}{\mathfrak{d}}
+\newcommand{\triv}{{\bf 1}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\inv}{\operatorname{inv}}
+%\newcommand{\Ind}{\operatorname{Ind}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\match}[1]{\mathop{\leftrightarrow}\limits^{#1}}
+\newcommand{\der}[1]{\mathfrak{D}^{(#1)}}
+%\newcommand{\abs}[1]{\left|{#1}\right|}
+%\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\sprod}[2]{\left\langle#1,#2\right\rangle}
+
+
+\newcommand{\ff}{\mathbb{F}}
+\newcommand{\bbc}{\mathbb{C}}
+\newcommand{\bc}{\operatorname{bc}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\uu}{\mathcal{U}}
+%\newcommand{\hecke}{\mathcal{H}}
+\newcommand{\pp}{\mathcal{P}}
+\newcommand{\oo}{\mathcal{O}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\sss}{\mathcal{S}}
+\newcommand{\ww}{\mathcal{W}}
+\newcommand{\bb}{\mathcal{B}}
+\newcommand{\ii}{\mathcal{I}}
+\newcommand{\ccc}{\mathcal{C}}
+\newcommand{\nm}{\operatorname{Nm}}
+\newcommand{\bs}{\backslash}
+%\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\kk}{\mathfrak{K}}
+\newcommand{\zz}{\mathbb{Z}}
+\newcommand{\nn}{\mathbb{N}}
+\newcommand{\cc}{\mathbb{C}}
+\newcommand{\qq}{\mathbb{Q}}
+\newcommand{\rr}{\mathbb{R}}
+\newcommand{\aut}{\mathcal{A}}
+\newcommand{\Supp}{\mathrm{Supp}}
+%\newcommand{\g}{{\mathfrak{g}}}
+\newcommand{\proofend}{\hfill$\Box$\smallskip}
+\definecolor{DarkGreen}{rgb}{0,0.5,0}
+\newcommand{\Rami}[1]{{\color{red}{#1}}}
+
+
+
+
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\p}{\mathfrak{p}}
+\newcommand{\fv}{\mathfrak{v}}
+%\newcommand{\u}{\mathfrak{u}}
+\newcommand{\fu}{\mathfrak{u}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cP}{\mathcal P}
+
+%\newcommand{\A}{\mathbb{A}}
+%\title % (optional, use only with long paper titles)
+%{Fourier transform of algebraic measures}
+%
+%%\subtitle
+%%{$F$ a $p$-adic field} % (optional)
+%
+\author % (optional, use only with lots of authors)
+{A. Aizenbud}
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+
+\institute[Weizmann Institute of Science] % (optional, but mostly needed)
+{Weizmann Institute of Science}
+% - Use the \inst command only if there are several affiliations.
+% - Keep it simple, no one is interested in your street address.
+
+\date[] % (optional)
+%{August 14, 2008}
+
+%\subject{}
+% This is only inserted into the PDF information catalog. Can be left
+% out.
+
+
+
+% If you have a file called "university-logo-filename.xxx", where xxx
+% is a graphic format that can be processed by latex or pdflatex,
+% resp., then you can add a logo as follows:
+%
+%\pgfdeclareimage[height=0.5cm]{fiatslug}{fiatslug}
+%\logo{\pgfuseimage{fiatslug}}
+
+
+
+% Delete this, if you do not want the table of contents to pop up at
+% the beginning of each subsection:
+%\AtBeginSubsection[]
+%{
+%  \begin{frame}<beamer>
+%    \frametitle{Outline}
+%    \tableofcontents[currentsection,currentsubsection]
+%  \end{frame}
+%}
+
+
+% If you wish to uncover everything in a step-wise fashion, uncomment
+% the following command:
+
+%\beamerdefaultoverlayspecification{<+->}
+
+
+
+
+%\newcommand{\myFT}[1]{\textbf{#1}\\}
+
+
+%\newcommand{\myF}[1]{\section{#1}\\}
+%\newcommand{\myF}[1]{\newpage \textbf{#1}\\}
+%\newcommand{\myP}{}
+%\newcommand{\myD}{\begin{document}}
+%\newcommand{\myED}{\end{document}}
+%\newcommand{\myTP}{\maketitle}
+
+
+%newcommand{\myF}[1]{\end{frame}\begin{frame} \frametitel{#1} }
+\newcommand{\myFT}[1]{ \frametitle{#1} }
+%\newcommand{\myD}{\begin{document} \begin{frame} }
+%\newcommand{\myED}{\end{frame}\end{document}}
+\newcommand{\myTP}{\titlepage}
+\newcommand{\myTPSE}{\thispagestyle{empty}}
+
+
+\newcommand{\myIt}{\myP \item}
+
+
+\newcommand{\FRS}{FRS }
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\deff}{\mathrm{Def}}
+\newcommand{\cha}{\mathrm{Char}}
+\newcommand{\Deff}{\mathrm{Def}}
+\newcommand{\Cha}{\mathrm{Char}}
+\newcommand{\irr}{\mathrm{irr}}
+\newcommand{\spec}{\mathrm{spec}}
+\usepackage{graphicx}
+\renewcommand{\A}{\mathbb{A}}
+\renewcommand{\N}{\mathbb{N}}
+
+
+\newcommand{\myP}{\pause}
+\newcommand{\com}[1]{}
+\newcommand{\opt}[1]{{#1}}
+
+%\renewcommand{\myP}{}
+%\renewcommand{\com}[1]{\small{\color{red}{#1}}}
+%\renewcommand{\opt}[1]{}
+
+
+\title % (optional, use only with long paper titles)
+[Bounds on multiplicities]
+{Bounds on multiplicities of spherical spaces over finite fields}
+%
+%%\subtitle
+%%{$F$ a $p$-adic field} % (optional)
+%
+\author % (optional, use only with lots of authors)
+{A. Aizenbud}
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+
+%\institute[Massachusetts Institute of Technology] % (optional, but mostly needed)
+%{Massachusetts Institute of Technology}
+
+%\myD
+\begin{document}
+
+
+\begin{frame}
+\myTP
+\center{j/w Nir Avni}
+
+$ $
+
+$ $
+
+\center{\url{http://aizenbud.org}}
+
+\end{frame}
+
+\begin{frame}
+
+\myFT{Main conjecture}
+\begin{conjecture}
+Let $G$ be a reductive algebraic group scheme and $X$ be a spherical $G$ space (i.e. over any geometric point of $\spec(\Z)$, the Borel act with finitly may orbits on $X$). \myP Then
+$$\sup_{F \text{ is a finite or local field}}\left (\sup_{\rho \in \irr(G(F))}\dim\Hom(\Sc(X(F)),\rho)\right )<\infty.$$
+\end{conjecture}
+\end{frame}
+
+\begin{frame}
+
+\myFT{previews results}
+$$\sup_{F \text{ is a finite or local field}}\left (\sup_{\rho \in \irr(G(F))}\dim\Hom(\Sc(X(F)),\rho)\right ).$$
+
+\begin{itemize}
+\myIt  Delorme, Sakellaridis-Venkatesh  -- finit multiplisity for non-Archemedian fileds for wide class of spherical spaces.
+\myIt  Kobayashi-Oshima Kr{\"o}tz and Schlichtkrull bunds on multiplisity for Archemedian fileds for wide class of spherical spaces.
+%\myIt Compact Gelfand pairs: Cartan, Gelfand, ... 
+\myIt Gelfand pairs: \myP Gelfand-Kazhdan, Shalaka, Jaquet-Rallis, A.-Gurevitch-Rallis-Schiffman,...
+\myIt Cuspidal Gelfand pairs: Hakim,...
+%\myIt Explisit bounds for non-Gelfand pairs: Fagin-Lapid-Offen.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+%\myTPSE
+\myFT{Main result}
+We proved the conjecture if the group is of type $A$ and the fileds are finite:\myP
+\begin{theorem}[A.-Avni]
+Let $G$ be a reductive algebraic group scheme of type $A$ and $X$ be a spherical $G$ space. \myP Then
+$$\sup_{F \text{ is a finite field}}\left (\max_{\rho \in \irr(G(F))}\dim\Hom(\rho,\C[X(F)])\right )<\infty.$$
+\end{theorem}
+\myP
+Idiea of the proof:
+\begin{itemize}
+\myIt  use  Lusztig's character sheaves inorder to categoryfy the computation of multiplisity of prinsple siris representations.
+\myIt obtain that the multiplisities are of geometric nature  and $\limsup\limits_{n\to \infty} \dim\Hom(\rho,\C[X(\mathbb F_{p^n})])$ is bounded.
+\myIt Deduce the result.
+%$n\mapsto \dim\Hom(\rho,\C[X(F_{p^n})])$ is integer valued a function of a geometric nature is integer and bunded when the charactiristic is fixed. \myP  Then $f$ is periodic and inparticular bounded.
+\end{itemize}
+
+\end{frame}
+
+
+
+\begin{frame}
+\myFT{Main tool -- Lusztig's character sheaves}
+\begin{theorem}[Lusztig, Shoji]
+Let $G$ be an algebraic group of type $\mathrm{GL}$ defined over $\mathbb{F}_q$. For every irreducible representation $\rho$ of $G(\mathbb{F}_q)$, there is an induced character sheaf $\mathcal{M}$ together with a Weil structure $\alpha :\mathrm{Frob}_q ^* \mathcal{M} \rightarrow \mathcal{M}$ which is pure of weight zero, such that $\chi_{M,\alpha}=\chi_\rho$.
+\end{theorem}
+\myP
+$$\tilde G=\{B\in \mathcal B,g\in B\}\overset{\pi}{\to} G.$$
+\myP
+$\mathcal M$ is a (preversed) direct summend of $\pi_*(\mathcal K)$, for some line bundle $\mathcal K$ on $\tilde G$.
+
+%$$G \overset{}{\leftarrow} \tilde G=\{B\in \mathcal B,g\in B\} \overset{\tau_1}{\leftarrow} V \overset{\tau_2}{\rightarrow}B_0\to T_0$$
+%\begin{itemize}
+%\myIt $V=\left\{ (g,h) \mid ghg ^{-1} \in B\right\}$,
+%\myIt  $\tau_1(g,h)=(h,B^g)$,
+%\myIt  $\tau_2(g,h)=ghg ^{-1}$,
+%\myIt $\pi$
+%\end{itemize}
+
+% $\tau_2(g,h)=\pi_B(ghg ^{-1})$, and $\pi$ is the projection. For a character sheaf $\mathcal{L}$ on $T$, there is a local system $\mathcal{K}$ on $(G/B)_G$ such that $\tau_1^* \mathcal{K}\cong \tau_2^* \mathcal{L}$. Let $\ind_T \mathcal{L} =R\pi_* \mathcal{K}$.
+
+\end{frame}
+
+\begin{frame}
+\myFT{Dimension of the orbit space}
+\begin{notation}
+Let algebraic group $H$ act on a variety $Y$. Denote $Y_H:=\{(y,h)\in Y\times H|hy=y \}$.
+\end{notation}
+\myP
+\begin{examples}
+\begin{itemize}
+\myIt  If $Y$ is transitive than $Y_H$ is smooth and $\dim Y_H=\dim H$.
+\myIt  $\mathcal B_G=\tilde G$.
+\myIt  $Y$ have finitely many orbits iff then $\dim Y_H=\dim H$.
+\myIt  $\dim (X\times \mathcal B)_G=\dim G$ iff $X$ is spherical
+%$n\mapsto \dim\Hom(\rho,\C[X(F_{p^n})])$ is integer valued a function of a geometric nature is integer and bunded when the charactiristic is fixed. \myP  Then $f$ is periodic and inparticular bounded.
+\end{itemize}
+\end{examples}
+
+
+\end{frame}
+\begin{frame}
+
+\myFT{Categorification of the  computation of multiplisity of prinsple siris representations}
+$$\xymatrix{& (X \times G/B)_G \ar@{->}[dr]^{\widetilde{f}} \ar@{->}[dl]_{\widetilde{\pi}} \ar@{->}[dd]^{p} &  \\
+X_G \ar@{->}[dr]_{f} & & \quad \quad \tilde G=(G/B)_G \ar@{->}[dl]^{\pi}   \\
+ & G \ar@{->}[d]^{q} & & \\ & pt & & }
+$$
+
+\myP
+$\dim\Hom(\rho, \C[X(F)]) \myP =\langle \chi_\rho,\chi_{\C[X(F)]}\rangle \myP=\langle \chi_\cM,{f_!(1_{X_G})}\rangle\myP=\langle \chi_\cM,{f_!(\chi_{\C_{X_G}})}\rangle\myP = \langle \chi_\cM,\chi_{f_!({\C_{X_G}})}\rangle \myP \leq \langle \chi_{\pi_*(\cK)},\chi_{f_!(\C_{X_G})}\rangle\myP =\frac{1}{|G(F)|}\chi_{q_!(\pi_!(\cK)\overset{L}{\otimes} f_!(\C_{X_G}))}\myP =\frac{1}{|G(F)|}
+\chi_{(q\circ p)_!(\tilde f^*(\cK){\otimes} \tilde \pi^*(\C_{X_G}))}$
+\end{frame}
+
+%=\langle \chi_\cM,\chi_{f_!(1_{X_G})}\rangle\myP \leq \langle \chi_{\pi_!(\cK)},\chi_{f_!(1_{X_G})}\rangle
+\begin{frame}
+\thispagestyle{empty}
+\myFT{The proof for fix characteristic}
+\begin{conclusion}
+We constracted  a variety $Z:=(X\times \mathcal B)_G$ of dimension $\dim G$ such that for any irredusble representation $\rho\in \irr(G(\mathbb F_q))$ there exist
+a representation $\rho'\supset \rho$ and 
+a line bundle $\mathcal F$ on $Z$ with Wile struture $\beta$  s.t. 
+$$\dim \Hom (\rho',\C[X(\F_q)])=
+%\leq 
+\frac{tr(\beta|_{H^*(Z,\mathcal F)})}{|G(\F_q)|}$$
+\end{conclusion}
+\myP
+\begin{notation}
+%Asume that $F=\F_q$. \myP Denote
+$M(n):=\frac{tr(\beta^n|_{H^*(Z,\mathcal F)})}{|G(\mathbb F_{q^n})|}.$
+\end{notation}
+\myP
+\begin{cor}
+\begin{itemize}
+\myIt  $\limsup\limits_{n\to \infty} M(n) \leq  \# IrrComp(Z)$.
+\myIt  $M(n)=Q(v^n)$, where $Q$ is a rational finction on $\C^d$ and $v\in (\C^\times)^d$.
+\end{itemize}
+\end{cor}
+
+\end{frame}
+
+
+\begin{frame}
+\myFT{End of the proof for groups of type $\mathrm GL$}
+\begin{lemma} \label{lem:arith.prog} Suppose $Q$ is a rational function on $\C^d$. Let $v\in(\C^\times)^d$ such that $Q$ is regular at $v^n$, for all $n\in \mathbb{Z}_{> 0}$, and the set $\{Q(v^n)|n\in \mathbb Z_{>0}\}$ is finite.  \myP Then the function  $n\mapsto Q(v^n)$ is periodic on $\Z.$  %there is a number $N\in \mathbb Z_{>0} $ s.t. $\phi(v^{n})=\phi(v^{n+N})$ %for all $n\in \Z$.
+\end{lemma}
+\myP
+
+$\dim \Hom (\rho,\C[X(\mathbb F_{q})]) \myP \leq M(1) \myP \leq \limsup\limits_{n\to \infty} M(n)  \myP \leq \# IrrComp(Z)$
+\end{frame}
+
+\end{document}
+
+
+
+
+
+
