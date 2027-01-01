@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rhinoceros: the model</title>
+<!-- The folding viewer of the public origami site, shown in the rhinoceros page's model tab.
+     Its page, stylesheet, script and data are read from that site, and only its
+     choices of model, size and computation and its links to other pages are hidden. -->
+<base href="https://rami5743.github.io/Origami_pub/">
+<style>
+:root{--ground:#fffaaa;--deep:#fffaaa;--ink:#1d2b27;--soft:#4f5d58;--mark:#e0902e}
+header,#pattern,#diagrams{display:none!important}
+#controls{padding-top:6px}
+#look select,#look input{background:#fff}
+#play{color:#1d1204}
+</style>
+</head>
+<body>
+<script>
+fetch('index.html', { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (t) {
+  var d = new DOMParser().parseFromString(t, 'text/html');
+  d.querySelectorAll('link[rel=stylesheet]').forEach(function (l) {
+    var n = document.createElement('link'); n.rel = 'stylesheet'; n.href = l.getAttribute('href');
+    document.head.insertBefore(n, document.head.querySelector('style'));
+  });
+  var map = d.querySelector('script[type=importmap]');
+  if (map) { var m = document.createElement('script'); m.type = 'importmap'; m.textContent = map.textContent; document.head.appendChild(m); }
+  [].slice.call(d.body.children).forEach(function (e) { if (e.tagName !== 'SCRIPT') document.body.appendChild(document.importNode(e, true)); });
+  var js = d.querySelector('script[type=module][src]'), s = document.createElement('script');
+  s.type = 'module'; s.src = js.getAttribute('src'); document.body.appendChild(s);
+});
+</script>
+</body>
+</html>
