@@ -8,6 +8,7 @@
 <!-- The folding viewer of the public origami site, shown in the rhinoceros page's model tab.
      Its page, stylesheet, script and data are read from that site, and only its
      choices of model, size and computation and its links to other pages are hidden. -->
+<script src="rhino_en.js"></script>
 <base href="https://rami5743.github.io/Origami_pub/">
 <style>
 :root{--ground:#fffaaa;--deep:#fffaaa;--ink:#1d2b27;--soft:#4f5d58;--mark:#e0902e}
@@ -15,6 +16,8 @@ header,#pattern,#diagrams{display:none!important}
 #controls{padding-top:6px}
 #look select,#look input{background:#fff}
 #play{color:#1d1204}
+/* the slider and its marks are laid out from the right, as the viewer computes them, in both languages */
+#track,#scroll{direction:rtl}
 </style>
 </head>
 <body>
@@ -30,7 +33,23 @@ fetch('index.html', { cache: 'no-cache' }).then(function (r) { return r.text(); 
   [].slice.call(d.body.children).forEach(function (e) { if (e.tagName !== 'SCRIPT') document.body.appendChild(document.importNode(e, true)); });
   var js = d.querySelector('script[type=module][src]'), s = document.createElement('script');
   s.type = 'module'; s.src = js.getAttribute('src'); document.body.appendChild(s);
+  setLang(/[?&]lang=en\b/.test(location.search) ? 'en' : 'he');
 });
+// The language: the rhinoceros page passes it in the address, and calls setLang when it changes.
+var was = new Map(), lang = 'he', watch = new MutationObserver(function (list) {
+  if (lang !== 'en') return;
+  rhinoEnglish().then(function (D) { list.forEach(function (r) {
+    var t = r.type === 'characterData' ? r.target.parentNode : r.target;
+    if (t) rhinoTranslate(t.nodeType === 1 ? t : t.parentNode, D, was);
+  }); });
+});
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l === 'en' ? 'en-US' : 'he';
+  document.documentElement.dir = l === 'en' ? 'ltr' : 'rtl';
+  watch.disconnect(); rhinoRestore(was);
+  if (l === 'en') rhinoEnglish().then(function (D) { rhinoTranslate(document.body, D, was); watch.observe(document.body, { childList: true, subtree: true, characterData: true }); });
+}
 </script>
 </body>
 </html>

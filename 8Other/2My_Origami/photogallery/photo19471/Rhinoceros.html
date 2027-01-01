@@ -182,16 +182,14 @@ Robert Harbin</a>, &quot;Art of Paper Folding&quot;, and are used only for creat
 <button type="button" role="tab" data-tab="pattern"><span data-l="he">תבנית קפלים</span><span data-l="en" lang="en-US">Crease pattern</span></button>
 </div>
 <div class="rt-panel" role="tabpanel" data-panel="model" hidden>
-<p class="rt-note"><span data-l="he">הקרנף מתקפל בתלת־ממד לאורך הזמן. גוררים כדי לסובב, וגוללים כדי להתקרב.</span><span data-l="en" lang="en-US">The rhinoceros folds in 3D over time. Drag to turn it, and scroll to zoom in. The model's texts are in Hebrew.</span> <a target="_blank" href="https://rami5743.github.io/Origami_pub/#rhino-thin"><span data-l="he">פתיחה בחלון מלא</span><span data-l="en" lang="en-US">Open in a full window</span></a></p>
+<p class="rt-note"><span data-l="he">הקרנף מתקפל בתלת־ממד לאורך הזמן. גוררים כדי לסובב, וגוללים כדי להתקרב.</span><span data-l="en" lang="en-US">The rhinoceros folds in 3D over time. Drag to turn it, and scroll to zoom in.</span></p>
 <iframe class="rt-model" title="Rhinoceros" data-src="rhino_model.html#rhino-thin" allow="fullscreen"></iframe>
 </div>
 <div class="rt-panel" role="tabpanel" data-panel="diagrams" hidden>
-<p class="rt-note" data-l="he"></p><p class="rt-note" data-l="en" lang="en-US">The diagrams are in Hebrew.</p>
-<div class="rt-from" data-part="diagrams" translate="no" lang="he" dir="rtl"></div>
+<div class="rt-from" data-part="diagrams"></div>
 </div>
 <div class="rt-panel" role="tabpanel" data-panel="pattern" hidden>
-<p class="rt-note" data-l="he"></p><p class="rt-note" data-l="en" lang="en-US">The crease patterns are in Hebrew. Mountain folds are red and valley folds are blue.</p>
-<div class="rt-from" data-part="pattern" translate="no" lang="he" dir="rtl"></div>
+<div class="rt-from" data-part="pattern"></div>
 </div>
 <div class="rt-panel" role="tabpanel" data-panel="photos">
 <div class="og" id="og">
@@ -311,6 +309,7 @@ html[dir="rtl"] .og-btn{transform:scaleX(-1)}
   show(0);
 })();
 </script>
+<script src="rhino_en.js"></script>
 <script>
 // Tabs. The model, the diagrams and the crease patterns come from the public origami site:
 // the model in a frame, the other two taken from its page of diagrams when their tab is first opened.
@@ -322,24 +321,29 @@ html[dir="rtl"] .og-btn{transform:scaleX(-1)}
       .then(function(t){return new DOMParser().parseFromString(t,'text/html');});
     return page;
   }
+  function lang(){return document.documentElement.lang==='he'?'he':'en';}
   function fill(box){
-    if(box.dataset.done) return; box.dataset.done='1';
-    var root=box.attachShadow({mode:'open'});
-    var he=document.documentElement.lang==='he';
-    root.innerHTML='<p class="rt-wait">'+(he?'טוען…':'Loading…')+'</p>';
+    if(!box.shadowRoot) box.attachShadow({mode:'open'});
+    var root=box.shadowRoot, L=lang();
+    if(box.dataset.done===L) return; box.dataset.done=L;
+    if(!box._html) root.innerHTML='<p class="rt-wait">'+(L==='he'?'טוען…':'Loading…')+'</p>';
     fetchPage().then(function(d){
-      var css=[].map.call(d.querySelectorAll('style'),function(x){return x.textContent;}).join('\n')
-        .replace(/:root\b/g,':host').replace(/\bbody\b/g,':host');
-      var defs=d.querySelector('body > svg'), main=d.querySelector('main'), out='';
-      var kids=[].slice.call(main.children), at=kids.findIndex(function(e){return e.id==='pattern';});
-      if(at<0) at=kids.length;
-      var part=box.dataset.part==='pattern'?kids.slice(at):kids.slice(0,at);
-      out=(defs?defs.outerHTML:'')+'<main>'+part.map(function(e){return e.outerHTML;}).join('')+'</main>';
-      root.innerHTML='<style>'+css+':host{display:block;background:#f3efe4;border-radius:6px;padding:8px 0 24px}main{padding:0 20px}</style>'+out;
-      // links inside go to the origami site
+      if(!box._html){
+        var css=[].map.call(d.querySelectorAll('style'),function(x){return x.textContent;}).join('\n')
+          .replace(/:root\b/g,':host').replace(/\bbody\b/g,':host');
+        var defs=d.querySelector('body > svg'), main=d.querySelector('main');
+        var kids=[].slice.call(main.children), at=kids.findIndex(function(e){return e.id==='pattern';});
+        if(at<0) at=kids.length;
+        var part=box.dataset.part==='pattern'?kids.slice(at):kids.slice(0,at);
+        box._html='<style>'+css+':host{display:block;background:#fffaaa;padding:8px 0 24px}main{padding:0 20px}</style>'+
+          (defs?defs.outerHTML:'')+'<main>'+part.map(function(e){return e.outerHTML;}).join('')+'</main>';
+      }
+      root.innerHTML=box._html;
       [].forEach.call(root.querySelectorAll('a[href]'),function(a){a.href=new URL(a.getAttribute('href'),SRC).href;a.target='_blank';});
       [].forEach.call(root.querySelectorAll('img[src]'),function(i){i.src=new URL(i.getAttribute('src'),SRC).href;});
-    }).catch(function(){root.innerHTML='<p class="rt-wait">'+(he?'הדף לא נטען. כדאי לרענן.':'The page did not load. Try reloading.')+'</p>';});
+      box.setAttribute('lang',L==='he'?'he':'en-US'); box.setAttribute('dir',L==='he'?'rtl':'ltr');
+      if(L==='en') return rhinoEnglish().then(function(D){rhinoTranslate(root,D,new Map());});
+    }).catch(function(){root.innerHTML='<p class="rt-wait">'+(L==='he'?'הדף לא נטען. כדאי לרענן.':'The page did not load. Try reloading.')+'</p>';});
   }
   function open(name, write){
     var found=false;
@@ -347,11 +351,17 @@ html[dir="rtl"] .og-btn{transform:scaleX(-1)}
     if(!found) return open('photos', write);
     [].forEach.call(rt.querySelectorAll('.rt-panel'),function(p){p.hidden=p.dataset.panel!==name;});
     var panel=rt.querySelector('[data-panel="'+name+'"]');
-    var fr=panel.querySelector('iframe[data-src]'); if(fr&&!fr.src) fr.src=fr.dataset.src;
+    var fr=panel.querySelector('iframe[data-src]'); if(fr&&!fr.src) fr.src=fr.dataset.src.replace('#','?lang='+lang()+'#');
     var box=panel.querySelector('.rt-from'); if(box) fill(box);
     if(write) history.replaceState(null,'',location.pathname+location.search+(name==='photos'?'':'#'+name));
   }
   [].forEach.call(tabs,function(b){b.onclick=function(){open(b.dataset.tab,true);};});
+  // a change of language redraws the open parts and tells the model's frame
+  document.addEventListener('langchange',function(){
+    [].forEach.call(rt.querySelectorAll('.rt-from'),function(b){if(b.dataset.done&&!b.closest('[hidden]')) fill(b); else if(b.dataset.done) b.dataset.done='';});
+    var fr=rt.querySelector('iframe.rt-model');
+    if(fr&&fr.src){try{fr.contentWindow.setLang(lang());}catch(e){}}
+  });
   open(location.hash.slice(1)||'photos');
   addEventListener('hashchange',function(){open(location.hash.slice(1)||'photos');});
 })();
