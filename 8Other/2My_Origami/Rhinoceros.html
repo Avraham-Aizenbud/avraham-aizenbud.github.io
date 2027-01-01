@@ -183,7 +183,7 @@ Robert Harbin</a>, &quot;Art of Paper Folding&quot;, and are used only for creat
 </div>
 <div class="rt-panel" role="tabpanel" data-panel="model" hidden>
 <p class="rt-note"><span data-l="he">הקרנף מתקפל בתלת־ממד לאורך הזמן. גוררים כדי לסובב, וגוללים כדי להתקרב.</span><span data-l="en" lang="en-US">The rhinoceros folds in 3D over time. Drag to turn it, and scroll to zoom in.</span></p>
-<iframe class="rt-model" title="Rhinoceros" data-src="rhino_model.html#rhino-thin" allow="fullscreen"></iframe>
+<iframe class="rt-model" title="Rhinoceros" data-src="rhino_model.html?v=2#rhino-thin" allow="fullscreen"></iframe>
 </div>
 <div class="rt-panel" role="tabpanel" data-panel="diagrams" hidden>
 <div class="rt-from" data-part="diagrams"></div>
@@ -309,13 +309,14 @@ html[dir="rtl"] .og-btn{transform:scaleX(-1)}
   show(0);
 })();
 </script>
-<script src="rhino_en.js"></script>
+
 <script>
 // Tabs. The model, the diagrams and the crease patterns come from the public origami site:
 // the model in a frame, the other two taken from its page of diagrams when their tab is first opened.
 (function(){
   var rt=document.getElementById('rt'); if(!rt) return;
   var SRC='https://rami5743.github.io/Origami_pub/rhino.html', tabs=rt.querySelectorAll('[role=tab]'), page=null;
+  var translations=import(new URL('english.js', SRC).href);
   function fetchPage(){
     if(!page) page=fetch(SRC).then(function(r){if(!r.ok) throw new Error(r.status); return r.text();})
       .then(function(t){return new DOMParser().parseFromString(t,'text/html');});
@@ -327,7 +328,9 @@ html[dir="rtl"] .og-btn{transform:scaleX(-1)}
     var root=box.shadowRoot, L=lang();
     if(box.dataset.done===L) return; box.dataset.done=L;
     if(!box._html) root.innerHTML='<p class="rt-wait">'+(L==='he'?'טוען…':'Loading…')+'</p>';
-    fetchPage().then(function(d){
+    Promise.all([fetchPage(),translations]).then(function(result){
+      if(box.dataset.done!==L) return;
+      var d=result[0];
       if(!box._html){
         var css=[].map.call(d.querySelectorAll('style'),function(x){return x.textContent;}).join('\n')
           .replace(/:root\b/g,':host').replace(/\bbody\b/g,':host');
@@ -342,7 +345,7 @@ html[dir="rtl"] .og-btn{transform:scaleX(-1)}
       [].forEach.call(root.querySelectorAll('a[href]'),function(a){a.href=new URL(a.getAttribute('href'),SRC).href;a.target='_blank';});
       [].forEach.call(root.querySelectorAll('img[src]'),function(i){i.src=new URL(i.getAttribute('src'),SRC).href;});
       box.setAttribute('lang',L==='he'?'he':'en-US'); box.setAttribute('dir',L==='he'?'rtl':'ltr');
-      if(L==='en') return rhinoEnglish().then(function(D){rhinoTranslate(root,D,new Map());});
+      result[1].localize(root,L);
     }).catch(function(){root.innerHTML='<p class="rt-wait">'+(L==='he'?'הדף לא נטען. כדאי לרענן.':'The page did not load. Try reloading.')+'</p>';});
   }
   function open(name, write){
@@ -351,7 +354,7 @@ html[dir="rtl"] .og-btn{transform:scaleX(-1)}
     if(!found) return open('model', write);
     [].forEach.call(rt.querySelectorAll('.rt-panel'),function(p){p.hidden=p.dataset.panel!==name;});
     var panel=rt.querySelector('[data-panel="'+name+'"]');
-    var fr=panel.querySelector('iframe[data-src]'); if(fr&&!fr.src) fr.src=fr.dataset.src.replace('#','?lang='+lang()+'#');
+    var fr=panel.querySelector('iframe[data-src]'); if(fr&&!fr.src) fr.src=fr.dataset.src.replace('#','&lang='+lang()+'#');
     var box=panel.querySelector('.rt-from'); if(box) fill(box);
     if(write) history.replaceState(null,'',location.pathname+location.search+(name==='model'?'':'#'+name));
   }

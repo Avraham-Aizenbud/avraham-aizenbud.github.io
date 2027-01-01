@@ -8,7 +8,7 @@
 <!-- The folding viewer of the public origami site, shown in the rhinoceros page's model tab.
      Its page, stylesheet, script and data are read from that site, and only its
      choices of model, size and computation and its links to other pages are hidden. -->
-<script src="rhino_en.js"></script>
+
 <base href="https://rami5743.github.io/Origami_pub/">
 <style>
 :root{--ground:#fffaaa;--deep:#fffaaa;--ink:#1d2b27;--soft:#4f5d58;--mark:#e0902e}
@@ -20,35 +20,35 @@ header,#pattern,#diagrams{display:none!important}
 #track,#scroll{direction:rtl}
 /* in English the slider runs from left to right: it is mirrored, and its numbers are turned back */
 html[lang="en-US"] #track,html[lang="en-US"] #scroll{transform:scaleX(-1)}
-html[lang="en-US"] #ticks button{transform:translateX(50%) scaleX(-1)}
+html[lang="en-US"] #track #ticks button{transform:translateX(50%) scaleX(-1)}
+html[lang="en-US"] #track #ticks i{transform:translateX(50%)}
 </style>
 </head>
 <body>
 <script>
+setLang(new URLSearchParams(location.search).get('lang'));
 fetch('index.html', { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (t) {
   var d = new DOMParser().parseFromString(t, 'text/html');
   d.querySelectorAll('link[rel=stylesheet]').forEach(function (l) {
     var n = document.createElement('link'); n.rel = 'stylesheet'; n.href = l.getAttribute('href');
     document.head.insertBefore(n, document.head.querySelector('style'));
   });
+  var style = document.createElement('style');
+  style.textContent = 'html[lang="he"] [data-l="en"],html[lang|="en"] [data-l="he"]{display:none!important}';
+  document.head.appendChild(style);
   var map = d.querySelector('script[type=importmap]');
   if (map) { var m = document.createElement('script'); m.type = 'importmap'; m.textContent = map.textContent; document.head.appendChild(m); }
   [].slice.call(d.body.children).forEach(function (e) { if (e.tagName !== 'SCRIPT') document.body.appendChild(document.importNode(e, true)); });
+  // Keep the original mirrored track of this embedded viewer.
+  document.getElementById('track').dir = 'rtl';
   var js = d.querySelector('script[type=module][src]'), s = document.createElement('script');
   s.type = 'module'; s.src = js.getAttribute('src'); document.body.appendChild(s);
-  setLang(/[?&]lang=en\b/.test(location.search) ? 'en' : 'he');
+
 });
 // The language: the rhinoceros page passes it in the address, and calls setLang when it changes.
-var was = new Map(), lang = 'he', watch = new MutationObserver(function (list) {
-  if (lang !== 'en') return;
-  rhinoEnglish().then(function (D) { list.forEach(function (r) {
-    var t = r.type === 'characterData' ? r.target.parentNode : r.target;
-    if (t) rhinoTranslate(t.nodeType === 1 ? t : t.parentNode, D, was);
-  }); });
-});
 // In the mirrored slider of the English page, the places the viewer computes from the right are
 // measured from the left: the scroll bar under the slider, a sideways wheel and the arrow keys.
-var flipped = function () { return lang === 'en'; };
+var flipped = function () { return document.documentElement.lang === 'en-US'; };
 addEventListener('pointerdown', function (e) {
   var sc = e.target.closest && e.target.closest('#scroll');
   if (!sc || !flipped()) return;
@@ -72,11 +72,8 @@ addEventListener('keydown', function (e) {
   r.value = Math.min(r.max, Math.max(r.min, +r.value + d)); r.dispatchEvent(new Event('input', { bubbles: true }));
 }, true);
 function setLang(l) {
-  lang = l;
   document.documentElement.lang = l === 'en' ? 'en-US' : 'he';
   document.documentElement.dir = l === 'en' ? 'ltr' : 'rtl';
-  watch.disconnect(); rhinoRestore(was);
-  if (l === 'en') rhinoEnglish().then(function (D) { rhinoTranslate(document.body, D, was); watch.observe(document.body, { childList: true, subtree: true, characterData: true }); });
 }
 </script>
 </body>
