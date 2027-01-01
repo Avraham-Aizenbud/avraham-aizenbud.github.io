@@ -18,6 +18,9 @@ header,#pattern,#diagrams{display:none!important}
 #play{color:#1d1204}
 /* the slider and its marks are laid out from the right, as the viewer computes them, in both languages */
 #track,#scroll{direction:rtl}
+/* in English the slider runs from left to right: it is mirrored, and its numbers are turned back */
+html[lang="en-US"] #track,html[lang="en-US"] #scroll{transform:scaleX(-1)}
+html[lang="en-US"] #ticks button{transform:translateX(50%) scaleX(-1)}
 </style>
 </head>
 <body>
@@ -43,6 +46,31 @@ var was = new Map(), lang = 'he', watch = new MutationObserver(function (list) {
     if (t) rhinoTranslate(t.nodeType === 1 ? t : t.parentNode, D, was);
   }); });
 });
+// In the mirrored slider of the English page, the places the viewer computes from the right are
+// measured from the left: the scroll bar under the slider, a sideways wheel and the arrow keys.
+var flipped = function () { return lang === 'en'; };
+addEventListener('pointerdown', function (e) {
+  var sc = e.target.closest && e.target.closest('#scroll');
+  if (!sc || !flipped()) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  var t = document.getElementById('track'), box = sc.getBoundingClientRect(), g = document.getElementById('grip').getBoundingClientRect();
+  var off = e.clientX >= g.left && e.clientX <= g.right ? e.clientX - g.left : g.width / 2;
+  var go = function (x) { t.scrollLeft = -((x - box.left - off) / box.width) * t.scrollWidth; };
+  go(e.clientX); sc.setPointerCapture(e.pointerId);
+  var move = function (m) { go(m.clientX); }, stop = function () { sc.removeEventListener('pointermove', move); sc.removeEventListener('pointerup', stop); sc.removeEventListener('pointercancel', stop); };
+  sc.addEventListener('pointermove', move); sc.addEventListener('pointerup', stop); sc.addEventListener('pointercancel', stop);
+}, true);
+addEventListener('wheel', function (e) {
+  var t = e.target.closest && e.target.closest('#track');
+  if (!t || !flipped() || !e.deltaX) return;
+  e.preventDefault(); t.scrollLeft -= e.deltaX;
+}, { capture: true, passive: false });
+addEventListener('keydown', function (e) {
+  if (!flipped() || e.target.id !== 'slider' || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+  e.preventDefault();
+  var r = e.target, d = (r.max - r.min) / 200 * (e.key === 'ArrowRight' ? 1 : -1);
+  r.value = Math.min(r.max, Math.max(r.min, +r.value + d)); r.dispatchEvent(new Event('input', { bubbles: true }));
+}, true);
 function setLang(l) {
   lang = l;
   document.documentElement.lang = l === 'en' ? 'en-US' : 'he';
