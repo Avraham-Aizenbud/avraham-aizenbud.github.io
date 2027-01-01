@@ -348,12 +348,12 @@ html[dir="rtl"] .og-btn{transform:scaleX(-1)}
   function open(name, write){
     var found=false;
     [].forEach.call(tabs,function(b){var on=b.dataset.tab===name; found=found||on; b.setAttribute('aria-selected',on);});
-    if(!found) return open('photos', write);
+    if(!found) return open('model', write);
     [].forEach.call(rt.querySelectorAll('.rt-panel'),function(p){p.hidden=p.dataset.panel!==name;});
     var panel=rt.querySelector('[data-panel="'+name+'"]');
     var fr=panel.querySelector('iframe[data-src]'); if(fr&&!fr.src) fr.src=fr.dataset.src.replace('#','?lang='+lang()+'#');
     var box=panel.querySelector('.rt-from'); if(box) fill(box);
-    if(write) history.replaceState(null,'',location.pathname+location.search+(name==='photos'?'':'#'+name));
+    if(write) history.replaceState(null,'',location.pathname+location.search+(name==='model'?'':'#'+name));
   }
   [].forEach.call(tabs,function(b){b.onclick=function(){open(b.dataset.tab,true);};});
   // a change of language redraws the open parts and tells the model's frame
@@ -362,8 +362,8 @@ html[dir="rtl"] .og-btn{transform:scaleX(-1)}
     var fr=rt.querySelector('iframe.rt-model');
     if(fr&&fr.src){try{fr.contentWindow.setLang(lang());}catch(e){}}
   });
-  open(location.hash.slice(1)||'photos');
-  addEventListener('hashchange',function(){open(location.hash.slice(1)||'photos');});
+  open(location.hash.slice(1)||'model');
+  addEventListener('hashchange',function(){open(location.hash.slice(1)||'model');});
 })();
 </script>
 
